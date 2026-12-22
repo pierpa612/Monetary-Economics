@@ -44,16 +44,9 @@
 \usepackage{xspace}
 \usepackage{csquotes}
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
 \usepackage{xcolor}
-
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
 
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
@@ -116,12 +109,8 @@
   \end{beamercolorbox}
 }
 
-% -------------------- METADATA --------------------
-\title[Part I — Currency and Money]{\textbf{Part I: Currency and Money}\\[2pt]\large Chapter 1 — The Value of Currency}
-\subtitle{Currency, Money, and Price-Level Determination}
-\author{Francesca}
-\institute{}
-\date{\today}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
@@ -259,26 +248,6 @@
 \end{frame}
 
 %-----------------------------------------------------------
-\begin{frame}{2007--2008: Pseudo-Safe Assets and Liquidity Collapse}
-\small
-\begin{itemize}
-  \item \textbf{Pre-crisis:} limited supply of public safe assets encouraged private creation of money-like claims (shadow banking).
-  \vspace{0.35em}
-  \item \textbf{Crisis lesson:} many private claims were only \textbf{pseudo-safe}:
-  \begin{itemize}
-    \item liquid in good times but insufficiently backed,
-    \item in the crisis they lost both value and \textbf{liquidity services}.
-  \end{itemize}
-  \vspace{0.35em}
-  \item \textbf{Macro repercussions:}
-  \begin{itemize}
-    \item financial ``disequilibria'' mirror goods-market disequilibria,
-    \item a \textbf{shortage of safe assets} corresponds to an \textbf{excess supply of goods}, generating falling prices and/or recession.
-  \end{itemize}
-\end{itemize}
-\end{frame}
-
-%-----------------------------------------------------------
 \begin{frame}{A Friction in Private Safe-Asset Production}
 \small
 \begin{itemize}
@@ -300,36 +269,214 @@
 \end{frame}
 
 %-----------------------------------------------------------
-\begin{frame}{Macroeconomic Impact of a Liquidity Crunch}
+\begin{frame}[t]{2007--2008: Pseudo-Safe Assets and Liquidity Collapse}
 \small
+
 \begin{itemize}
-  \item When pseudo-safe assets lose backing, they default and cease to provide liquidity services:
-  \begin{itemize}
-    \item a \textbf{safe-asset shortage} emerges,
-    \item liquidity premia and borrowing costs rise.
-  \end{itemize}
-  \vspace{0.35em}
-  \item A collapse in money-like claims can translate into a contraction in real activity
-  (in the spirit of \textcite{friedmanschwartz1963}).
-  \vspace{0.35em}
-  \item \textbf{Policy objective:} keep nominal spending (or broad monetary aggregates) on its pre-crisis path by offsetting the collapse in private liquidity with public intervention.
-  \item Targeting nominal spending avoids having to identify every evolving form of quasi-money.
+    \setlength{\itemsep}{0.65em}
+
+    \item \textbf{Before the crisis:}
+    Limited public safe-asset supply encouraged private intermediaries
+    to issue money-like claims through shadow banking.
+
+    \item \textbf{Fragile safety:}
+    Many claims were liquid in good times, but their backing proved
+    vulnerable under stress. They lost both value and
+    \textbf{liquidity services}.
+
+    \item \textbf{Example: asset-backed commercial paper (ABCP).}
+    Short-term debt issued by conduits against portfolios of loans
+    and securities, often with bank liquidity support
+    \parencite{covitz2013}.
 \end{itemize}
+
+\medskip
+
+\textbf{The key distinction:} a claim that is liquid in normal times
+need not remain safe and liquid in a crisis.
+
 \end{frame}
+
 
 %-----------------------------------------------------------
-\begin{frame}{Post-2008 Policy Responses}
+\begin{frame}[t]{Pseudo-Safe Assets in the Data: The ABCP Run}
 \small
+
+\begin{columns}[T,onlytextwidth]
+
+% -------- Left column: evidence --------
+\begin{column}{0.37\textwidth}
+
 \begin{itemize}
-  \item \textbf{Public provision:} central bank asset purchases (QE) expanded reserves to satisfy demand for safe/liquid claims.
-  \item \textbf{Government guarantees:} deposit insurance expansions and programs (e.g.\ FDIC guarantees) that ``harden'' private liabilities.
-  \item \textbf{Regulation:} tighter capital/liquidity requirements aimed at making intermediaries' debt safer and reducing crisis likelihood.
+    \setlength{\itemsep}{0.45em}
+
+    \item \textbf{2004--2007:}
+    ABCP outstanding nearly doubled before the crisis.
+
+    \item \textbf{August 2007:}
+    One-third of ABCP \emph{programs} experienced a run
+    within weeks.
+
+    \item \textbf{By 2014:}
+    The market remained far below its pre-crisis peak.
 \end{itemize}
+
+\end{column}
+
+% -------- Right column: figure --------
+\begin{column}{0.59\textwidth}
+
+\centering
+\includegraphics[width=\linewidth]{Figures/US_ABCP_2004_2014.pdf}
+
+\par\smallskip
+
+{\tiny
+U.S. ABCP outstanding, seasonally adjusted.
+Sources: Federal Reserve Board, via FRED (ABCOMP);
+\textcite{covitz2013}.
+\par}
+
+\end{column}
+
+\end{columns}
+
+\medskip
+
+\textbf{Loss of confidence in safety undermines liquidity services,
+not just asset values.}
+
 \end{frame}
 
 
+%-----------------------------------------------------------
+\begin{frame}[t]{Macroeconomic Impact of a Liquidity Crunch}
+\small
+
+\begin{itemize}
+    \setlength{\itemsep}{0.55em}
+
+    \item \textbf{Loss of private liquidity:}
+    When pseudo-safe claims default, they cease to provide
+    liquidity services. Safe-asset shortages raise
+    liquidity premia and borrowing costs.
+
+    \item \textbf{Goods-market counterpart:}
+    Excess demand for safe assets corresponds to excess supply
+    of goods, generating falling prices and/or recession.
+
+    \item \textbf{Transmission:}
+    The collapse of money-like claims can contract real activity,
+    in the spirit of \textcite{friedmanschwartz1963}.
+
+    \item \textbf{Policy objective:}
+    Offset the loss of private liquidity to keep nominal spending
+    (or broad monetary aggregates) on its pre-crisis path.
+\end{itemize}
+
+\medskip
+
+{\footnotesize
+Targeting nominal spending avoids having to identify every
+new form of quasi-money.
+\par}
+
+\end{frame}
+
+
+%-----------------------------------------------------------
+\begin{frame}[t]{Post-2008 Policy Responses}
+\small
+
+Policy responded to the collapse of private liquidity on three fronts:
+
+\medskip
+
+\begin{itemize}
+    \setlength{\itemsep}{0.65em}
+
+    \item \textbf{Public provision:}
+    Treasury borrowing increased public debt, while central-bank
+    asset purchases expanded reserve balances.
+
+    \item \textbf{Government guarantees:}
+    Expanded deposit protection and FDIC debt guarantees
+    supplied public backing to eligible private liabilities.
+
+    \item \textbf{Regulation:}
+    Stronger capital and liquidity requirements aimed to make
+    intermediaries more resilient and their liabilities safer.
+\end{itemize}
+
+\medskip
+
+\textbf{Three approaches:} supply public liquidity, guarantee private
+claims, and strengthen their backing.
+
+\medskip
+
+{\tiny
+Sources: Federal Reserve H.4.1; FDIC, Temporary Liquidity
+Guarantee Program; Basel Committee, Basel III (2010--2011).
+\par}
+
+\end{frame}
+
+
+%-----------------------------------------------------------
+\begin{frame}[t]{Public Provision in the Data: Treasury Debt and Reserves}
+\small
+
+\begin{columns}[T,onlytextwidth]
+
+% -------- Left column: interpretation --------
+\begin{column}{0.37\textwidth}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.45em}
+
+    \item \textbf{Expansion:}
+    Public liabilities rose sharply during and after
+    the recession.
+
+    \item \textbf{Composition:}
+    Treasury borrowing financed deficits;
+    QE increased reserves.
+
+    \item \textbf{Consolidation:}
+    Treasury purchases swap securities for reserves,
+    changing composition rather than adding public claims.
+\end{itemize}
+
+\end{column}
+
+% -------- Right column: figure --------
+\begin{column}{0.59\textwidth}
+
+\centering
+
+\includegraphics[width=\linewidth]{Figures/US_Public_Liabilities_2004_2014.pdf}
+
+\par\smallskip
+
+{\tiny
+Selected public liabilities, percent of GDP.
+Treasury debt outside the Fed = debt held by the public
+minus Fed Treasury holdings; currency omitted.
+Sources: FRED, FYGFDPUN, TREAST, WRESBAL, GDP.
+\par}
+
+\end{column}
+
+\end{columns}
+
+\medskip
+
+\textbf{Public liabilities expanded as private money-like finance contracted.}
+
+\end{frame}
 %===========================================================
-\section{Outline of the results}
+\section{Outline of the Results}
 %===========================================================
 %-----------------------------------------------------------
 \begin{frame}{Outline of the Results}
@@ -361,8 +508,6 @@
 %===========================================================
 \section{Model}
 %===========================================================
-% --- SLIDE: Model Overview ---
-%-----------------------------------------------------------
 \begin{frame}{Model Overview: Structure and Risk}
 \small
 \begin{itemize}
@@ -383,7 +528,6 @@
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: Investment Technologies ---
 \begin{frame}{Financial Intermediaries: Technologies}
 \small
 At time $t$, intermediaries choose between two distinct investment opportunities:
@@ -405,7 +549,6 @@ At time $t$, intermediaries choose between two distinct investment opportunities
 
 \end{frame}
 
-% --- SLIDE: Assets and Payoffs ---
 \begin{frame}{Households: Assets and State-Contingent Payoffs}
 \small
 Households can invest at time $t$ in three securities (zero-coupon, face value 1) with the following payoffs:
@@ -423,7 +566,6 @@ Households can invest at time $t$ in three securities (zero-coupon, face value 1
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: Liquidity Services ---
 \begin{frame}{Endogenous Liquidity Crisis}
 \small
 \textbf{Realized Liquidity Services at $t+1$}
@@ -438,9 +580,7 @@ Households can invest at time $t$ in three securities (zero-coupon, face value 1
 \textbf{Key Assumptions on Timing}
 \begin{itemize}
   \item Liquidity benefits are provided in period \textbf{$t+1$} (rather than $t$ as in Chapter 4).
-  \item Therefore, this
-assumption is key to modelling a liquidity crisis that occurs when the
-economy switches to the low state.
+  \item This timing is what allows a liquidity crisis when the economy switches to the low state.
 \end{itemize}
 \end{frame}
 
@@ -959,7 +1099,6 @@ We now analyze the case where intermediaries face a positive monitoring cost $\i
     \item We begin by proving, by contradiction, why a "safe-only" scenario cannot be an equilibrium.
 \end{itemize}
 \end{frame}
-% --- SLIDE 1: The Break-Even Requirement ---
 \begin{frame}{Infeasibility of a ``Safe-only'' Equilibrium (I)}
 \small
 Suppose, by contradiction, that all intermediaries issue only safe debt ($S$).
@@ -975,7 +1114,6 @@ Suppose, by contradiction, that all intermediaries issue only safe debt ($S$).
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 2: Symmetry and Under-provision ---
 \begin{frame}{Infeasibility of a ``Safe-only'' Equilibrium (II)}
 \small
 \textbf{Liquidity Below Satiation}
@@ -994,7 +1132,6 @@ Suppose, by contradiction, that all intermediaries issue only safe debt ($S$).
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 3: The Profitable Deviation ---
 \begin{frame}{Infeasibility of a ``Safe-only'' Equilibrium (III)}
 \small
 \textbf{Entry of Risky Debt}
@@ -1017,7 +1154,6 @@ Suppose, by contradiction, that all intermediaries issue only safe debt ($S$).
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: Equilibrium in the High State ---
 \begin{frame}{Equilibrium Satiation in State $h$}
 \small
 The "profitable deviation" logic extends to any scenario where $\varrho_h > 0$. Intermediaries will continue to supply risky debt until all potential rents are exhausted.
@@ -1034,7 +1170,7 @@ The "profitable deviation" logic extends to any scenario where $\varrho_h > 0$. 
     q_h = \bar{q}.
     \end{equation}
 \end{itemize}
-\end{frame}% --- SLIDE: Viability of Private Safe Assets ---
+\end{frame}
 \begin{frame}{The Supply of Private Safe Assets}
 \small
 We have established that risky debt will be supplied. Will private safe debt be
@@ -1052,7 +1188,6 @@ supplied as well?
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: The Crowding-Out Condition (I) ---
 \begin{frame}{The Crowding-Out Condition (I)}
 \small
 Intermediaries will only supply safe debt if the price investors are willing to pay covers the monitoring cost.
@@ -1060,7 +1195,7 @@ Intermediaries will only supply safe debt if the price investors are willing to 
 \vspace{0.2cm}
 \textbf{Supply and Demand Prices}
 \begin{itemize}
-    \item To cover investment and monitoring costs, supply \eqref{FOC_B} requires:
+    \item To cover investment and monitoring costs, supply \eqref{QSoptIntermediaries} requires:
     \begin{equation}
     Q_{t}^{S}=\beta \left( 1+\iota \right) \frac{P_{t}}{P^{\ast }}.
     \end{equation}
@@ -1076,7 +1211,6 @@ Intermediaries will only supply safe debt if the price investors are willing to 
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: The Crowding-Out Condition (II) ---
 \begin{frame}{The Crowding-Out Condition (II)}
 \small
 
@@ -1092,7 +1226,6 @@ Intermediaries will only supply safe debt if the price investors are willing to 
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: Equilibrium Liquidity and Safe Assets ---
 \begin{frame}{Equilibrium Liquidity Premium in the Bad State}
 \small
 The previous feasibility logic implies:
@@ -1111,6 +1244,26 @@ q_l
 \end{itemize}
 \end{frame}
 
+\begin{frame}{The Liquidity Premium in the Data}
+\small
+\textcite{KrishnamurthyVissing2012}, United States, 1926 to 2008:
+
+\begin{itemize}
+  \item \textbf{Question:} how does the supply of safe and liquid assets affect their premium?
+  \vspace{0.3em}
+  \item \textbf{Idea:} compare a Treasury with a comparable but less liquid bond. The yield investors give up to hold the Treasury is the premium:
+  \[ \underbrace{i^{\text{illiq}}}_{\text{less liquid}}\;-\;\underbrace{i^{\text{liq}}}_{\text{Treasury}}\;>\;0 . \]
+    \item \textbf{Measure:} high-grade corporate minus Treasury yields, regressed on log debt/GDP.
+  \vspace{0.2em}
+  \item \textbf{Results:} 
+  \begin{itemize}
+      \item Treasuries yield about 73 bp less on average,
+      \item spread falls with Treasury supply.
+  \end{itemize}
+\end{itemize}
+\textbf{Abundant public safe assets lower the premium and, in the model, crowd out private safe debt.}
+\end{frame}
+
 \begin{frame}{Equilibrium Premium and Asset Supply}
 \small
 \begin{itemize}
@@ -1118,16 +1271,14 @@ q_l
     \begin{equation}
     S=P^{\ast }\max \left( V_{q}^{-1}\left( \frac{\iota }{\varkappa }\right) -b, 0 \right). \label{eq2}
     \end{equation}
-    \item \textbf{Risky Private Debt ($D$)}: Always positive ($D>0$) to ensure satiation in state $h$, at prices $Q^{D}=\left( 1-\varkappa \right) P_{t}/P^{\ast }$:
+    \item \textbf{Risky Private Debt ($D$)}: Always positive ($D>0$) to ensure satiation in state $h$, at prices $Q^{D}=\beta\left( 1-\varkappa \right) P_{t}/P^{\ast }$:
     \begin{equation}
     D \geq P^{\ast }(\bar{q}-b)-S. \label{eq3}
     \end{equation}
 \end{itemize}
 \end{frame}
 
-
-% --- SLIDE: Price Level Determination ---
-\begin{frame}{Private Asset Quantities}
+\begin{frame}{The Price Level with a Liquidity Premium}
 \small
 The presence of a liquidity premium influences the price level at time $t$ relative to $t+1$. 
 
@@ -1150,7 +1301,6 @@ P_{t}=\frac{1}{1+\beta \varkappa \varrho _{l}}\frac{B_{t-1}}{b}, \qquad P^{\ast 
 \end{equation*}
 \end{frame}
 
-% --- SLIDE: Seigniorage and the Resource Constraint ---
 \begin{frame}{Seigniorage and the Intertemporal Budget Constraint}
 \small
 The government issues more debt because the liquidity premium allows it to borrow at a cost lower than the market risk-free rate.
@@ -1158,7 +1308,7 @@ The government issues more debt because the liquidity premium allows it to borro
 \vspace{0.2cm}
 \textbf{Intertemporal Resource Constraint (see Chapter 4)}
 \begin{equation}
-\frac{B_{t-1}}{P_{t}}=\frac{T_{t}}{P_{t}}+(Q_{t}^{B}-Q_{t}^{f})\frac{B_{t}}{P_{t}}+\beta \left( \varkappa \frac{T_{h}}{P_{h}}+(1-\varkappa )\frac{T_{l}}{P_{l}}\right). \label{IBCSimple}
+\frac{B_{t-1}}{P_{t}}=\frac{T_{t}}{P_{t}}+(Q_{t}^{B}-Q_{t}^{f})\frac{B_{t}}{P_{t}}+\beta \left( (1-\varkappa) \frac{T_{h}}{P_{h}}+\varkappa \frac{T_{l}}{P_{l}}\right). \label{IBCSimple}
 \end{equation}
 
 \vspace{0.2cm}
@@ -1170,7 +1320,6 @@ The government issues more debt because the liquidity premium allows it to borro
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: Monetary Policy Challenges and Fiscal Solutions ---
 \begin{frame}{Monetary Policy and the Price Level}
 \small
 The dependence of $P_t$ on $\varrho_l$ implies that shifts in monitoring costs ($\iota$) can influence the price level, posing a challenge for monetary policy.
@@ -1187,7 +1336,6 @@ The dependence of $P_t$ on $\varrho_l$ implies that shifts in monitoring costs (
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: Interest Rate Policy and Stability ---
 \begin{frame}{Interest Rate Policy for Price Stability}
 \small
 To ensure prices remain at $P^*$ at time $t+1$, the government must also adjust its interest rate policy.
@@ -1210,8 +1358,6 @@ To ensure prices remain at $P^*$ at time $t+1$, the government must also adjust 
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: Monetary Policy with Private Liquidity ---
-%-----------------------------------------------------------
 \begin{frame}{Monetary Policy and Private Liquidity}
 \small
 
@@ -1235,7 +1381,6 @@ To ensure prices remain at $P^*$ at time $t+1$, the government must also adjust 
 \end{frame}
 
 
-% --- SLIDE: The Zero Lower Bound Constraint ---
 \begin{frame}{The Zero Lower Bound (ZLB)}
 \small
 Frictions in private safe-asset production create specific constraints for the policy rate.
@@ -1243,7 +1388,7 @@ Frictions in private safe-asset production create specific constraints for the p
 \vspace{0.3cm}
 \textbf{Monitoring Costs and the ZLB}
 \begin{itemize}
-    \item Sudden variations in the cost of monitoring may require a rate cut that is constrained by the \textbf{zero-lower bound}.
+    \item Sudden variations in the cost of monitoring may require a rate cut that is constrained by the \textbf{zero lower bound}.
 \end{itemize}
 
 \vspace{0.3cm}
@@ -1254,8 +1399,6 @@ Frictions in private safe-asset production create specific constraints for the p
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: Conclusion: The Endogenous Liquidity Crunch ---
-%-----------------------------------------------------------
 \begin{frame}{Conclusion: The Endogenous Liquidity Crunch}
 \small
 \begin{itemize}
@@ -1310,7 +1453,6 @@ Frictions in private safe-asset production create specific constraints for the p
 \end{enumerate}
 \end{frame}
 
-% --- SLIDE: Equivalence and Efficiency ---
 \begin{frame}{Policy Equivalence and Efficiency}
 \small
 The first best can be implemented without high average taxes by exploiting the backing provided by private intermediaries in good times.
@@ -1330,7 +1472,6 @@ The first best can be implemented without high average taxes by exploiting the b
     \item \textbf{Rationale}: It prevents the economy from economizing on monitoring costs ($\iota$) by restricting the issuance of risky debt in favorable states.
 \end{itemize}
 \end{frame}
-% --- SLIDE: Fiscal Constraints and Asset Purchases ---
 \begin{frame}{Government policy with a limit on taxes}
 \small
 If the government faces a limit on its average real tax capacity, it can no longer satiate liquidity purely through taxation.
@@ -1353,8 +1494,6 @@ If the government faces a limit on its average real tax capacity, it can no long
     \end{itemize}
 \end{itemize}
 \end{frame}
-
-% --- SLIDE: Asset Purchases: Government Budget at $t$ ---
 \begin{frame}{Asset Purchases: Central Bank Balance Sheet at $t$}
 \small
 The central bank purchases a quantity $D_t^C$ of risky securities and finances these purchases by increasing outstanding debt from $B_t$ to $\bar{B}$.
@@ -1372,8 +1511,6 @@ The central bank purchases a quantity $D_t^C$ of risky securities and finances t
     \end{equation}
 \end{itemize}
 \end{frame}
-
-% --- SLIDE: Asset Purchases: Government Budget at $t+1$ ---
 \begin{frame}{Asset Purchases: Solvency at $t+1$}
 \small
 At time $t+1$, the government repays the debt $\bar{B}$ using the proceeds earned by holding assets $D_{t}^{C}$ (if not in default) and taxes.
@@ -1391,7 +1528,6 @@ At time $t+1$, the government repays the debt $\bar{B}$ using the proceeds earne
     \end{equation}
 \end{itemize}
 \end{frame}
-% --- SLIDE 1: The Fiscal Limit and Satiation ---
 \begin{frame}{Implementing the First Best: Fiscal Constraints}
 \small
 To achieve the first best ($q_h = q_l = \bar{q}$), the government must back a real debt level of $\bar{q}$ in both states.
@@ -1415,7 +1551,6 @@ To achieve the first best ($q_h = q_l = \bar{q}$), the government must back a re
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 2: Calibrating Asset Purchases ---
 \begin{frame}{Implementing the First Best: Required Asset Purchases}
 \small
 Since $T_h/P_h$ is insufficient to back $\bar{q}$ alone, the government uses asset purchases to bridge the gap.
@@ -1440,7 +1575,6 @@ Since $T_h/P_h$ is insufficient to back $\bar{q}$ alone, the government uses ass
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 3: Price Stability and Zero Premia ---
 \begin{frame}{Equilibrium Prices and Stability}
 \small
 Under the intervention regime, the economy achieves the first-best allocation, removing the frictions that drove the \textit{laissez-faire} price level.
@@ -1465,7 +1599,6 @@ Under the intervention regime, the economy achieves the first-best allocation, r
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 4: Nominal Debt Expansion and Takeaways ---
 \begin{frame}{Balance-Sheet Expansion}
 \small
 \textbf{Solving for $\bar{B}$}
@@ -1485,7 +1618,6 @@ Under the intervention regime, the economy achieves the first-best allocation, r
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: Deposit Insurance and Wallace Equivalence ---
 \begin{frame}{Deposit Insurance and Wallace Equivalence}
 \small
 The first best is also implementable via an \textbf{actuarially fair deposit insurance} program that guarantees intermediary liabilities.
@@ -1506,7 +1638,6 @@ The first best is also implementable via an \textbf{actuarially fair deposit ins
 \end{itemize}
 \end{frame}
 
-% --- SLIDE: Implications for Central Banking Doctrine ---
 \begin{frame}{Challenging the ``Bills Only'' Doctrine}
 \small
 This equivalence has significant implications for how central banks manage their balance sheets, even in normal times.
@@ -1525,67 +1656,214 @@ This equivalence has significant implications for how central banks manage their
     \item \textbf{The Friction}: Private safety is costly to manufacture ($\iota > 0$); public liquidity can crowd out this private safe debt, making government backing even more critical.
 \end{itemize}
 \end{frame}
-
-% --- SLIDE: Theory and Practice: Beyond Bank Runs ---
-\begin{frame}{Theory and Practice: Fundamental Shocks}
+ 
+%-----------------------------------------------------------
+\begin{frame}[t]{Theory and Practice: Fundamental Shocks}
 \small
-The role of deposit insurance here extends beyond the classic \textcite{diamond1983} framework.
 
-\vspace{0.3cm}
-\textbf{Fundamental Shocks vs. Panics}
+Deposit insurance has a role beyond preventing self-fulfilling runs.
+
+\medskip
+
+\textbf{Panics versus fundamental shocks}
 \begin{itemize}
-    \item \textbf{Standard View}: Insurance prevents "bad equilibria" (panics/runs).
-    \item \textbf{This Framework}: Insurance mitigates \textbf{fundamental shocks} (the state $l$ default) that would otherwise trigger a systemic liquidity collapse.
+    \setlength{\itemsep}{0.35em}
+
+    \item \textbf{\textcite{diamond1983}:}
+    Insurance prevents panic-driven runs and eliminates the bad equilibrium.
+
+    \item \textbf{This framework:}
+    Public backing preserves liquidity services when fundamental
+    losses cause private debt to default in state \(l\).
 \end{itemize}
 
-\vspace{0.3cm}
-\textbf{Historical Evidence (2008 Crisis)}
+\medskip
+
+\textbf{U.S. response in October 2008}
 \begin{itemize}
-    \item \textbf{United States}: FDIC limits increased (\$100k to \$250k) and the \textit{Temporary Liquidity Guarantee Program} was created to "harden" liabilities.
-    \item \textbf{Germany}: Provided \textbf{unlimited} coverage to ensure the private pool of safe assets did not evaporate.
+    \setlength{\itemsep}{0.35em}
+
+    \item \textbf{3 October:} the standard deposit-insurance limit rose
+    from \$100,000 to \$250,000; made permanent in July 2010.
+
+    \item \textbf{14 October:} the TLGP introduced guarantees for eligible
+    new senior unsecured debt and transaction deposits.
 \end{itemize}
+
+\medskip
+
+{\tiny
+Sources: FDIC historical timeline and TLGP overview.
+The standard limit applies per depositor, per insured bank,
+and per ownership category.
+\par}
+
 \end{frame}
 
-% --- SLIDE: Regulation: Structural Safe-Asset Production ---
-\begin{frame}{Regulation of Intermediaries' Investments}
-\small
-In the aftermath of the 2008 crisis, further regulation of financial intermediaries emerged.
 
-\vspace{0.3cm}
-\textbf{Modelling}
-\begin{itemize}
-    \item Intermediaries are forced to invest \textbf{only} in riskless projects ($K^S$).
-    \item \textbf{Result}: Private liabilities become inherently safe; the need for government guarantees or deposit insurance is eliminated.
-\end{itemize}
+%-----------------------------------------------------------
+\begin{frame}[t]{U.S. Temporary Liquidity Guarantee Program}
 
-\vspace{0.3cm}
-\textbf{Fiscal Capacity vs. Private Backing}
-\begin{itemize}
-    \item \textbf{Public Backing}: Asset purchases and guarantees rely on the government's fiscal capacity to absorb shocks in state $l$.
-    \item \textbf{Regulation}: Changes the \textbf{private backing} of securities directly through portfolio restrictions, requiring zero fiscal capacity from the sovereign.
-\end{itemize}
+{\footnotesize
+\renewcommand{\arraystretch}{1.10}
+
+\begin{tabular}{
+    @{}>{\raggedright\arraybackslash}p{0.18\linewidth}
+    @{\hspace{0.02\linewidth}}
+    >{\raggedright\arraybackslash}p{0.38\linewidth}
+    @{\hspace{0.02\linewidth}}
+    >{\raggedright\arraybackslash}p{0.38\linewidth}@{}
+}
+\toprule
+
+& \textbf{Debt Guarantee Program (DGP)}
+& \textbf{Transaction Account Guarantee (TAGP)} \\
+
+\midrule
+
+Covered claims
+& Eligible new senior unsecured debt
+& Noninterest-bearing transaction deposits, in full\(^{*}\) \\
+
+\addlinespace[0.25em]
+
+Timing
+& Main issuance: Oct.\ 2008--Oct.\ 2009;
+  guarantees up to Dec.\ 2012
+& Oct.\ 2008--Dec.\ 2010 \\
+
+\addlinespace[0.25em]
+
+Scale
+& \$345.8 bn peak outstanding;
+  122 issuers over the program
+& \$834 bn guaranteed at end-2009 \\
+
+\addlinespace[0.25em]
+
+Fees collected
+& \$10.4 bn
+& \$1.2 bn \\
+
+\addlinespace[0.25em]
+
+Payments / losses
+& \$153 mn in claims paid
+& \$1.5 bn in estimated losses \\
+
+\bottomrule
+\end{tabular}
+\par}
+
+\smallskip
+
+{\scriptsize
+\textbf{Accounting is not actuarial pricing:}
+Fees exceeding losses ex post do not establish actuarial fairness ex ante.
+\par}
+
+\medskip
+
+{\small
+\textbf{Credible public backing protects covered claims in the bad state.}
+\par}
+
+\smallskip
+
+{\tiny
+Sources: \textcite{fdic2024tlgp};
+FDIC Quarterly, 2010(1), Table III-C.
+TAGP losses: estimate at end-2023.
+The \$834 bn figure is the reported end-2009 exposure.
+\(^{*}\)Eligible low-interest NOW accounts and IOLTAs were also covered.
+\par}
+
 \end{frame}
 
-% --- SLIDE: The Welfare Cost of "Mandated Safety" ---
-\begin{frame}{The Welfare Cost of Mandated Safety}
+
+%-----------------------------------------------------------
+\begin{frame}[t]{Regulation of Intermediaries' Investments}
 \small
-While regulation eliminates liquidity crises, it is fundamentally welfare-inferior to the \textit{laissez-faire} equilibrium.
 
-\vspace{0.3cm}
-\textbf{The Resource Waste}
+\textbf{In the model:} intermediaries are required to invest
+only in riskless projects \(K^S\).
+
 \begin{itemize}
-    \item \textbf{\textit{Laissez-faire}}: Intermediaries choose risky technologies to \textbf{economize on monitoring costs} ($\iota$). This results in "pseudo-safe" debt that defaults in state $l$ but is cheap to produce.
-    \item \textbf{Regulation}: Forces the payment of monitoring costs on \textit{all} issued liquidity.
+    \setlength{\itemsep}{0.35em}
+
+    \item Private liabilities are safe in both states.
+
+    \item Deposit insurance is no longer needed to preserve their
+    liquidity services.
 \end{itemize}
 
-\vspace{0.3cm}
-\textbf{Core Conclusion}
-\begin{itemize}
-    \item Regulation trades off a liquidity crisis for a \textbf{waste of real resources}.
-    \item \textcite{benigno2019} prove that \textit{laissez-faire} is constrained-efficient; thus, regulation reduces welfare by over-investing in costly safety.
-\end{itemize}
+\medskip
+
+\begin{columns}[T,onlytextwidth]
+
+%--------------------------------------------------
+\begin{column}{0.47\textwidth}
+
+\textbf{Public backing}
+
+\smallskip
+
+Asset purchases and guarantees complement private backing
+with the government's fiscal capacity in state \(l\).
+
+\end{column}
+
+%--------------------------------------------------
+\begin{column}{0.47\textwidth}
+
+\textbf{Private backing}
+
+Portfolio restrictions make the underlying projects safe,
+without requiring fiscal support in this model.
+
+\end{column}
+
+\end{columns}
+
+\medskip
+
+\textbf{The cost:} all private liquidity must now be backed by
+safe investment that incurs the monitoring cost \(\iota\).
+
 \end{frame}
 
+
+%-----------------------------------------------------------
+\begin{frame}[t]{The Welfare Cost of Mandated Safety}
+\small
+
+In this model, the safe-project restriction eliminates liquidity
+crises but lowers welfare relative to \textit{laissez-faire}.
+
+\medskip
+
+\begin{itemize}
+    \setlength{\itemsep}{0.65em}
+
+    \item \textbf{\textit{Laissez-faire}:}
+    Risky investment economizes on monitoring costs. The resulting
+    debt provides liquidity in state \(h\), but defaults in state \(l\).
+
+    \item \textbf{Mandated safety:}
+    Requiring all intermediaries to use \(K^S\) removes default
+    but raises the real resources spent on monitoring.
+
+    \item \textbf{Welfare result:}
+    The \textit{laissez-faire} allocation is constrained-efficient;
+    forcing safe investment sacrifices more resources than the
+    additional safety is worth \parencite{benigno2019}.
+\end{itemize}
+
+\medskip
+
+\textbf{Eliminating liquidity crises is not the same as maximizing welfare.}
+
+\end{frame}
 
 %===========================================================
 \section{General Discussion}
@@ -1631,13 +1909,12 @@ While regulation eliminates liquidity crises, it is fundamentally welfare-inferi
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 1: Supply of Liquidity: Hayek vs. Friedman ---
 \begin{frame}{Supply of Liquidity: The Classic Benchmarks}
 \small
 In a frictionless world ($\iota=0$) with no tax limits, both private and public systems can achieve the first best (consistent with Chapter 4).
 
 \vspace{0.3cm}
-\textbf{Hayek (1976): Free Banking}
+\textbf{\textcite{Hayek1976Denationalization}: Free Banking}
 \begin{itemize}
     \item Competition leads the private sector to supply sufficient "safe assets."
     \item \textbf{Alignment of Interests}: The liquidity premium reduces intermediaries' financing costs; thus, their profit motive aligns with society's need for liquidity.
@@ -1645,7 +1922,7 @@ In a frictionless world ($\iota=0$) with no tax limits, both private and public 
 \end{itemize}
 
 \vspace{0.3cm}
-\textbf{Friedman (1960): Narrow Banking}
+\textbf{\textcite{friedman1960program}: Narrow Banking}
 \begin{itemize}
     \item The government holds a monopoly on liquidity via a \textbf{100\% reserve requirement}.
     \item Intermediaries hold safe government debt ($B$) instead of illiquid capital; the government backs this debt through taxes.
@@ -1653,7 +1930,6 @@ In a frictionless world ($\iota=0$) with no tax limits, both private and public 
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 2: The Failure of Pure Systems under Frictions ---
 \begin{frame}{The Failure of Pure Systems under Frictions}
 \small
 With monitoring costs ($\iota > 0$) and tax limits ($b < \bar{q}$), neither "pure" system can satiate the demand for liquidity alone.
@@ -1673,7 +1949,6 @@ With monitoring costs ($\iota > 0$) and tax limits ($b < \bar{q}$), neither "pur
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 3: Policy Response: Nominal Targets in Crises ---
 \begin{frame}{Policy Response: Nominal Targets in Crises}
 \small
 When a crisis originates from the poor quality of private assets, policy must act to maintain the economy's macroeconomic trajectory.
@@ -1692,7 +1967,6 @@ When a crisis originates from the poor quality of private assets, policy must ac
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 4: Caution on Regulation and "Real Bills" ---
 \begin{frame}{Caution on Regulation and "Real Bills"}
 \small
 Modern regulations (e.g., \textbf{Basel III}) often mirror the \textbf{"Real Bills" doctrine}, requiring intermediaries to hold essentially risk-free assets \parencite{sargent2011}.
@@ -1729,9 +2003,8 @@ Modern regulations (e.g., \textbf{Basel III}) often mirror the \textbf{"Real Bil
 \end{frame}
 
 
-\section{Bibliography}
 \begin{frame}[allowframebreaks]{References}
-    \printbibliography % 'heading=none' prevents double titles
+    \printbibliography 
 \end{frame}
 
 \end{document}
