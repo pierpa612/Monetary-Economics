@@ -8,7 +8,7 @@
 \setbeamertemplate{navigation symbols}{}   % remove navigation buttons
 \setbeamertemplate{caption}[numbered]      % numbered captions
 \setbeamertemplate{itemize items}[triangle]
-\setbeamersize{text margin left=1.2cm,text margin right=1.2cm} % adjust to taste
+\setbeamersize{text margin left=1.2cm,text margin right=1.2cm}
 % -------------------- GLOBAL FONT SETTINGS --------------------
 
 % 1. Force the base beamer font to small
@@ -19,7 +19,6 @@
 \setbeamerfont{equation}{size=\small}
 
 % 3. Redefine \normalsize itself 
-% This ensures equations and lists (which look for \normalsize) use  instead.
 \let\oldnormalsize\normalsize
 \renewcommand{\normalsize}{\oldnormalsize\small}
 
@@ -33,6 +32,15 @@
 \usepackage{newpxtext,newpxmath} % Palatino-like font & math
 \usepackage{microtype}
 
+    \usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+    \usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+
+% -------------------- Bibliography --------------------
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
+\addbibresource{sources.bib}
+
 % -------------------- MATH, TABLES & GRAPHICS --------------------
 \usepackage{amsmath,amssymb,amsfonts,mathtools}
 \usepackage{bm,booktabs,siunitx,graphicx}
@@ -45,13 +53,6 @@
 \usepackage{xspace}
 \usepackage{csquotes}
 \usepackage{xcolor}
-
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
 
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
@@ -114,13 +115,6 @@
   \end{beamercolorbox}
 }
 
-% -------------------- METADATA --------------------
-\title[Part I — Currency and Money]{\textbf{Part I: Currency and Money}\\[2pt]\large Chapter 1 — The Value of Currency}
-\subtitle{Currency, Money, and Price-Level Determination}
-\author{Francesca}
-\institute{}
-\date{\today}
-
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
 {
@@ -169,7 +163,7 @@
 \end{columns}
 
 % ----- Footer text (bottom-right corner) -----
-\vspace*{2cm} % adjust if needed
+\vspace*{2cm} 
 \hfill{\large\textit{Prepared by Marcos Consuegra}}
 
 \end{frame}
@@ -285,13 +279,25 @@ Printed statement: “This certifies that there have been deposited in the Treas
 \includegraphics[width=0.7\linewidth]{Figures/Dollar.jpg}\\[0.4cm]
 \end{frame}
 
-
 \begin{frame}{British Pound Today}
 \centering
 
 \includegraphics[height=0.78\textheight,keepaspectratio]{Figures/Pounds.jpg}\\[0.1cm]
 {\scriptsize Printed statement: ``Bank of England. I promise to pay the bearer on demand the sum of five pounds.''}
 \end{frame}
+
+\begin{frame}{Price Level Evolution}
+\small
+{
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{Figures/PriceLevel.png}
+\caption{\tiny Source: \textcite{williamson2025}}
+\end{figure}
+}
+\end{frame}
+
 
 \begin{frame}{Three Properties of Currency}
 
@@ -429,7 +435,7 @@ i_t = i_t^X.
 \begin{itemize}
   \item From the budget constraint \eqref{eq: budget}, cash and bonds are \textbf{perfect substitutes} as media of exchange.
   \item Bonds pay a non-negative interest rate, while cash yields zero.
-  \item It follows, when $i_t>0$, bonds dominate cash, and money demand is zero.
+  \item It follows that, when $i_t>0$, bonds dominate cash, and money demand is zero.
   \item The existence of cash implies the \textbf{zero lower bound (ZLB)}:
   \[
   i_t \ge 0.
@@ -464,7 +470,7 @@ i_t = i_t^X.
 
 
 \begin{itemize}
-  \item Consumers cannot borrow indefinitely (i.e.\ hold a negative $B_{t-1}$ forever).
+  \item Consumers cannot borrow indefinitely (i.e.,\ hold a negative $B_{t-1}$ forever).
   \item Moreover, their debt—carrying a default-free interest rate $i_t$—must be repaid with certainty. Debt must be backed by the present discounted value (PDV) of future net surpluses. 
 \end{itemize}
 \noindent\textbf{Nominal borrowing limit}
@@ -527,7 +533,7 @@ R_{t,t+j} = \prod_{i=1}^{j} \frac{1}{1 + r_{t+i-1}},
 
 
 \begin{itemize}
-  \item The borrowing limit ~(\ref{eq:real_borrowing}) is \textbf{equivalent} to the household’s intertemporal budget constraint, using the flow budget constraint (\ref{eq: budget}).
+  \item The borrowing limit \eqref{eq:real_borrowing} is \textbf{equivalent} to the household’s intertemporal budget constraint, using the flow budget constraint (\ref{eq: budget}).
 \end{itemize}
 
 \vspace{0.25cm}
@@ -773,10 +779,6 @@ C_t=Y.
 \small
 
 \begin{itemize}
-  \item In equilibrium, goods-market clearing implies
-  \[
-  C_t = Y.
-  \]
   \item Substituting $C_t=Y$ into the Euler equation~\eqref{eq:euler} gives the Fisher equation.
 \end{itemize}
 
@@ -900,7 +902,7 @@ such that:
   \[
   B_t^{F}=B_t^{C}+B_t,\qquad X_t^{C}=X_t,\qquad C_t=Y;
   \]
-  \item the tax sequence $\{T_t\}_{t=t_0}^{\infty}$ satisfies Treasury solvency \eqref{eq: TreasurySolvency}, at each point in time, given that Treasury's debt follows (\ref{eq: TBC}).
+  \item the tax sequence $\{T_t\}_{t=t_0}^{\infty}$ satisfies Treasury solvency \eqref{eq: TreasurySolvency}, at each point in time, given that the Treasury's debt follows (\ref{eq: TBC}).
 
 \end{enumerate}
 
@@ -953,7 +955,7 @@ Without a fully specified monetary and fiscal policy, the model does not determi
 \begin{frame}{Value of the Currency: Limits of Interest-Rate Policy}
 \begin{itemize}
     \item We show that interest-rate policy alone cannot determine the currency's value.
-    \item Using the Fisher equation (\ref{eq: Fisher}), if the CB pegs $i_t = i$, only the rate of price changes is determined, i.e. $\frac{P_{t+1}}{P_{t}}$, not the price level itself.
+    \item Using the Fisher equation (\ref{eq: Fisher}), if the CB pegs $i_t = i$, only the rate of price changes is determined, i.e., $\frac{P_{t+1}}{P_{t}}$, not the price level itself.
     \item This indeterminacy result also holds with active policies reacting to deviations from a target $\bar{P}$ as the following:
 \end{itemize}
 \textbf{Policy Rule}
@@ -971,25 +973,20 @@ Without a fully specified monetary and fiscal policy, the model does not determi
     \begin{equation} \label{eq: price_level_rule}
         \frac{P_{t+1}}{P_t} = \max \left\{ \left(\frac{P_t}{\bar{P}} \right)^\phi, \beta \right\}.
     \end{equation}
-    \item For $\phi > 0$, infinite solutions exist, all indexed by $P_{t_0} \in (0,\infty)$ :
+    \item For $\phi > 0$, infinite solutions exist, all indexed by $P_{t_0} \in (0,\infty)$:
     \begin{itemize}
         \item Stationary solution exists only if $P_{t_0} = \bar{P}$
         \item $P_{t_0} > \bar{P} \Rightarrow $  inflationary path;  
         $P_{t_0} < \bar{P}\Rightarrow $  deflationary path
         \end{itemize}
     \item For $\phi = 0$, infinite stationary solutions exist, all indexed by $P_{t_0} \in (0,\infty)$
-    \item \textbf{Conclusion:} Interest-rate rules, even Taylor-type rules, cannot uniquely determine the price level without specifying appropriately additional policy instruments (\textit{the other degrees of freedom}).
+    \item \textbf{Conclusion:} Interest-rate rules, even Taylor-type rules, cannot uniquely determine the price level without appropriately specifying additional policy instruments (\textit{the other degrees of freedom}).
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Phase Diagram Illustration}
 \centering
-% Include the figure if it exists, otherwise display placeholder text
-\IfFileExists{Figures/Figure2.png}{%
-    \includegraphics[height=0.7\textheight,keepaspectratio]{Figures/Figure2.png}%
-}{%
-    \textit{(Insert Figure2.png here)}%
-}
+\includegraphics[height=0.7\textheight,keepaspectratio]{Figures/Figure2.png}
 
 \vspace{0.5em}
 
@@ -1013,9 +1010,9 @@ If $P_t \le \beta^{1/\phi}\bar P$, the deflation rate is $\beta$ (with $0<\beta<
     \item \textbf{CB liabilities} are redeemable in \textbf{units of themselves}, and can therefore be issued in \textbf{unlimited supply}.
   \end{itemize}
     \vspace{0.15cm}    
-    \item In FTPL the CB \textbf{fully guarantees} treasury debt. Therefore, the solvency condition \eqref{DebtBB} no longer constraints the path of taxes.
+    \item In FTPL the CB \textbf{fully guarantees} treasury debt. Therefore, the solvency condition \eqref{DebtBB} no longer constrains the path of taxes.
     \vspace{0.15cm}
-    \item The government budget constraints can be now consolidated, by using \eqref{CBBC1}, \eqref{BudgetT} and bond market clearing \eqref{eq: Bonds}:
+    \item The government budget constraints can now be consolidated, by using \eqref{CBBC1}, \eqref{BudgetT} and bond market clearing \eqref{eq: Bonds}:
     \end{itemize}
 \textbf{Consolidated Government Budget Constraint}
     \begin{equation} \label{eq: gov_budget}
@@ -1033,7 +1030,7 @@ Given that tax policy is no longer constrained by solvency condition \eqref{eq: 
 with $\{P_t, i_t, X_t \}_{t=t_0}^\infty \geq 0$ that satisfies:
 \begin{itemize}
   \item Euler Equation (\ref{eq: Fisher})
-  \item Intertemporal resource constaint (\ref{eq: IBCTT})
+  \item Intertemporal resource constraint (\ref{eq: IBCTT})
   \item Interest-rate rule (\ref{eq: int_rule})
   \item Consolidated government budget constraint (\ref{eq: gov_budget})
 \end{itemize}
@@ -1058,7 +1055,7 @@ Two policy instruments must be specified in addition to the interest rate:
     \frac{T_t}{P_t} = (1-\beta)\tau, \quad \tau>0.        
     \end{equation}
     \vspace{0.25cm}
-    \item Substituting into the intertemporal budget condition (\ref{eq: IBCTT}) implies:
+    \item Substituting into the intertemporal resource constraint (\ref{eq: IBCTT}) implies:
     \begin{equation} \label{Price_Level}
      P_{t_0} = \frac{B_{t_0-1} + X_{t_0-1}}{\tau}.
     \end{equation}
@@ -1111,21 +1108,80 @@ Two policy instruments must be specified in addition to the interest rate:
 
   \begin{itemize}
     \item If the equilibrium price level $P_{t_0}$ is too low relative to debt obligations  
-    (i.e.\ the LHS of~\eqref{Eq:Example} $> \tau$), the Treasury is \textbf{insolvent} without the backing of the CB.
+    (i.e.,\ the LHS of~\eqref{Eq:Example} $> \tau$), the Treasury is \textbf{insolvent} without the backing of the CB.
     \item To restore solvency, the Treasury would need to raise taxes ($\tau$), and change its tax policy.
   \end{itemize}
 
   \item \textbf{Implication:}  
   Fiscal policy can determine the price level only if the CB fully backs the Treasury’s debt.
-
-  \item \textbf{Open question:}  
-  Why should the CB back the Treasury and allow it to influence the price level?
-
+\end{itemize}
+\end{frame}
+\begin{frame}{Loss of Fiscal Backing: An Early Example}
+\begin{itemize}
+    \item Why can fiscal policy affect the value of money, even when the issuer is credible?
+    \item Venice in the 17th century provides a useful historical case: Banco del Giro
+          liabilities were ledger money issued by the public bank itself with no formal separation
+          from the state.
+    \item The value of Giro money rested on contingent fiscal backing:
+          the expectation that the Republic would sustain it through redemption in specie
+          and future revenues.
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Venice 1629--1631: Fiscal Monetization}
+\begin{itemize}
+    \item In normal times, the Republic sustained confidence in Giro money convertibility by
+          limiting issuance and preserving the expectation of future backing.
+    \item During the famine and plague of 1629--1631, the Senate expanded Giro
+          balances to finance emergency payments \textbf{without} a corresponding increase
+          in real or fiscal backing.
+    \item The expansion was not a free lunch: nominal liabilities rose while backing
+          per unit of money fell, producing depreciation of Giro money relative to specie.
+\end{itemize}
+\end{frame}
 
-% ======================================
+\begin{frame}{Depreciation of Giro Money}
+\begin{center}
+\includegraphics[width=0.80\linewidth]{Figures/Screenshot_Masciandaro.jpg}
+\end{center}
+\vspace{0.05cm}
+\begin{center}
+{\scriptsize\textcolor{gray}{%
+Market value of Giro bank money in silver grains.
+Source: \textcite{masciandaro2021}.}}
+\end{center}
+\end{frame}
+
+\begin{frame}{Balance-Sheet Interpretation}
+\small
+
+\[
+\text{Value of Giro money}
+\quad \longleftrightarrow \quad
+\frac{\text{expected fiscal/specie backing}}{\text{Giro liabilities}}
+\]
+
+\vspace{0.25cm}
+
+\begin{itemize}
+    \item Before the crisis, Giro liabilities were supported by the expectation that
+          the Republic would preserve their value through specie and future revenues.
+    \item During the shock:
+    \[
+    \text{Giro liabilities} \uparrow
+    \qquad \text{but} \qquad
+    \text{real/fiscal backing did not rise proportionally.}
+    \]
+    \item The price of Giro money therefore had to fall relative to specie:
+    \[
+    \frac{\text{backing}}{\text{liabilities}} \downarrow
+    \quad \Rightarrow \quad
+    \text{Banco money depreciates.}
+    \]
+\end{itemize}
+\end{frame}
+
+%======================================
 \section{Central Bank Theory of the Price Level}
 % ======================================
 
@@ -1204,7 +1260,7 @@ Two policy instruments must be specified by the CB in addition to the interest r
 
 \begin{frame}{Real Transfer Policy}
 \begin{itemize}
-    \item Consider a real transfer policy (i.e. a commitment to a sequence of remittances indexed to the price level) : $T_t^C / P_t = (1-\beta) \tau^C$, $\tau^C>0$.
+    \item Consider a real transfer policy (i.e., a commitment to a sequence of remittances indexed to the price level): $T_t^C / P_t = (1-\beta) \tau^C$, $\tau^C>0$.
     \vspace{0.25cm}
     \item Substituting into \eqref{eq:IBCCB} determines the initial price level:
     \begin{equation} \label{PdetC}
@@ -1243,36 +1299,90 @@ Two policy instruments must be specified by the CB in addition to the interest r
   \end{equation}
   
   \vspace{0.15cm}
-  \item The term $\tfrac{1}{P_{t_0}}$ represents the \textbf{price of CB equity} in units of goods.
+  \item The value of money $\tfrac{1}{P_{t_0}}$ is the \textbf{price of CB equity} in units of goods.
 \end{itemize}
 
 \end{frame}
 
-
 \begin{frame}{CBTPL: Interpretation and Policy Requirements}
 
-
 \begin{itemize}
-  \item Equation~\eqref{KeyN} highlights the link between the CB’s balance sheet 
-  and the determination of the price level.
-
-  \vspace{0.3cm}
-  \item Two key requirements for \textbf{price-level determination:}
-  \begin{itemize}
+  \item Equation~\eqref{KeyN} highlights that the value of money, hence the price level, is tied to the \textbf{real backing} 
+  of CB equity and the expected flow of future remittances.
+  
+  \vspace{0.2cm}
+  \item This gives rise to two requirements for \textbf{price-level determination:}
+  \begin{enumerate}
     \item The CB must receive an initial \textbf{transfer} at time $t_0$ 
     (from the Treasury or the private sector) to ensure positive net worth.
     \item The CB must hold \textbf{default-free securities} (e.g., $B^C$) 
     to back its liabilities.
-  \end{itemize}
+  \end{enumerate}
 
-  \vspace{0.3cm}
-  \item Intuition:  
-  The value of money, hence the price level, is tied to the \textbf{real backing} 
-  of the CB’s equity and the expected flow of future remittances.
 \end{itemize}
 
 \end{frame}
 
+\begin{frame}{CB Net Worth and Inflation}
+    \begin{itemize}
+        \item Before examining the two requirements, we assess whether 
+        CB financial strength and inflation are empirically related.
+        \item \textcite{stella2002, stella2008} provides evidence 
+        on this relationship.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Central Bank Losses (1987–1992)}
+    \small
+    \begin{itemize}
+        \item Persistent annual losses (as \% of GDP) demonstrate that many central banks operate with negative equity.
+    \end{itemize}
+    
+
+    \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{lcccccc}
+        \toprule
+        \textbf{Country} & \textbf{1987} & \textbf{1988} & \textbf{1989} & \textbf{1990} & \textbf{1991} & \textbf{1992} \\
+        \midrule
+        Argentina   & -0.7\% & -0.5\% & -4.5\% & -0.7\% & -0.4\% & -0.1\% \\
+        Chile       & -3.1\% & -3.2\% & -1.8\% & -2.2\% & -1.1\% & -1.2\% \\
+        Costa Rica  & -3.5\% & -3.3\% & -2.8\% & -2.0\% & -1.9\% & -2.0\% \\
+        Jamaica     & -5.7\% & -5.4\% & -5.4\% & -5.0\% & -4.3\% & -5.6\% \\
+        Nicaragua   & -5.0\% & -8.0\% & -13.8\% & -2.8\% & -0.7\% & -1.1\% \\
+        Uruguay     & -2.8\% & -3.1\% & -3.4\% & -3.6\% & -2.2\% & -1.6\% \\
+        \bottomrule
+                \tiny Source: Selected data reported in \textcite{stella2002}.
+    \end{tabular}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Weakly Capitalized CBs and Higher Inflation}
+\begin{itemize}
+    \item \textcite{stella2008} provides strong evidence that weakly capitalized central banks 
+    are associated with systematically higher inflation.\footnote{\tiny A CB 
+    is classified as \textit{weak} if the sum of capital and other items net 
+    (OIN) in the IFS data was negative in 1992, 1997, or 2004, and as 
+    \textit{strong} if that sum was positive. OIN is the residual balance 
+    sheet item and serves as a proxy for both financial strength and reporting 
+    transparency.}
+\end{itemize}
+\begin{center}
+    \begin{tabular}{lcc}
+      \toprule
+      & \textbf{Weak CB} & \textbf{Strong CB} \\
+      \midrule
+      Mean inflation  & 23.8\,\% & 11.2\,\% \\
+      Observations    & 111      & 328      \\
+      \midrule
+      \multicolumn{3}{l}{$t$-stat.\ (one-tail):
+        $3.28$\quad $p < 0.01$} \\
+      \bottomrule
+    {\tiny
+    Data source: International Financial Statistics (1992, 1997, 2004).}
+    \end{tabular}
+    \end{center}
+\end{frame}
 
 \begin{frame}{Requirement 1 -- Initial Transfer}
 \begin{itemize}
@@ -1284,12 +1394,28 @@ Two policy instruments must be specified by the CB in addition to the interest r
      \quad \text{with} \quad \Psi_t^C = i_{t-1} N_{t-1}^C.
     \]
     \vspace{0.25cm}
-    \item If $N_{t-1}^C = 0$, then profits $\Psi_t^C = 0$ for all $t$ and $N_{t}$ cannot be positive.
+    \item If $N_{t-1}^C = 0$, then profits $\Psi_t^C = 0$ for all $t$ and $N^C_{t}$ cannot be positive.
     \vspace{0.25cm}
     \item  An initial transfer (real or nominal) from the Treasury or private sector is required to give the CB positive equity.
     \vspace{0.25cm}
     \item Remark: 
     This requirement can be relaxed in models where the CB holds gold or collects seigniorage.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Requirement 1: How the ECB was Capitalized}
+
+\begin{itemize}
+    \item   The ECB's founding in 1999 directly illustrates Requirement 1.
+    \item   The ECB could not build net worth on its own.
+    \item Two transfers were made at founding:
+  \begin{itemize}
+    \item \textbf{€5\,bn} in subscribed capital from euro-area
+          national central banks.
+    \item \textbf{€39.5\,bn} in foreign-exchange assets transferred
+          by Stage~III EMU countries in early 1999.
+  \end{itemize}
 \end{itemize}
 \end{frame}
 
@@ -1304,7 +1430,52 @@ Two policy instruments must be specified by the CB in addition to the interest r
 
   \vspace{0.25cm}
   \item Holding \textbf{default-free nominal securities} is essential for maintaining price-level control.
+  
+  \vspace{0.25cm}
+  \item The assumption of default-free government debt, however, deserves scrutiny in practice.
+
 \end{itemize}
+
+\end{frame}
+
+\begin{frame}{Are Government Bonds Risk-Free?}
+
+\begin{itemize}
+  \item Even within the Eurozone, sovereign bonds \textbf{are not equivalent in credit risk}: 
+  markets price them differently, and rating agencies assign distinct ratings.
+
+  \item In some instances, sovereign bonds can trade \textbf{at higher yields than corporate debt}.
+
+  \item The following evidence from the Eurozone illustrates both dimensions.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Not All Sovereign Bonds Are Equally Safe}
+
+\begin{center}
+  \includegraphics[width=0.78\linewidth]{Figures/EU_Yields.png}
+\end{center}
+\begin{center}
+{\tiny{%.
+Source: Investing.com, S\&P Global Ratings, April 2026.}}    
+\end{center}
+
+
+\end{frame}
+
+
+\begin{frame}{Corporate Debt Trading Safer than Sovereigns}
+
+\begin{center}
+  \includegraphics[width=0.70\linewidth]{Figures/Screenshot_FT.png}
+\end{center}
+\begin{center}
+{\tiny{%
+Source: Financial Times (\cite{smith2025}), iBoxx, Goldman Sachs Global Investment Research.}}  
+\end{center}
+
+
 
 \end{frame}
 
@@ -1325,13 +1496,12 @@ Two policy instruments must be specified by the CB in addition to the interest r
   \end{itemize}
   
   \vspace{0.2cm}
-  \item The \textbf{CBTPL} therefore shows how the CB alone can \textbf{anchor the price level}, provided it starts with \textbf{a positive net worth}.
+  \item The \textbf{CBTPL} therefore shows how the CB alone can \textbf{anchor the price level}, provided it starts with \textbf{positive net worth} and holds \textbf{default-free assets}.
 \end{itemize}
 
 \end{frame}
 
-
-\begin{frame}{Example: Nominal Remittances Policy}
+\begin{frame}{Does a Nominal Remittances Policy ensure Determinacy?}
 \begin{itemize}
     \item Considering a nominal remittances policy:
     \[
@@ -1351,7 +1521,7 @@ Two policy instruments must be specified by the CB in addition to the interest r
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Implications}
+\begin{frame}{Nominal vs. Real Remittances Policy}
 \begin{itemize}
     \item With a nominal remittances policy:
     \vspace{0.15cm}
@@ -1367,6 +1537,7 @@ Two policy instruments must be specified by the CB in addition to the interest r
     \item However, allowing the CB to trade in gold can remove the non-monetary equilibrium and uniquely determine prices without relying on Treasury transfers.
 \end{itemize}
 \end{frame}
+
 
 % ======================================
 \section{A Model with Gold Holdings}
@@ -1394,7 +1565,7 @@ Two policy instruments must be specified by the CB in addition to the interest r
 \sum_{t=t_0}^{\infty} \beta^{t-t_0} \big[ U(C_t) + Z(g_t) \big],
 \label{eq: utility_gold}
 \end{equation}
-where $g_t$ represents the households gold holdings providing utility.
+where $g_t$ represents the household's gold holdings providing utility.
 
 \vspace{0.3cm}
 \textbf{Properties}
@@ -1500,7 +1671,7 @@ where $Z_g(\cdot)$ is the derivative of $Z(\cdot)$ with respect to gold holdings
         \frac{Z_g(g^S - g_t^C)}{U_c(Y)} \,(g_{t_0-1}^C - g_t^C).
     \end{equation}
 
-    \item Using \eqref{eq: FOC_gold} and \eqref{gold_term} in \eqref{IBC_Gold1}, we can rewrite the CB intertemporal resource constrain as:
+    \item Using \eqref{eq: FOC_gold} and \eqref{gold_term} in \eqref{IBC_Gold1}, we can rewrite the CB intertemporal resource constraint as:
     \begin{equation}
         \frac{B_{t_0-1}^C - X_{t_0-1}}{P_{t_0}} + \mathcal{G}_{t_0-1} =
         \sum_{t=t_0}^{\infty} \beta^{t-t_0} \frac{T_t^C}{P_t} .
@@ -1714,8 +1885,8 @@ completing the proof.
 We show, now, that (\ref{eq: budget}) and (\ref{eq:real_borrowing}) imply (\ref{Blimit}). We
 have shown that $\sum_{t=t_{0}}^{\infty }R_{t_{0},t}C_{t}$ is finite and
 bounded above as in (\ref{IBCCApp})$.$ We take the limit for $k\rightarrow
-\infty $ in (\ref{A1}) and comparing with (\ref{IBCCApp}), we obtain (\ref%
-{Blimit}), i.e.%
+\infty $ in (\ref{A1}) and compare with (\ref{IBCCApp}), we obtain (\ref%
+{Blimit}), i.e.,%
 \begin{equation*}
 \lim_{k\rightarrow \infty }R_{t_{0},k+1}\frac{B_{k}+X_{k}}{P_{k+1}}\geq 0.
 \end{equation*}%
@@ -1732,7 +1903,7 @@ R_{t_{0},k+1}\frac{B_{k}+X_{k}}{P_{k+1}}\leq \frac{B_{t_{0}-1}+X_{t_{0}-1}}{%
 P_{t_{0}}}+\sum_{t=t_{0}}^{k}R_{t_{0},t}\left( Y_{t}-\frac{T_{t}}{P_{t}}%
 \right) .
 \end{equation*}%
-Taking the limit on both side of the above inequality for $k\rightarrow
+Taking the limit on both sides of the above inequality for $k\rightarrow
 \infty $ and using (\ref{Blimit}), the borrowing limit (\ref{eq:real_borrowing}) follows.
 \begin{center}
 \hyperlink{limit}{\beamerbutton{Back to Limit Constraint}}
@@ -1879,6 +2050,16 @@ P_t C_t = P_t Y \quad \Rightarrow \quad \, C_t = Y \, .
 \hyperlink{market}{\beamerbutton{Back to Market Clearing}}
 \end{center}
 \end{frame}
+
+%====================================================
+\section{Bibliography}
+% =====================================================
+
+\begin{frame}{References}
+\printbibliography
+
+\end{frame}
+
 
 % ===== END =====
 \end{document}
