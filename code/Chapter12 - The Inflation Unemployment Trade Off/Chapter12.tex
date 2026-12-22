@@ -98,12 +98,6 @@
 \newcommand{\mc}[1]{\mathcal{#1}}
 \newcommand{\bb}[1]{\mathbb{#1}}
 
-% -------------------- METADATA --------------------
-\title[Chapter 12 — Phillips Curve]{\textbf{Monetary Economics and Policy}\\[2pt]\large Chapter 12 — The Inflation Unemployment Trade Off}
-\author{Pierpaolo Benigno}
-\institute{}
-\date{\today}
-
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
 {
@@ -113,7 +107,7 @@
 }
 
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=apa]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
 
 \begin{document}
@@ -233,7 +227,7 @@
 \begin{itemize}
   \item A literal Phillips reading suggests no unique \enquote{full-employment} anchor—rather, a menu of inflation/unemployment pairs.
   \item The immediate classical objection: wage/price inflation cannot permanently affect unemployment.
-  \item \textcite{friedman1969optimum} and \textcite{Phelps1968}:
+  \item \textcite{friedman1968role} and \textcite{Phelps1968}:
   \begin{itemize}
     \item confine the inflation--unemployment trade-off to the \textbf{short run};
     \item introduce \textbf{inflation expectations};
@@ -311,7 +305,7 @@ E_{t_0}\left\{ \sum_{t=t_{0}}^{\infty }\beta ^{t-t_{0}}\left[ \ln
 C_{t}-\int_{0}^{1}\frac{(L_{t}(i))^{1+\eta }}{1+\eta }di\right] \right\},
 \label{eq1}
 \end{equation}
-with rate of time preferences $0<\beta<1$.
+with discount factor $0<\beta<1$.
 \begin{itemize}
     \item Consumption is a Dixit--Stiglitz aggregator of a continuum of consumption goods $C_t=\left[\int_0^1 C_t(j)^{\frac{\theta-1}{\theta}}\,dj\right]^{\frac{\theta}{\theta-1}}$ where $\theta>1$ is the elasticity of substitution between goods $C(j)$ with $j \in [0,1]$. 
     \item Households optimize with respect to their consumption, saving plans. We assume they have access to an ample spectrum of assets to trade in and that financial markets are complete. 
@@ -327,9 +321,9 @@ _{t}+\Psi _{t}^{w}-T_{t}.
 \end{equation}
 \begin{itemize}
     \item $B_t$ is the value of a portfolio with next-period state-contingent payoff $\mathcal{W}_{t+1}$ such that $B_t = E_t(\tilde{R}_{t,t+1}\mathcal{W}_{t+1})$ and nominal discount factor $\tilde{R}_{t,t+1}$ defined in Chapter~5.
-    \item Right-hand side represents resources held a time $t$: The payoff of their portfolio $\mathcal{W}_{t+1}$, income $W_t(i)L_t(i)$ for each cohort of workers $i$ and nominal wage $W(i)$, firm profits $\Psi$ less taxes $T$ and profits of the workers' unions $\Psi^w$.
+    \item Right-hand side represents resources held at time $t$: The payoff of their portfolio $\mathcal{W}_{t}$, income $W_t(i)L_t(i)$ for each cohort of workers $i$ and nominal wage $W(i)$, firm profits $\Psi$ less taxes $T$ and profits of the workers' unions $\Psi^w$.
     \item Left-hand side represents spending: Households purchase consumption goods $C_t$ at price $P_t$ and the portfolio of value $B_t$. 
-    \item The houeshold problem yields a standard intertemporal budget constraint as in Chapter~5.
+    \item The household problem yields a standard intertemporal budget constraint as in Chapter~5.
 \end{itemize}
 \end{frame}
 
@@ -519,7 +513,65 @@ An increase in the price level \(P_t\) shifts both \(LD\) and \(LS\) upward to \
 %===========================================================
 \section{Keynesian Unemployment}
 \label{SectionKU}
-%===========================================================
+%=========================================================== 
+
+%==================================================
+\begin{frame}[t]{Downward Nominal Wage Rigidity}
+\small
+
+In this model, \textbf{downward nominal wage rigidity} generates
+\textbf{Keynesian unemployment}: weak demand raises unemployment
+when nominal wages cannot adjust downward.
+
+\medskip
+
+\begin{columns}[T,onlytextwidth]
+
+% -------- Left column: evidence --------
+\begin{column}{0.42\textwidth}
+
+\textbf{U.S. evidence: 2006 versus 2011}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.35em}
+
+    \item A \textbf{spike at zero}: many workers report
+    no annual nominal wage change.
+
+    \item The share with \textbf{unchanged wages} rose from
+    about \textbf{12\% in 2006} to \textbf{16\% in 2011}.
+
+    \item Wage cuts became only slightly more frequent.
+\end{itemize}
+
+\end{column}
+
+% -------- Right column: figure --------
+\begin{column}{0.55\textwidth}
+\centering
+
+\includegraphics[width=0.8\linewidth]{Figures/Screenshot_Daly.png}
+
+\par\smallskip
+
+{\tiny
+Distribution of 12-month nominal wage changes, 2006 and 2011.\\
+Source: \textcite{DalyHobijnNi2013}, Figure 1;
+CPS and authors' calculations.
+\par}
+
+\end{column}
+
+\end{columns}
+
+\medskip
+
+{\footnotesize
+\textbf{Modeling choice:} a floor on nominal wages captures this
+asymmetry; it does not imply that wage cuts never occur.
+\par}
+
+\end{frame}
 
 \begin{frame}{Keynesian Unemployment via Downward Nominal Wage Rigidity}
 \begin{itemize}
@@ -540,7 +592,7 @@ W_t(i)=\max\left\{\textcolor{red}{W},\ \mu^w C_t L_t(i)^\eta \right\}.
 
 \begin{frame}{Labor Demand in Terms of Nominal Spending}
 \begin{itemize}
-    \item By using $Y_t = A_tL_t^{\alpha_L}$ and defining nominal spending as $\tilde{Y} = P_tY_t$ we can rewrite labor demand \eqref{eq3}: 
+    \item By using $Y_t = A_tL_t^{\alpha_L}$ and defining nominal spending as $\tilde{Y}_t = P_tY_t$ we can rewrite labor demand \eqref{eq3}: 
     \begin{align*}
         L_t=\frac{1}{W_t}\frac{\tilde{Y}_t}{\mu_t}.
     \end{align*}
@@ -558,14 +610,14 @@ L_t=\frac{1}{\textcolor{red}{W}}\frac{\tilde{Y}_t}{\mu_t}.
     \begin{align*}
         L_t^s=\left(\frac{\textcolor{red}{W}}{\tilde{Y}_t}\right)^{\frac{1}{\eta}}
     \end{align*}
-    \item Recall that employment is $L_t = \frac{1}{\textcolor{red}{W}}\frac{\tilde{Y}}{\mu_t}$, unemployment rate is then given by: 
+    \item Recall that employment is $L_t = \frac{1}{\textcolor{red}{W}}\frac{\tilde{Y}_t}{\mu_t}$, unemployment rate is then given by: 
     \begin{align*}
         u_t=1-\frac{L_t}{L_t^s}
 =1-\frac{1}{\mu_t}\left(\frac{\tilde{Y}_t}{\textcolor{red}{W}}\right)^{1+\frac{1}{\eta}}.
     \end{align*}
     \begin{itemize}
         \item $u_t$ decreases in nominal spending $\tilde{Y}_t$ and increases in the markup $\mu_t$.
-        \item Policy that increases nominal spending $\tilde{Y}_t$ reduced unemployment, when labor market is slack.
+        \item Policy that increases nominal spending $\tilde{Y}_t$ reduces unemployment, when the labor market is slack.
     \end{itemize}
 \end{itemize}
 \end{frame}
@@ -657,7 +709,7 @@ L_t=\frac{1}{\textcolor{red}{W}}\frac{\tilde{Y}_t}{\mu_t}.
         L_{t}=\frac{1}{\mu _{t}}\frac{P_{t}Y_{t}}{W_{t}}. 
         \label{eq9}
     \end{align}
-    \item ...but wages are set with the previous-period information.
+    ...but wages are set with the previous-period information.
     \item This framework generates a short-run Phillips curve relation around the natural rate.
 \end{itemize}
 \end{frame}
@@ -755,7 +807,7 @@ L_t=\frac{1}{\textcolor{red}{W}}\frac{\tilde{Y}_t}{\mu_t}.
 \label{InflUnemplFigures}
 \centering
 \vspace{-0.2cm}
-\includegraphics[height=0.65\textheight,keepaspectratio]{Figures/Figure24.eps}
+\includegraphics[height=0.62\textheight]{Figures/US_Infl_Exp_Unemp.pdf}
 
 \vspace{0.3cm}
 \small
@@ -878,7 +930,7 @@ L_t=\frac{1}{\textcolor{red}{W}}\frac{\tilde{Y}_t}{\mu_t}.
         + \frac{1 - \beta}{\beta(\gamma_2 - 1)}
       \right)\pi .
     \]
-    \item Using \eqref{eq16} and \eqref{eq18}, this simplifies to
+    \item Using \eqref{eq16} and \eqref{eq17}, this simplifies to
     \begin{align}
         p_{t}=\gamma _{1}(\pi +p_{t-1})+(1-\gamma _{1})\tilde{y}_{t}.
         \label{eq18}
@@ -906,46 +958,125 @@ L_t=\frac{1}{\textcolor{red}{W}}\frac{\tilde{Y}_t}{\mu_t}.
 %===========================================================
 \section{A L-shaped New-Keynesian Phillips Curve}
 \label{Inv-L}
-%===========================================================
-
-% -----------------------------------------------------------
 \begin{frame}{Inflation and Unemployment in the US (Time Series)}
 \label{InflUnemplFiguresTS}
 \centering
-\vspace{-0.2cm}
-\includegraphics[height=0.60\textheight,keepaspectratio]{Figures/Figure24.eps}
-
-\vspace{0.3cm}
-\small
+\includegraphics[height=0.62\textheight]{Figures/US_Infl_Exp_Unemp.pdf}
+\par
+{\tiny Sources: BLS via FRED (CPILFESL, UNRATE); Federal Reserve Bank of Philadelphia, Livingston Survey.\par}
 \begin{itemize}
-  \item Evolution of U.S. inflation and inflation expectations (top panel) and the unemployment rate (bottom panel).
+  \item Inflation fell modestly when unemployment spiked in 2009 and 2020, but rose sharply in 2021 to 2022 as unemployment fell back toward 3.7\%.
 \end{itemize}
 \end{frame}
+\begin{frame}[t]{Possible Explanation: Labor Market Tightness}
+\small
 
-% -----------------------------------------------------------
-\begin{frame}{Inflation and Unemployment in the US (Scatter Plots)}
-\label{InflUnemplFiguresSC}
+\begin{columns}[T,onlytextwidth]
+
+% -------- Left column: interpretation --------
+\begin{column}{0.43\textwidth}
+
+\textbf{Tightness:} job openings per unemployed person, \(v/u\).
+
+\begin{itemize}
+    \setlength{\itemsep}{0.35em}
+
+    \item \(v/u<1\): fewer openings than unemployed workers.
+
+    \item \(v/u>1\): the \textbf{labor-shortage regime}, with
+    a stronger inflation response in
+    \textcite{BenignoEggertsson2023}.
+
+    \item \textbf{May 2021:} \(v/u\) exceeded 1 while
+    unemployment was still \textbf{5.8\%}.
+\end{itemize}
+
+\end{column}
+
+% -------- Right column: figure --------
+\begin{column}{0.54\textwidth}
 \centering
-\vspace{-0.2cm}
-\includegraphics[height=0.78\textheight,keepaspectratio]{Figures/Figure27.eps}
 
-\small
-\begin{itemize}
-  \item Scatter plots of CPI inflation and the unemployment rate for different U.S. samples.
-\end{itemize}
+\includegraphics[width=0.8\linewidth]{Figures/US_vu_ratio.pdf}
+
+\par\smallskip
+
+{\tiny
+Ratio constructed from job-opening and unemployment levels.
+Shaded: NBER recessions.
+Sources: BLS via FRED (JTSJOL, UNEMPLOY;
+UNRATE for the unemployment rate).
+\par}
+
+\end{column}
+
+\end{columns}
+
+\medskip
+
+\textbf{Unemployment alone can understate firms' hiring pressure.}
+
 \end{frame}
 
-\begin{frame}{Missing Disinflation and Post-COVID Inflation}
-\small
-\begin{itemize}
-  \item \textbf{Missing disinflation (Great Recession \& COVID):} Slide~\ref{InflUnemplFiguresTS} shows that large unemployment spikes did not generate large disinflations \(\Rightarrow\) a very flat Phillips curve in slack markets.
-  \vspace{1em}
-  \item \textbf{Post-COVID surge:} Inflation rose sharply once labor markets became unusually tight (Slide~\ref{InflUnemplFiguresTS}) \(\Rightarrow\) a steep/vertical segment near full employment.
-  \vspace{1em}
-  \item \textbf{Kinked \enquote{L-curve}} \parencite{BenignoEggertsson2023}: scatter evidence in Slide~\ref{InflUnemplFiguresSC}; vertical segment around \(u^{n}\approx 3.7\%\), flat segment around \(\pi \approx 2\%\).
-\end{itemize}
-\end{frame}
 
+%==================================================
+\begin{frame}[t]{Missing Disinflation and Post-COVID Inflation}
+\label{InflUnemplFiguresSC}
+\small
+
+\begin{columns}[T,onlytextwidth]
+
+% -------- Left column: episodes --------
+\begin{column}{0.43\textwidth}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.40em}
+
+    \item \textbf{After 2008:} high unemployment was not
+    followed by sustained deflation.
+
+    \item \textbf{2022:} inflation surged as \(v/u\)
+    approached 2, with unemployment near \(3.6\%\).
+
+    \item \textbf{2022--2024:} inflation declined as \(v/u\)
+    moved back toward 1, with a relatively small rise
+    in unemployment.
+\end{itemize}
+
+\end{column}
+
+% -------- Right column: figure --------
+\begin{column}{0.54\textwidth}
+\centering
+
+\includegraphics[width=0.8\linewidth]{Figures/US_Infl_Unemp.pdf}
+
+\par\smallskip
+
+{\tiny
+Quarterly averages; core CPI inflation, 12-month change.
+Gray: 2009--2019; blue: 2021 onward.
+Sources: BLS via FRED (CPILFESL, UNRATE).
+\par}
+\end{column}
+
+\end{columns}
+
+\medskip
+
+{\footnotesize
+\textbf{Interpretation:} consistent with a Phillips curve that is
+flatter in slack markets and steeper in tight markets
+\parencite{BenignoEggertsson2023}.
+\par}
+
+\smallskip
+
+{\scriptsize
+The scatter does not by itself identify the structural slope or \(u^n\).
+\par}
+
+\end{frame} 
 % -----------------------------------------------------------
 \begin{frame}{Slack vs.\ Tight Labor Markets}
 \small
