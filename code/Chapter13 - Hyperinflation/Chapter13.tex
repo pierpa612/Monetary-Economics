@@ -44,7 +44,7 @@
 \usepackage{xspace}
 \usepackage{csquotes}
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
 \usepackage{xcolor}
 
@@ -186,167 +186,362 @@
 \begin{frame}{Outline}
 \tableofcontents
 \end{frame}
-
-% ===================== SECTION: INTRODUCTION =====================
 \section{Introduction}
 
-\begin{frame}{Hyperinflation}
+\begin{frame}[t]{Hyperinflation}
 \small
 
-\textbf{Definition}
+\textbf{Cagan's definition}
+
 \begin{itemize}
-    \item \textcite{cagan1956} defines \textbf{hyperinflation} as a monthly inflation rate exceeding \textbf{50\%}.
-    \item This corresponds to an annualized inflation rate of approximately \textbf{12{,}875\%}.
+    \setlength{\itemsep}{0.35em}
+
+    \item A hyperinflation begins when monthly inflation exceeds
+    \textbf{50\%} \parencite{cagan1956}.
+
+    \item It ends before inflation falls below that threshold and
+    remains below it for at least twelve months.
 \end{itemize}
 
-\vspace{0.3cm}
+\smallskip
 
-\textbf{A Modern Rarity}
-\begin{itemize}
-    \item Pre-20th-century episodes were rare; one early case is associated with the French Revolution (1795--96) \parencite{capie1991}.
-    \item Historically, hyperinflation was constrained by commodity-money regimes; modern cases (e.g.\ Zimbabwe, Venezuela) underscore the shift to fiat systems.
-\end{itemize}
+A monthly rate of \(50\%\), sustained for a year, implies
+\[
+    100\bigl[(1.5)^{12}-1\bigr]\simeq 12{,}875\%
+\]
+annual inflation. This is an equivalent compounded rate,
+not a separate definition.
+
+\medskip
+
+\textbf{A predominantly modern phenomenon}
+
+The French assignat inflation of \textbf{1795--1796} is an early
+recorded case; pre-twentieth-century episodes were rare
+\parencite{capie1991,fisher2002}.
+
 \end{frame}
 
-% -----------------------------------------------------------
 
-\begin{frame}{Historical Episodes}
+%==================================================
+\begin{frame}[t]{Historical Episodes}
 \small
-\textbf{Extreme Magnitude}
+
+\textbf{Extreme magnitude: Hungary, 1945--1946}
+
 \begin{itemize}
-    \item Hungary (1946): The most extreme case, monthly inflation reached $4.2 \times 10^{16}\%$.
-    \item The price index rose from $1$ to $3.8 \times 10^{27}$ in months.
-        \item By contrast, the price index during the French Revolution rose from $1$ to $18$.
+    \setlength{\itemsep}{0.35em}
+
+    \item Monthly inflation peaked at approximately
+    \(4.2\times10^{16}\%\) in \textbf{July 1946}.
+
+    \item Between August 1945 and July 1946, the price level rose
+    by a factor of approximately \(3.8\times10^{27}\)
+    \parencite[Table~1]{cagan1956}.
 \end{itemize}
 
-\vspace{0.2cm}
-\textbf{Frequency of High Inflation (1960--1996)}
-\begin{itemize}
-    \item While hyperinflation is rare, high-inflation episodes are frequent \parencite{fisher2002}:
-\end{itemize}
+\medskip
 
-\begin{table}[]
-\footnotesize
+\textbf{High inflation was much more common, 1960--1996}
+
+\smallskip
+
 \centering
-\begin{tabular}{@{}lll@{}}
+{\footnotesize
+\renewcommand{\arraystretch}{1.12}
+
+\begin{tabular}{@{}lcc@{}}
 \toprule
-\textbf{Annualized Inflation} & \textbf{Episodes} & \textbf{Countries} \\ \midrule
- $> 100\%$ & 45 & 25 \\
- $> 25\%$  & 212 & 92 \\ \bottomrule
+\textbf{Twelve-month inflation}
+& \textbf{Episodes}
+& \textbf{Countries} \\
+\midrule
+\(\geq 100\%\) & 45  & 25 \\
+\(\geq 25\%\)  & 212 & 92 \\
+\bottomrule
 \end{tabular}
-\end{table}
+\par}
+
+\medskip
+
+{\scriptsize
+\raggedright
+Source: \textcite{fisher2002}, Table~3a; 133 market economies.
+The thresholds are nested and differ from Cagan's monthly criterion.
+\par}
+
 \end{frame}
 
-% -----------------------------------------------------------
 
-\begin{frame}{Inconvertible Paper Currency}
+%==================================================
+\begin{frame}[t]{Inconvertible Paper Currency}
 \small
 
-\textbf{The Removal of Convertibility}
+\textbf{Removing the convertibility constraint}
+
 \begin{itemize}
-    \item Modern hyperinflations suggest a close connection to \textbf{inconvertible paper currency}.
-    \item Currency is a central bank liability that can be expanded at discretion, without gold or silver convertibility.
-    \item \textbf{Fiscal connection:} Inflation often reflects the expansion of \textbf{Treasury liabilities} that are effectively monetized by the central bank.
+    \setlength{\itemsep}{0.55em}
+
+    \item Inconvertible currency can expand without an obligation
+    to redeem it for gold or silver at a fixed parity.
+
+    \item In the chapter's framework, currency is a central-bank
+    liability; its issue is not mechanically limited by metallic reserves.
+
+    \item \textbf{Fiscal connection:} monetary expansion may finance
+    Treasury deficits or support other public liabilities.
 \end{itemize}
 
-\vspace{0.3cm}
+\medskip
 
-\textbf{Limitless Nominal Expansion}
 \begin{quote}
-    \textit{``Only inconvertible paper currencies can be expanded rapidly without limit to generate hyperinflation.''}
-    --- \textcite{cagan1989hyper}
+\small
+\enquote{Only inconvertible paper currencies can be expanded rapidly
+without limit to generate hyperinflation.}
+
+\par\smallskip
+
+\hfill\textcite[p.~179]{cagan1989hyper}
 \end{quote}
+
 \end{frame}
 
 
-% -----------------------------------------------------------
+%==================================================
+\begin{frame}[t]{Austria: Inflation and Stabilization, 1921--1924}
+\label{AustriaCase}
+\small
 
-\begin{frame}{Zimbabwe: A Contemporary Laboratory}
+Central-bank purchases of Treasury bills financed deficits
+and drove note creation \parencite{sargent1982}.
+
+\medskip
+
+\begin{columns}[T,onlytextwidth]
+
+% -------- Left column: evidence --------
+\begin{column}{0.40\textwidth}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.55em}
+
+    \item \textbf{January 1921--September 1922:}
+    prices rose about \textbf{201-fold}, notes \textbf{66-fold};
+    real note balances fell by about \textbf{67\%}.
+
+    \item \textbf{September 1922--June 1924:}
+    notes rose another \textbf{3.4-fold}, but explosive
+    inflation ended and real balances recovered.
+\end{itemize}
+
+\end{column}
+
+% -------- Right column: figure --------
+\begin{column}{0.57\textwidth}
 \centering
-\vfill
-\includegraphics[width=0.68\textwidth,height=0.7\textheight,keepaspectratio]{Figures/Figure28.eps}
 
-\vspace{0.2cm}
-{\tiny inflation, money growth, and real balances in Zimbabwe (Jan 2001--Oct 2008).}\\
-{\tiny \textit{Source: Central Statistical Office.}}
-\vfill
+\includegraphics[width=0.7\linewidth]{Figures/Austria.pdf}
+
+\par\smallskip
+
+{\tiny
+Monthly growth of retail prices and notes; real notes indexed
+to January 1921 = 100.
+Source: \textcite{sargent1982}, Tables A2--A3.
+Note observations for Oct.--Dec.\ 1921 are missing;
+no interpolation.
+\par}
+
+\end{column}
+
+\end{columns}
+
 \end{frame}
 
-% -----------------------------------------------------------
 
-\begin{frame}{Stylized Facts: Money, Prices, and Real Balances}
-\small
-
-\textbf{Hyperinflation as a Monetary Phenomenon}
-\begin{itemize}
-    \item Hyperinflations support the view that \textbf{inflation is a monetary phenomenon} (Friedman).
-    \item \textbf{Empirical regularities:}
-    \begin{itemize}
-        \item Money growth and inflation are strongly correlated.
-        \item Prices often outpace money growth, causing \textbf{real balances} to collapse.
-    \end{itemize}
-\end{itemize}
-
-\vspace{0.2cm}
-
-\textbf{\textcite{cagan1956} Money Demand}
-\begin{itemize}
-    \item Output movements can often be abstracted from, as they are \textbf{small} relative to the magnitude of price-level changes.
-    \item \textbf{Implication:} Money demand is decreasing in \textbf{expected inflation}.
-\end{itemize}
-\end{frame}
-
-% -----------------------------------------------------------
-
-\begin{frame}{Monetary--Fiscal Coordination}
-\small
-\begin{itemize}
-    \item Money growth is rarely a pure \enquote{monetary mistake}; it often reflects \textbf{coordinated fiscal and monetary actions} that sustain government spending.
-    \item In wartime or post-war episodes, money creation may become the residual instrument for financing large expenditure shocks.
-    \item Inflation can also be triggered by guarantees on Treasury debt or by insufficient \textbf{fiscal capacity} to back money with future taxes—\textbf{even without direct} deficit monetization.
-    \item This fiscal--monetary link can also generate the \textbf{tight money paradox}: high interest rates intended to fight inflation may backfire if they worsen fiscal solvency (e.g., Brazil in the 1970s).
-\end{itemize}
-\end{frame}
-
-% -----------------------------------------------------------
-
-\begin{frame}{The Backing Requirement}
-\small
-\textbf{Asset Quality and the Monetary Anchor}
-\begin{itemize}
-    \item Institutional independence alone is not sufficient for price stability: a currency ultimately requires credible \textbf{fiscal or asset backing}.
-    \item Absent Treasury support, the central bank’s portfolio (often claims on the banking sector) becomes the \textbf{sole anchor} for the currency.
-    \item Large defaults on these assets can render the central bank insolvent, \textbf{forcing a debasement of the currency} to realign liabilities with diminished asset values.
-    \item \textbf{Historical lesson:} The Bank of Amsterdam’s Dutch florin lost its global dominance in the 18th century after large losses—linked to loans to the Dutch East India Company—undermined the bank’s balance sheet \parencite{quinn2014}.
-\end{itemize}
-\end{frame}
-
-% -----------------------------------------------------------
-
-\begin{frame}{Empirical Evidence of Central Bank Strength}
-\small
-\textbf{Financial Strength and Stability}
-\begin{itemize}
-    \item \textcite{stella2008} documents a negative relationship between central bank net worth and inflation.
-\end{itemize}
-
-\vspace{0.2cm}
-
-\begin{table}
-\footnotesize
+%==================================================
+\begin{frame}[t]{Zimbabwe: A Contemporary Laboratory}
 \centering
-\begin{tabular}{@{}ll@{}}
+
+\includegraphics[
+    width=0.80\linewidth,
+    height=5.40cm,
+    keepaspectratio
+]{Figures/Figure28}
+
+\par\smallskip
+
+{\tiny
+CPI inflation, quasi-money growth, and real balances;
+January 2001--October 2008.
+Source: Central Statistical Office, as reported in the chapter.
+\par}
+
+\end{frame}
+
+
+%==================================================
+\begin{frame}[t]{Stylized Facts: Money, Prices, and Real Balances}
+\small
+
+\textbf{Hyperinflation as a monetary phenomenon}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.35em}
+
+    \item Money growth and inflation move closely together
+    during hyperinflation.
+
+    \item Prices can rise faster than the money stock,
+    reducing \textbf{real money balances}, \(M_t/P_t\).
+
+    \item After stabilization, money growth can accompany
+    \textbf{remonetization}, rather than renewed explosive inflation.
+\end{itemize}
+
+\medskip
+
+\textbf{Cagan's money-demand interpretation}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.35em}
+
+    \item Higher \textbf{expected inflation} makes holding
+    domestic money less attractive.
+
+    \item Real-output movements are small relative to the enormous
+    price changes: a modeling simplification, not a claim that
+    the real costs are negligible.
+\end{itemize}
+
+\smallskip
+
+{\tiny
+Sources: \textcite{cagan1956}; \textcite{sargent1982}.
+\par}
+
+\end{frame}
+
+
+%==================================================
+\begin{frame}[t]{Monetary--Fiscal Coordination}
+\small
+
+\begin{itemize}
+    \setlength{\itemsep}{0.65em}
+
+    \item \textbf{Explicit financing:}
+    Rapid money growth often reflects fiscal expenditure financed
+    through the central bank, rather than an isolated monetary error.
+
+    \item \textbf{War and reconstruction:}
+    Money creation may become the residual financing instrument
+    when taxes and borrowing are insufficient.
+
+    \item \textbf{Implicit backing:}
+    In the chapter's framework, insufficient backing of public
+    liabilities can generate inflation even without direct
+    deficit monetization.
+
+    \item \textbf{The tight-money paradox:}
+    Higher interest costs can worsen the fiscal imbalance.
+    \textcite{loyo1999} uses Brazil in \textbf{1975--1985}
+    to motivate this mechanism.
+\end{itemize}
+
+\end{frame}
+
+
+%==================================================
+\begin{frame}[t]{The Backing Requirement}
+\small
+
+\textbf{Asset quality and the monetary anchor}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.60em}
+
+    \item Institutional independence alone does not supply the
+    financial backing needed to sustain a price-stability policy.
+
+    \item Without Treasury support, the central bank relies on
+    \textbf{its own assets and prospective income}
+    to back its liabilities.
+
+    \item If asset losses make the policy financially infeasible,
+    the price level may have to adjust. A book loss alone does
+    not establish this condition.
+
+    \item \textbf{Bank of Amsterdam, 1781--1792:}
+    Lending to the Dutch East India Company weakened the bank's
+    financial position as the bank florin lost its reserve-currency
+    role \parencite{quinn2014}.
+\end{itemize}
+
+\end{frame}
+
+
+%==================================================
+\begin{frame}[t]{Central-Bank Financial Strength and Inflation}
+\small
+
+\textcite{stella2008}: financially weak central banks are associated
+with higher inflation.
+
+\smallskip
+
+\begin{center}
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.08}
+
+\begin{tabular}{@{}lcc@{}}
 \toprule
-\textbf{Case Study} & \textbf{Outcome of Recapitalization} \\ \midrule
-\textbf{Hungary (1997)}   & Inflation fell from 23\% to 11\%. \\
-\textbf{Jamaica (1995)}   & Significant disinflation following financial restoration. \\ \bottomrule
+ & \textbf{Weak CB} & \textbf{Strong CB} \\
+\midrule
+Mean inflation            & \(23.8\%\) & \(11.2\%\) \\
+Country-year observations & 111        & 328        \\
+\bottomrule
 \end{tabular}
-\end{table}
+\par}
+
+\smallskip
+
+{\scriptsize
+Difference in means: \(t=3.28\); one-sided \(p<0.01\).
+\par}
+
+\end{center}
 
 \begin{itemize}
-    \item \textbf{Chile’s exception:} Low inflation despite negative net worth, supported by \textbf{strong fiscal capacity} (very low net public debt).
+    \setlength{\itemsep}{0.35em}
 
+    \item \textbf{Financial strength is broader than capital:}
+    the classification uses capital plus
+    \emph{other items net} (OIN).
+
+    \item \textbf{Chile:} negative capital from 1998 coexisted with
+    inflation below \(4\%\) in 2000 and a strong fiscal position
+    \parencite{stella2005}.
 \end{itemize}
+
+\smallskip
+
+{\footnotesize
+\textbf{Association, not causation:}
+future income and fiscal support matter beyond book equity.
+\par}
+
+\smallskip
+
+{\tiny
+Source: \textcite{stella2008}, Table~4;
+IFS, 1992, 1997 and 2004.
+Weak/strong: negative/positive capital plus OIN
+in the observation year.
+Hyperinflationary outliers adjusted by the author.
+\par}
+
 \end{frame}
 
 % -----------------------------------------------------------
@@ -392,7 +587,6 @@ The next sections analyze these dynamics through three complementary lenses:
 \end{frame}
 
 
-% ===================== SECTION: DEFICIT FINANCING =====================
 \section{Deficit Financing and Inflation}
 
 \begin{frame}{Hyperinflation: Deficit Monetization}
@@ -452,8 +646,7 @@ Combining the Fisher equation \eqref{Fisher-I} with the money‑market equilibri
 \[
 \frac{M_t}{P_t} = \tilde{L}\!\bigl(P_t/P_{t+1}\bigr),
 \]
-where \(\tilde{L}\) is the money‑demand function \(L(i_t)\) re‑expressed as a decreasing function of the expected gross inflation \(P_t/P_{t+1}\).
-
+where \(\tilde{L}\) re-expresses \(L(i_t)\) in terms of \(P_t/P_{t+1}\), the inverse of gross expected inflation: real money balances are inversely related to the gross future inflation rate.
 \vspace{0.2cm}
 
 \textbf{Interpretation}
@@ -515,9 +708,6 @@ The model is closed by consolidating the Treasury and Central Bank constraints i
     \item \textbf{Note}: It is not a solvency condition but an intertemporal resource constraint that holds in equilibrium.
 \end{itemize}
 \end{frame}
-% -----------------------------------------------------------
-% -----------------------------------------------------------
-% -----------------------------------------------------------
 \begin{frame}{Deficit Specification}
 \small
 We set an exogenous path for the \textbf{real} fiscal deficit $\{\mathsf{d}_{t}\}_{t=t_{0}}^{\infty}$, where $\mathsf{d}_{t} \equiv \mathcal{D}_{t}/P_{t}$. 
@@ -660,38 +850,215 @@ m_{t}=\left( \frac{m_{t}}{m_{t+1}}(1+\vartheta )\right) ^{-\lambda _{\pi }} .
 \end{itemize}
 \end{frame}
 
-% -----------------------------------------------------------
-\begin{frame}{Missing Time Variation}
+%==================================================
+\begin{frame}[t]{The Seigniorage Laffer Curve in the Data}
 \small
+
+\textbf{High-inflation countries:} fitted component of a
+two-way fixed-effects regression.
+\[
+\widehat s_{it}
+=
+\widehat\alpha_i+\widehat\delta_t
++9.775\,z_{it}-1.586\,z_{it}^{2},
+\qquad z_{it}=\ln(1+\pi_{it}).
+\]
+
+{\scriptsize
+\(s\): reserve-money creation (\% of GDP);
+\(\pi\): annual inflation as a decimal.
+Country and year effects: \(\alpha_i,\delta_t\).
+\par}
+
+\smallskip
+
+\begin{columns}[T,onlytextwidth]
+
+% -------- Left column: interpretation --------
+\begin{column}{0.44\textwidth}
+
 \begin{itemize}
-    \item With a constant real deficit and constant money growth, equilibrium implies constant real balances, so the model cannot generate a \enquote{flight from currency.}
-    \vspace{0.4em}
-    \item To match historical hyperinflations, the model requires time variation in:
-    \begin{itemize}
-        \item \textbf{Fiscal policy:} time-varying deficits \(\mathsf{d}_t\) (e.g., tax-collection lags).
-        \item \textbf{Monetary policy:} time-varying money growth rates \(\vartheta_t\).
-    \end{itemize}
-\vspace{0.4em}
-\item Despite these limits, the framework isolates the tight link between deficit finance through seigniorage, money growth, and inflation.
+    \setlength{\itemsep}{0.35em}
+
+    \item \textbf{Hump-shaped:} the fitted inflation component
+    first rises, then falls.
+
+    \item \textbf{Implied peak:}
+    \(z_{\max}\simeq3.082\), or about \textbf{2,080\% per year}
+    (\(29.3\%\) monthly equivalent).
+
+    \item \textbf{Specification-dependent:}
+    not a universal revenue maximum.
 \end{itemize}
+
+\end{column}
+
+% -------- Right column: figure --------
+\begin{column}{0.53\textwidth}
+\centering
+
+\includegraphics[width=0.7\linewidth]{Figures/Laffer.pdf}
+
+\par\smallskip
+
+{\tiny
+Fitted difference from zero inflation; fixed effects held constant.
+Significant curvature only for the high-inflation group.
+Source: \textcite{fisher2002}, Table~9(4).
+\par}
+
+\end{column}
+
+\end{columns}
+
+\smallskip
+
+{\scriptsize
+\textbf{Interpretation:} the regression describes a conditional
+association, not a causal response.
+\par}
+
 \end{frame}
 
-% -----------------------------------------------------------
-\begin{frame}{Causality}
+
+%==================================================
+\begin{frame}[t]{Missing Time Variation}
 \small
-The model provides a twofold answer to the causality of hyperinflation:
-\vspace{0.2cm}
+
+With a \textbf{constant real deficit} \(\mathsf d\) and
+\textbf{constant money growth} \(\vartheta>0\),
+\[
+\mathsf d=\frac{\vartheta}{1+\vartheta}\,m_t
+\quad\Longrightarrow\quad
+m_t=\frac{1+\vartheta}{\vartheta}\,\mathsf d,
+\qquad m_t\equiv\frac{M_t}{P_t}.
+\]
+
 \begin{itemize}
-    \item \textbf{Monetary mechanism:} Inflation is proximately driven by money growth, because seigniorage is the operational instrument used to finance deficits.
-    \item \textbf{Fiscal root:} The underlying cause is \textbf{unsustainable fiscal policy}—persistent deficits without a credible path of adjustment.
-    \item \textbf{Independence counterfactual:} A truly independent central bank could refuse monetization, forcing the Treasury into a binary choice:
-    \begin{enumerate}
-        \item \textbf{Fiscal adjustment:} restore solvency through spending cuts or tax increases.
-        \item \textbf{Sovereign default:} if adjustment is not feasible, default on obligations.
-    \end{enumerate}
-    \item \textbf{Conclusion:} Hyperinflation reflects a breakdown of \textbf{fiscal–monetary coordination}.
+    \setlength{\itemsep}{0.60em}
+
+    \item \textbf{Implication:} real balances are constant;
+    this benchmark cannot generate a flight from currency.
+
+    \item \textbf{Fiscal variation:} allow deficits
+    \(\mathsf d_t\) to change, for example through
+    tax-collection lags.
+
+    \item \textbf{Monetary variation:} allow the money-growth
+    rate \(\vartheta_t\) to change.
 \end{itemize}
+
+\medskip
+
+\textbf{The financing link remains:} seigniorage connects
+fiscal deficits, money growth, and inflation.
+
 \end{frame}
+
+
+%==================================================
+\begin{frame}[t]{Causality}
+\small
+
+In the \textbf{deficit-financing regime} studied here:
+
+\medskip
+
+\begin{itemize}
+    \setlength{\itemsep}{0.70em}
+
+    \item \textbf{Monetary mechanism:}
+    Money creation finances the deficit and transmits
+    inflationary pressure.
+
+    \item \textbf{Fiscal root:}
+    Persistent deficits without credible adjustment sustain
+    reliance on monetary finance.
+
+    \item \textbf{Independence counterfactual:}
+    If the central bank can credibly refuse monetization,
+    the Treasury must adjust taxes or spending, or default
+    on obligations it cannot meet.
+\end{itemize}
+
+\medskip
+
+\textbf{Conclusion:} monetary restraint must be consistent
+with the fiscal financing regime.
+
+\end{frame}
+
+
+%==================================================
+\begin{frame}[t]{How Hyperinflations End: A Change of Regime}
+\small
+
+\textcite{sargent1982}: \textbf{fiscal reform} combined with an
+\textbf{independent central bank} restricted from granting new
+unsecured government credit.
+
+\medskip
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.12}
+
+\begin{tabular}{
+    @{}>{\raggedright\arraybackslash}p{0.14\linewidth}
+    @{\hspace{0.02\linewidth}}
+    >{\raggedright\arraybackslash}p{0.19\linewidth}
+    @{\hspace{0.02\linewidth}}
+    >{\raggedright\arraybackslash}p{0.61\linewidth}@{}
+}
+\toprule
+\textbf{Economy}
+& \textbf{Stabilization}
+& \textbf{Accompanying reforms} \\
+\midrule
+
+Austria
+& Aug./Sep.\ 1922
+& League of Nations plan; fiscal reform and government-credit limits. \\
+
+\addlinespace[0.25em]
+
+Germany
+& Nov.\ 1923
+& Fiscal reform; Treasury-bill discounting ended. \\
+
+\addlinespace[0.25em]
+
+Poland
+& Jan.\ 1924
+& Budget reform; limits on unsecured government credit. \\
+
+\addlinespace[0.25em]
+
+Hungary
+& Mar.\ 1924
+& League of Nations plan; fiscal reform and limits on unbacked credit. \\
+
+\bottomrule
+\end{tabular}
+\par}
+
+\smallskip
+
+{\scriptsize
+Dates mark the onset of stabilization, not the completion of every reform.
+\par}
+
+\medskip
+
+\textbf{Abrupt endings:} inflation stopped even though
+note circulation continued to grow.
+
+\medskip
+
+\textbf{Lesson:} stabilization requires a credible change in
+future deficit financing.
+
+\end{frame}
+
 
 
 % -----------------------------------------------------------
@@ -815,7 +1182,7 @@ To isolate the mechanics of interest-rate policies, we assume a regime of fiscal
 
 % -----------------------------------------------------------
 % -----------------------------------------------------------
-\begin{frame}{The Intertemporal Resource Constraint}
+\begin{frame}{The Intertemporal Resource Constraint under Interest-Rate Policy}
 \small
 \begin{itemize}
     \item Iterating the consolidated flow condition \eqref{Deficit-X} forward and imposing the intertemporal constraint \eqref{IBC-I} yields:
@@ -952,12 +1319,6 @@ The central bank’s control of inflation can hinge on subtle fiscal–monetary 
     \]
 \end{itemize}
 \end{frame}
-
-
-
-
-% -----------------------------------------------------------
-% -----------------------------------------------------------
 \begin{frame}{Policy Restrictions and Equilibrium}
 \small
 \begin{itemize}
@@ -1086,7 +1447,7 @@ The central bank’s control of inflation can hinge on subtle fiscal–monetary 
 \small
 
 \begin{itemize}
-\item We analyze a scenario where the central bank attempts to resist inflation by tightening money today, only to succumb later (\cite{sargent1981}).
+\item We analyze a scenario where the central bank attempts to resist inflation by tightening money today, only to succumb later \parencite{sargent1981}.
     \item \textbf{Tight Money Phase}: $M_t = M_{t_0-1}$ for $t_0 \leq t \leq T$.
     \item \textbf{Monetization Phase}: $M_{t+1} = (1+\vartheta^{\prime})M_t$ for $t \geq T$.
     \item For $t \geq T$, real balances are stationary ($m_T = (1+\vartheta^{\prime})^{-\lambda_\pi}$).
@@ -1122,8 +1483,6 @@ Even while money supply is held constant ($t < T$), the price level continues to
     \item Ultimately, monetary policy must surrender to fiscal requirements, validating the Sargent-Wallace "Unpleasant Arithmetic."
 \end{itemize}
 \end{frame}
-
-% -----------------------------------% -----------------------------------------------------------
 \begin{frame}{The Tight Money Paradox under Fiscal Dominance}
 \small
 \begin{itemize}
@@ -1271,7 +1630,7 @@ Even while money supply is held constant ($t < T$), the price level continues to
 
 %===========================================================
 \section{Central bank's balance sheet and inflation}
-\label{Ch12-BS}
+\label{Ch13-BS}
 %===========================================================
 
 % -----------------------------------------------------------
@@ -1331,7 +1690,7 @@ Even while money supply is held constant ($t < T$), the price level continues to
 \begin{frame}{Negative Net Worth: The Inflationary Trigger}
 \small
 \begin{itemize}
-    \item Negative net worth \(\bigl(N_{t_{0}-1}^{C}<0\bigr)\) can make the independence constraint \(T_{t}^{C}\ge 0\) binding, forcing an inflationary outcome (Del Negro and Sims, 2015).
+    \item Negative net worth \(\bigl(N_{t_{0}-1}^{C}<0\bigr)\) can make the independence constraint \(T_{t}^{C}\ge 0\) binding, forcing an inflationary outcome \parencite{delnegro2015}.
     
     \item Consider the case of zero remittances, \(T_{t}^{C}=0\). The central bank’s intertemporal resource constraint \eqref{Hyper-Central Bank} becomes
     \begin{equation*}
@@ -1423,9 +1782,6 @@ Strategic management of the central bank’s portfolio can mitigate insolvency a
     \item \textbf{Conclusion:} Preserving the nominal anchor requires a sound balance sheet; asset-side resilience is as important as institutional independence.
 \end{itemize}
 \end{frame}
-
-% ===================== SECTION: CONCLUSION =====================
-
 \section{Main Takeaways}
 \begin{frame}{Main Takeaways}
 \small
@@ -1437,11 +1793,7 @@ Strategic management of the central bank’s portfolio can mitigate insolvency a
   \item \textbf{Central Bank Solvency}: Formal independence is insufficient if the Central Bank has negative net worth; balance-sheet weakness can force inflationary seigniorage when fiscal remittances are bounded at zero.
 \end{itemize}
 \end{frame}
-
-%===========================================================
 \section{Bibliography}
-%===========================================================
-
 \begin{frame}[allowframebreaks]{References}
 \printbibliography
 \end{frame}
