@@ -44,16 +44,9 @@
 \usepackage{xspace}
 \usepackage{csquotes}
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
 \usepackage{xcolor}
-
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
 
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
@@ -115,13 +108,6 @@
     \centering\insertframetitle
   \end{beamercolorbox}
 }
-
-% -------------------- METADATA --------------------
-\title[Part I — Currency and Money]{\textbf{Part I: Currency and Money}\\[2pt]\large Chapter 1 — The Value of Currency}
-\subtitle{Currency, Money, and Price-Level Determination}
-\author{Francesca}
-\institute{}
-\date{\today}
 
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
@@ -199,7 +185,7 @@
 \begin{itemize}
     \item \textbf{Liquidity traps} describe a situation in which an economy remains in a slump due to a shortage of aggregate demand, even when the nominal interest rate is zero.
     
-    \item \textbf{\cite{hicks1937}: The \enquote{Economics of Depression}}
+    \item \textbf{\textcite{hicks1937}: The \enquote{Economics of Depression}}
     \begin{itemize}
         \item Describes a scenario where the $LM$ curve becomes horizontal.
         \item Any liquidity the authorities inject is absorbed without affecting either the interest rate or income.
@@ -216,37 +202,51 @@
 
 \end{frame}
 
-\begin{frame}{Evolution of Policy Rates}
-\small
+\begin{frame}{The Effective Lower Bound (ELB) is recurrent, not permanent!}
+
 {
-\setbeamertemplate{caption}{\raggedright\insertcaption\par}
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.55\linewidth]{Figures/Figure14.eps}
-\caption{\tiny Policy rates for the Euro Area, Japan, U.K., and U.S. (Jan 1995 – Oct 2023). Source: Thomson Reuters Datastream.}
+\setbeamertemplate{caption}{\insertcaption\par}
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/PolicyRates_1995_2026.pdf}
+    \vspace{-2em}
+    \caption{\tiny Policy Rates for the Euro Area, Japan, U.K. and US (Jan 1995-Jul 2026). \emph{Source: LSEG Datastream.} }
+    \label{fig:PolicyRates}
 \end{figure}
 }
 \end{frame}
 
-\begin{frame}{The Global Experience with the Zero Lower Bound}
-\small
+% \begin{frame}{Evolution of Policy Rates}
+% \small
+% {
+% \setbeamertemplate{caption}{\raggedright\insertcaption\par}
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=0.55\linewidth]{Figures/Figure14.eps}
+% \caption{\tiny Policy rates for the Euro Area, Japan, U.K., and U.S. (Jan 1995 – Oct 2023). Source: Thomson Reuters Datastream.}
+% \end{figure}
+% }
+% \end{frame}
 
-\begin{itemize}
-  \item The \textbf{policy rate has hit the ZLB} in several advanced economies.
-    \item Japan entered a period of stagnation following the collapse of the asset price bubble in 1991.
-    \item Policy rates have remained below 1\% between 1995 and 2024, reaching even negative territory ($-10$ bps).
-\end{itemize}
+% \begin{frame}{The Global Experience with the Zero Lower Bound}
+% \small
 
-\vspace{0.2cm}
+% \begin{itemize}
+%   \item The \textbf{policy rate has hit the ZLB} in several advanced economies.
+%     \item Japan entered a period of stagnation following the collapse of the asset price bubble in 1991.
+%     \item Policy rates have remained below 1\% between 1995 and 2024, reaching even negative territory ($-10$ bps).
+% \end{itemize}
 
-\textbf{The Global Financial Crisis and Beyond}
-\begin{itemize}
-    \item United States entered the ZLB in December 2008, maintaining quasi-zero rates for seven years.
-    \item Euro Area shifted toward the ZLB significantly in 2014 following the sovereign debt crisis.
-    \item Major central banks began a sharp \textbf{liftoff} in 2022 to combat the global surge in inflation, including Japan since 2024.
-\end{itemize}
+% \vspace{0.2cm}
 
-\end{frame}
+% \textbf{The Global Financial Crisis and Beyond}
+% \begin{itemize}
+%     \item United States entered the ZLB in December 2008, maintaining quasi-zero rates for seven years.
+%     \item Euro Area shifted toward the ZLB significantly in 2014 following the sovereign debt crisis.
+%     \item Major central banks began a sharp \textbf{liftoff} in 2022 to combat the global surge in inflation, including Japan since 2024.
+% \end{itemize}
+
+% \end{frame}
 
 \begin{frame}{Analytical Framework: The Euler Equation}
 \small
@@ -299,9 +299,9 @@ U_{c}(C_{t})=\beta (1+i_{t}) \frac{P_{t}}{P_{t+1}} \frac{\xi_{t+1}}{\xi_{t}} U_{
 \begin{itemize}
     \item In the long run ($t_0+1$), the absence of nominal rigidities ensures that the goods market clears.
     \vspace{0.3em}
-    \item Consumption is determined by the \textbf{natural rate of output} ($Y^n$).
+    \item Consumption is determined by the \textbf{natural level of output} ($Y^n$).
     \vspace{0.3em}
-    \item For analytical convenience, we assume the long run natural rate of output to be constant, i.e. $Y_{t+1}^{n} = Y$, implying:
+    \item For analytical convenience, we assume the long run natural level of output to be constant, i.e. $Y_{t+1}^{n} = Y$, implying:
 \end{itemize}
 \begin{equation*}
     C_{t_{0}+1} = Y
@@ -506,7 +506,7 @@ This chapter studies tools to escape the liquidity trap when conventional moneta
 
 \begin{column}{0.60\textwidth}
 \centering
-\includegraphics[width=\linewidth]{Figures/Figure16.eps}
+\includegraphics[width=\linewidth]{Figures/US_Federal_Debt_2007_2026.pdf}
 \textit{\tiny{Source: St. Louis Fed.}}
 \end{column}
 
@@ -624,7 +624,7 @@ U_{c}(C_{t_{0}})=\beta (1+i_{t_{0}})\frac{\bar{P}}{P_{t_{0}+1}}\frac{\bar{\xi}}{
     \begin{equation}
     \frac{M_{t}}{P_{t}}\geq L(Y,i_{t}), \label{Money-L}
     \end{equation}
-    holding with equality whenever $i_{t}>0$, Note that consumption is equal to $Y$ in the long run.
+    holding with equality whenever $i_{t}>0$. Note that consumption is equal to $Y$ in the long run.
 \end{itemize}
 \end{frame}
 
@@ -649,7 +649,7 @@ U_{c}(C_{t_{0}})=\beta (1+i_{t_{0}})\frac{\bar{P}}{P_{t_{0}+1}}\frac{\bar{\xi}}{
 \end{frame}
 
 % --- SLIDE: The central bank  Budget Constraint ---
-\begin{frame}{Central Bank Budget Constaint}
+\begin{frame}{Central Bank Budget Constraint}
 \small
 
 \textbf{Flow Budget Constraint}
@@ -984,37 +984,72 @@ The reduction in nominal net worth $N_{t_0}^C$ can be achieved through two equiv
 \begin{itemize}
     \item \textbf{Strategic Shift}: Following the 2008 Financial Crisis and the COVID-19 pandemic, central banks intervened in capital markets through the acquisition of private and government securities with \textbf{long-term maturity} and \textbf{credit-risk}.
     \vspace{0.2cm}
-    \item \textbf{Why "Unconventional"?}: central banks transitioned from holding short-term Treasury debt to actively managing portfolios of mortgage-backed securities, corporate bonds, and long-dated sovereign debt. They also expanded their balance sheets substantially.
+    \item \textbf{Why "Unconventional"?}: Central banks transitioned from holding short-term Treasury debt to actively managing portfolios of mortgage-backed securities, corporate bonds, and long-dated sovereign debt. They also expanded their balance sheets substantially.
 \end{itemize}
 
 \end{frame}
 
-\begin{frame}{Evolution of the FEDs Balance Sheet and Monetary Aggregates}
-\small
+\begin{frame}{Evolution of the Federal Reserve's Balance Sheet}
+
+\begin{columns}
+
+\begin{column}{0.7\textwidth}
+
 {
-\setbeamertemplate{caption}{\raggedright\insertcaption\par}
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.85\linewidth]{Figures/Figure17.eps}
-\caption{\tiny Selected assets of the Federal Reserve System (left
-panel), selected liabilities (center panel), M1 and M2 (right panel).
-Billions of dollars. Period: July 2007 - October 2023. \emph{Source: Fred Economic Data, St. Louis Fed.}}
+\setbeamertemplate{caption}{\insertcaption\par}
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{Figures/Fed_Balance_Sheet_2007_2026.pdf}
+    \vspace{-0.5em}
+    \caption{\tiny Evolution of the Federal Reserve Balance Sheet.
+    \emph{Source: Federal Reserve H.4.1 data, retrieved through FRED.}}
+    \label{fig:FEDBalanceSheet}
 \end{figure}
 }
-\end{frame}
 
+\end{column}
 
-% --- SLIDE 2: Balance Sheet Effects ---
-\begin{frame}{Key Observations}
-\small
+\begin{column}{0.38\textwidth}
+
 \begin{itemize}
-    \item \textbf{Assets:} Surge in long-term securities and liquidity facilities (e.g., Maiden Lane, Commercial Paper Funding).
-    \vspace{0.2cm}
-    \item \textbf{Liabilities:} Massive growth in deposits held by depository institutions.
-    \vspace{0.2cm}
-    \item \textbf{Monetary Aggregates:} Significant surge in M1 and M2, particularly during the pandemic.
+    \vspace{-0.75em}
+    \item Quantitative easing and emergency facilities led to substantial balance-sheet expansions following the 2008 financial crisis and the 2020 pandemic.
+    \item Quantitative tightening, beginning in June 2022, subsequently reduced the Fed's balance sheet.
+    \item While crisis-related asset purchases may be temporary, reserve balances remain an integral part of the Fed's operating framework.
 \end{itemize}
+
+\end{column}
+    
+\end{columns}
+
 \end{frame}
+
+% \begin{frame}{Evolution of the FEDs Balance Sheet and Monetary Aggregates}
+% \small
+% {
+% \setbeamertemplate{caption}{\raggedright\insertcaption\par}
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=0.85\linewidth]{Figures/Figure17.eps}
+% \caption{\tiny Selected assets of the Federal Reserve System (left
+% panel), selected liabilities (center panel), M1 and M2 (right panel).
+% Billions of dollars. Period: July 2007 - October 2023. \emph{Source: Fred Economic Data, St. Louis Fed.}}
+% \end{figure}
+% }
+% \end{frame}
+
+
+% % --- SLIDE 2: Balance Sheet Effects ---
+% \begin{frame}{Key Observations}
+% \small
+% \begin{itemize}
+%     \item \textbf{Assets:} Surge in long-term securities and liquidity facilities (e.g., Maiden Lane, Commercial Paper Funding).
+%     \vspace{0.2cm}
+%     \item \textbf{Liabilities:} Massive growth in deposits held by depository institutions.
+%     \vspace{0.2cm}
+%     \item \textbf{Monetary Aggregates:} Significant surge in M1 and M2, particularly during the pandemic.
+% \end{itemize}
+% \end{frame}
 
 % --- SLIDE 3: Transmission Channels ---
 \begin{frame}{Transmission Mechanisms: Two Views}
@@ -1177,7 +1212,7 @@ where the net worth $N_{t}^{C}$ is defined as:
     \begin{equation*}
         P_t = P^* \quad \text{for all } t \ge t_0.
     \end{equation*}
-    \item It can also be shown that \textbf{net worth} remains constant at $N_{t_o-1}$.
+    \item It can also be shown that \textbf{net worth} remains constant at $N_{t_0-1}$.
 \end{itemize}
 \centering  \hyperlink{Net}{\beamerbutton{Proof in Appendix}}
 \end{frame}
@@ -1224,7 +1259,7 @@ where the net worth $N_{t}^{C}$ is defined as:
 \begin{itemize}
     \item The assumed remittance rule \eqref{Transfer} creates a closed loop that neutralizes risk:
     \begin{enumerate}
-        \item \textbf{Risk Transfer:} If the central bank  incurs losses on risky assets that were before in the hand of households, it reduces transfers to the Treasury.
+        \item \textbf{Risk Transfer:} If the central bank incurs losses on risky assets previously held by households, it reduces transfers to the Treasury.
         \item \textbf{Fiscal Reaction:} To satisfy its solvency constraint, the Treasury must raise lump-sum taxes.
         \item \textbf{The Offset:} The private sector's reduced financial risk is perfectly offset by increased future tax liabilities. Total private \textbf{wealth} does not change.
     \end{enumerate}
@@ -1411,12 +1446,12 @@ where the net worth $N_{t}^{C}$ is defined as:
     \begin{equation*}
         \hat{\imath}_{t}=r_{t}^{e}-(\sigma ^{-1}-\theta ^{-1})(1-\gamma _{1})x_{t}.
     \end{equation*}
-    \item \textit{Validity Condition:} This solution remains valid only if shocks to $r_t^e$ are sufficiently small, such that $\hat{\imath}_{t} \ge 0$ is naturally satisfied.
+    \item \textit{Validity Condition:} This solution remains valid only if shocks to $r_t^e$ are sufficiently small, such that $i_{t} \ge 0$ is naturally satisfied.
     \item In the presence of large negative shocks to the real rate $r_{t}^{e}$, the unconstrained solution violates the zero lower bound.
     \item Consequently, the optimization problem must be reformulated to explicitly incorporate:
     \begin{enumerate}
         \item The Aggregate Demand (AD) equation as a binding restriction.
-        \item The Zero Lower Bound (ZLB) inequality constraint, $\hat{\imath}_{t} \geq 0$.
+        \item The Zero Lower Bound (ZLB) inequality constraint, $i_{t} \geq 0$.
     \end{enumerate}
 \end{itemize}
 \end{frame}
@@ -1549,10 +1584,50 @@ where the net worth $N_{t}^{C}$ is defined as:
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Forward Guidance: Information or Commitment?}
+
+\begin{columns}
+
+\begin{column}{0.47\textwidth}
+\textbf{Delphic guidance}
+\small
+\begin{itemize}
+    \item Communicates the central bank's outlook and its likely policy response.
+    \item A low projected policy rate may simply reflect expectations of a weak economy.
+    \item It provides \textbf{information}, but does not commit the central bank to deviate from its usual reaction function.
+\end{itemize}
+\end{column}
+
+\begin{column}{0.47\textwidth}
+\textbf{Odyssean guidance}
+\small
+\begin{itemize}
+    \item Publicly \textbf{commits} the central bank to a future course of policy.
+    \item Policy remains more accommodative than future economic conditions alone would warrant.
+    \item The commitment changes expectations of future policy and thereby affects the economy today.
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vspace{1em}
+
+\textbf{The ``lower-for-longer'' policy is Odyssean: 
+the central bank commits to keeping rates at zero even after the natural rate has recovered.}
+
+{\tiny
+\textit{Source:} \textcite{CampbellEtAl2012},
+\textit{Macroeconomic Effects of Federal Reserve Forward Guidance}.
+}
+
+\end{frame}
+
+
 % --- SLIDE 33: Evolution of Communication ---
 \begin{frame}{Forward Guidance in Practice}
 \small
- Central Bank's have progressively adopted more specific forms of guidance to implement these theoretical insights:
+ Central Banks have progressively adopted more specific forms of guidance to implement these theoretical insights:
 
 \begin{enumerate}
     \item \textbf{Qualitative (Fed 2003):} "Policy accommodation can be maintained for a \textit{considerable period}."
@@ -1561,40 +1636,53 @@ where the net worth $N_{t}^{C}$ is defined as:
     \item \textbf{State-Contingent (Fed 2012):} Lift-off linked to specific economic outcomes (unemployment $> 6.5\%$ and stable inflation), rather than calendar dates.
 \end{enumerate}
 \end{frame}
-% --- SLIDE 35: Figure 19 (Price Level Path) ---
-\begin{frame}{Price Level Dynamics}
-\small
-{
-\setbeamertemplate{caption}{\raggedright\insertcaption\par}
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.55\linewidth]{Figures/Figure19.eps}
-\centering\caption{\tiny Evolution of the adjusted price level $\tilde{p}_{t}$ under Optimal Policy vs. Suboptimal Policy. The graph compares the realized path against the optimal target $\bar{p}_{t}^{\ast }$ and the suboptimal target $\tilde{p}_{t}^{\ast }$.}
-\end{figure}
-}
-\end{frame}
-% --- SLIDE 36: History Dependence vs. Bygones ---
-\begin{frame}{Price Level under Optimal vs. Suboptimal Policies}
-\small
 
-\textbf{Suboptimal Policy: “Bygones are bygones”}
+%==================================================
+\begin{frame}{Price Level Dynamics: Optimal vs. Suboptimal Policies}
+
+\footnotesize
+
+\begin{columns}[c,onlytextwidth]
+
+%--------------------------------------------------
+% Left Column: Original Explanatory Text
+\begin{column}{0.51\textwidth}
+
+\textbf{Suboptimal Policy: ``Bygones are bygones''}
 \begin{itemize}
-    \item The adjusted price level $\tilde{p}_{t}$ (dotted red line) falls sharply during the initial liquidity trap. Once the constraint lifts, the price level resumes growing at the standard 2\% rate, but the permanent shortfall is accepted — the central bank  ignores past misses.
+    \setlength{\itemsep}{0pt}
+    \item The adjusted price level \(\tilde{p}_{t}\) (dotted red line) falls sharply during the initial liquidity trap. Once the constraint lifts, the price level resumes growing at the standard 2\% rate, but the permanent shortfall is accepted—the central bank ignores past misses.
 \end{itemize}
 
-\vspace{0.3cm}
+\vspace{0.25cm}
 
 \textbf{Optimal Policy: History Dependence}
 \begin{itemize}
-    \item The optimal path $\tilde{p}_{t}$ (solid blue line) attempts to catch up with the target $\bar{p}_{t}^{\ast}$ (dashed blue line). To achieve this catch-up, inflation must eventually exceed 2\%.
+    \setlength{\itemsep}{0pt}
+    \item The optimal path \(\tilde{p}_{t}\) (solid blue line) attempts to catch up with the target \(\bar{p}_{t}^{\ast}\) (dashed blue line). To achieve this catch-up, inflation must eventually exceed 2\%.
 \end{itemize}
+
+\end{column}
+
+%--------------------------------------------------
+% Right Column: Figure 19
+\begin{column}{0.46\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{Figures/Figure19.eps}
+
+\vspace{0.08cm}
+{\tiny Evolution of the adjusted price level \(\tilde{p}_{t}\) under Optimal vs.\ Suboptimal Policy relative to target paths \(\bar{p}_{t}^{\ast}\) and \(\tilde{p}_{t}^{\ast}\).}
+\end{column}
+
+\end{columns}
+
 \end{frame}
 
 % --- SLIDE 37: Recent Policy Framework Updates ---
 \begin{frame}{Policy Framework Reviews}
 \small
 \begin{itemize}
-    \item The implications of this New-Keynesian model directly support the strategic reviews conducted by major central banks.
+    \item The implications of this New Keynesian model directly support the strategic reviews conducted by major central banks.
 \end{itemize}
 
 \vspace{0.2cm}
@@ -1612,6 +1700,42 @@ where the net worth $N_{t}^{C}$ is defined as:
     \item Replaced "below but close to 2\%" with \textbf{a symmetric 2\% target}.
     \item Explicitly recognizes the asymmetry imposed by the effective lower bound. This strategy allows for "a temporary period during which inflation moderately exceeds the target", consistent with the optimal policy prescription.
 \end{itemize}
+\end{frame}
+
+\begin{frame}{Policy Framework Reviews: 2025 Update}
+
+\begin{columns}
+
+\begin{column}{0.55\textwidth}
+\textbf{Federal Reserve}
+\small
+\begin{itemize}
+    \item Reaffirms the \textbf{2\% longer-run PCE inflation objective} and the importance of firmly anchored inflation expectations.
+    \item The ELB remains a constraint: the Fed retains its \textbf{full range of tools} when the federal funds rate is constrained.
+    \item But the 2025 framework \textbf{drops the 2020 make-up strategy}: policy no longer systematically aims for inflation above 2\% after persistent undershooting.
+\end{itemize}
+\end{column}
+
+\begin{column}{0.45\textwidth}
+\textbf{European Central Bank}
+\small
+\begin{itemize}
+    \item Reaffirms the \textbf{symmetric 2\% medium-term inflation target}.
+    \item The ELB remains an important asymmetry following large disinflationary shocks.
+    \item But the appropriate response is \textbf{context-specific}: the medium-term strategy does not mechanically reverse every past inflation deviation.
+\end{itemize}
+\end{column}
+
+\end{columns}
+
+\vspace{1em}
+
+\textbf{The ELB remains an important constraint, but the post-pandemic experience shifted the 2025 frameworks away from ELB-specific make-up strategies toward more flexible, state-contingent policy.}
+
+{\tiny
+\textit{Sources:} \textcite{Powell2025FrameworkReview}, \emph{Monetary Policy and the Fed’s Framework Review}; \textcite{ECB2025Strategy}, \emph{The ECB's Monetary Policy Strategy Statement}.
+}
+
 \end{frame}
 
 % --- SECTION TITLE SLIDE ---
@@ -1637,7 +1761,7 @@ where the net worth $N_{t}^{C}$ is defined as:
 \textbf{Alternative Transmission Mechanisms}
 \begin{itemize}
     \item To analyze QE theoretically, we focus on the \textbf{Reserves Channel} (the "Monetarist View"), where an increase in central bank  reserves is supposed to trigger liquidity creation via financial intermediaries, thereby stimulating aggregate demand.
-    \item We use the New-Keynesian framework with financial frictions introduced in Chapter 8.
+    \item We use the New Keynesian framework with financial frictions introduced in Chapter 8.
     \item In this setup, reserves are not neutral. They provide distinct non-pecuniary benefits to intermediaries by relaxing collateral or regulatory constraints.
 \end{itemize}
 \end{frame}
@@ -1661,7 +1785,7 @@ where the net worth $N_{t}^{C}$ is defined as:
 \textbf{The Assumption of Costly Liquidity}
 \begin{itemize}
     \item The role and dynamic of liquidity become more significant when it is costly to vary it, such as in a context in which lump-sum taxes are not available.
-    \item We reconsider the model of Chapter 8 under the assumption that the only available tax is the distortionary tax on firm's revenues ($\tau$).
+    \item We reconsider the model of Chapter 8 under the assumption that the only available tax is the distortionary tax on firms' revenues ($\tau$).
     \item Under this assumption, the overall supply of government liquidity, $B_{t-1}^{g}$, is directly related to the distortionary tax through the intertemporal resource constraint of the economy.
 \end{itemize}
 \end{frame}
@@ -1790,19 +1914,32 @@ B_{T}^{g}}{P_{T}}\right] \right\}.  \label{IBCGbis}
     \item \textbf{Ideal Case ($\mathrm{f}_{t}=0$):} It is feasible to reach all three targets provided the natural rate does not violate the ZLB. In this case, the policy rate tracks the natural rate perfectly: $\hat{\imath}_{t}^{X}=r_{t}^{e}$.
     \item \textbf{The ZLB Constraint:} However, if $r^{e}$ falls substantially, the ZLB binds ($i^{X} \ge 0$). Even without fiscal stress, this forces a trade-off between stabilizing the relevant variables.
 \end{itemize}
-
 \end{frame}
+
 \begin{frame}{Comparison of Policy Simulations}
 \small
 {
 \setbeamertemplate{caption}{\raggedright\insertcaption\par}
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.42\linewidth]{Figures/Figure20.eps}
-\centering\caption{\tiny Comparison between the optimal policy, a sub‑optimal policy, and the optimal policy with no adjustments to liquidity.}
+\includegraphics[width=0.5\linewidth]{Figures/Liquidity_Policy_Comparison.pdf}
+\centering\caption{\tiny Comparison between the optimal policy, a sub‑optimal policy, and the optimal policy with no adjustments to liquidity. The difference between optimal policy and optimal policy with constant liquidity identifies the separate contribution of active liquidity management.}
 \end{figure}
 }
 \end{frame}
+
+% \begin{frame}{Comparison of Policy Simulations}
+% \small
+% {
+% \setbeamertemplate{caption}{\raggedright\insertcaption\par}
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=0.42\linewidth]{Figures/Figure20.eps}
+% \centering\caption{\tiny Comparison between the optimal policy, a sub‑optimal policy, and the optimal policy with no adjustments to liquidity.}
+% \end{figure}
+% }
+% \end{frame}
+
 % --- SLIDE 49: Defining the Policy Benchmarks ---
 \begin{frame}{Suboptimal Policies}
 \small
@@ -1988,7 +2125,7 @@ The responses to the 2007-2008 financial crisis and the COVID-19 pandemic extend
 \begin{frame}{The COVID-19 Pandemic}
 \small
 
-\textbf{From MainStreet to Wall Street}
+\textbf{From Main Street to Wall Street}
 \begin{itemize}
     \item Unlike 2008, the pandemic shock originated in the real economy ("Main Street") before extending to the financial sector.
     \item Businesses faced an immediate liquidity crisis regarding fixed costs and payrolls due to lockdowns.
@@ -2006,30 +2143,56 @@ The responses to the 2007-2008 financial crisis and the COVID-19 pandemic extend
 
 \end{frame}
 
-% --- SLIDE 59: Evidence (Figure 21) ---
 \begin{frame}{Evidence: The Impact on Credit Spreads}
+\begin{columns}
 
+\begin{column}{0.7\textwidth}
+{
+\setbeamertemplate{caption}{\insertcaption\par}
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Credit_Spreads_2000_2026.pdf}
+    \caption{\tiny Moody's Seasoned Baa Corporate Bond Yield Relative to Yield on 10-Year Treasury Constant Maturity. Shaded areas indicate NBER recession dates. \emph{Source: Federal Reserve Bank of St. Louis FRED. Series BAA10YM.}}
+    \label{fig:placeholder}
+\end{figure}
+}
+\end{column}
 
-\begin{columns}[c]
-
-    % --- Graph Column ---
-    \begin{column}{0.70\textwidth}
-        \centering
-        \includegraphics[height=0.80\textheight, keepaspectratio]{Figures/Figure21.eps}
-    \end{column}
-
-    % --- Text Column ---
-    \begin{column}{0.35\textwidth}
-        \scriptsize
-        \begin{itemize}
-            \item The figure illustrates the dramatic surge in credit spreads during both the 2008 crisis and the COVID-19 pandemic.
-            \vspace{1em}
-            \item It also demonstrates the central bank's ability to compress spreads and restore market functioning.
-        \end{itemize}
-    \end{column}
+\begin{column}{0.35\textwidth}
+\begin{itemize}
+\item The figure shows sharp increases in credit spreads during both the 2008 financial crisis and the COVID-19 pandemic.
+\item Spreads narrowed after emergency facilities were introduced, which is consistent with improved market functioning, although the figure alone does not establish causality. 
+\end{itemize}
+    
+\end{column}
 
 \end{columns}
 \end{frame}
+
+% % --- SLIDE 59: Evidence (Figure 21) ---
+% \begin{frame}{Evidence: The Impact on Credit Spreads}
+
+
+% \begin{columns}[c]
+
+%     % --- Graph Column ---
+%     \begin{column}{0.70\textwidth}
+%         \centering
+%         \includegraphics[height=0.80\textheight, keepaspectratio]{Figures/Figure21.eps}
+%     \end{column}
+
+%     % --- Text Column ---
+%     \begin{column}{0.35\textwidth}
+%         \scriptsize
+%         \begin{itemize}
+%             \item The figure illustrates the dramatic surge in credit spreads during both the 2008 crisis and the COVID-19 pandemic.
+%             \vspace{1em}
+%             \item It also demonstrates the central bank's ability to compress spreads and restore market functioning.
+%         \end{itemize}
+%     \end{column}
+
+% \end{columns}
+% \end{frame}
 
 % --- SLIDE 60: Preview of Safe Assets ---
 \begin{frame}{Looking Ahead: The Safe Asset Shortage}
