@@ -8,23 +8,25 @@
 \setbeamertemplate{navigation symbols}{}   % remove navigation buttons
 \setbeamertemplate{caption}[numbered]      % numbered captions
 \setbeamertemplate{itemize items}[triangle]
-\setbeamersize{text margin left=1.2cm,text margin right=1.2cm} % adjust to taste
+\setbeamersize{text margin left=1.2cm,text margin right=1.2cm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
 
 % -------------------- GLOBAL FONT SETTINGS --------------------
 
-% 1. Force the base beamer font to small
 \setbeamerfont{normal text}{size=\small}
 
-% 2. Force math environments to follow the "small" font size
 \setbeamerfont{math text}{size=\small}
 \setbeamerfont{equation}{size=\small}
 
-% 3. Redefine \normalsize itself 
-% This ensures equations and lists (which look for \normalsize) use  instead.
 \let\oldnormalsize\normalsize
 \renewcommand{\normalsize}{\oldnormalsize\small}
 
-% 4. Ensure lists also stay small
 \setbeamerfont{itemize/enumerate body}{size=\small}
 \setbeamerfont{itemize/enumerate subbody}{size=\small}
 
@@ -38,25 +40,82 @@
 % -------------------- MATH, TABLES & GRAPHICS --------------------
 \usepackage{amsmath,amssymb,amsfonts,mathtools}
 \usepackage{bm,booktabs,siunitx,graphicx}
+\usepackage{chngcntr}
+
 \graphicspath{{./}{./figures/}}
+
+\renewcommand{\thefigure}{6.\arabic{figure}}
 \renewcommand{\theequation}{6.\arabic{equation}}
-\renewcommand{\thefigure}{\thechapter.\arabic{figure}} % 6.1, 6.2, etc.
+
+\setcounter{figure}{0}
+\setcounter{equation}{0}
+
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{mybeige}{RGB}{245,243,238}
+\definecolor{mygold}{RGB}{181,122,20}
+
+\definecolor{darkbeige}{RGB}{126,105,75}
+\definecolor{mediumbeige}{RGB}{218,207,188}
+\definecolor{lightbeige}{RGB}{239,234,224}
+\definecolor{verylightbeige}{RGB}{250,248,244}
+
+\definecolor{myred}{RGB}{175,55,45}
+\definecolor{mygreen}{RGB}{45,115,78}
+\definecolor{mygray}{RGB}{90,87,80}
+
+%\setbeamercolor{background canvas}{bg=mybeige}
+
+\setbeamertemplate{navigation symbols}{}
+
+% Titles
+\setbeamercolor{title}{fg=mygold}
+\setbeamercolor{titlelike}{fg=mygold}
+\setbeamercolor{frametitle}{fg=mygold}
+\setbeamercolor{structure}{fg=darkbeige}
+
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamerfont{framesubtitle}{size=\small,shape=\itshape}
+\setbeamerfont{block title}{series=\bfseries,size=\small}
+\setbeamerfont{block body}{size=\small}
+
+\setbeamertemplate{blocks}[rounded][shadow=false]
+% Normal blocks
+\setbeamercolor{block title}{
+    fg=darkbeige,
+    bg=mediumbeige
+}
+\setbeamercolor{block body}{
+    fg=black,
+    bg=verylightbeige
+}
+% Main or highlighted block
+\setbeamercolor{block title alerted}{
+    fg=white,
+    bg=darkbeige
+}
+\setbeamercolor{block body alerted}{
+    fg=black,
+    bg=lightbeige
+}
+% Optional third block style
+\setbeamercolor{block title example}{
+    fg=darkbeige,
+    bg=lightbeige
+}
+\setbeamercolor{block body example}{
+    fg=black,
+    bg=verylightbeige
+}
+
 % -------------------- UTILITIES --------------------
 \usepackage{appendixnumberbeamer}
 \usepackage{ragged2e}
 \usepackage{xspace}
 \usepackage{csquotes}
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
-\usepackage{xcolor}
-
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
 
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
@@ -89,8 +148,6 @@
   \vskip1pt%
 }
 
-
-
 \newcommand{\highlight}[1]{\textcolor{myblue}{#1}}
 \newcommand{\warning}[1]{\textcolor{myred}{#1}}
 
@@ -119,12 +176,6 @@
   \end{beamercolorbox}
 }
 
-% -------------------- METADATA --------------------
-\title[Part I — Currency and Money]{\textbf{Part I: Currency and Money}\\[2pt]\large Chapter 1 — The Value of Currency}
-\subtitle{Currency, Money, and Price-Level Determination}
-\author{Francesca}
-\institute{}
-\date{\today}
 
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
@@ -174,19 +225,19 @@
 \end{columns}
 
 % ----- Footer text (bottom-right corner) -----
-\vspace*{2cm} % adjust if needed
+\vspace*{2cm}
 \hfill{\large\textit{Prepared by Marcos Consuegra}}
 
 \end{frame}
 
 
-\begin{frame}{What We Will We Learn}
+\begin{frame}{What We Will Learn}
 \small
 
 \begin{itemize}
 
 
-\item We derive simplified expressions for the \textbf{Aggregate Demand} and \textbf{Aggregate Supply} equations of the New-Keynesian Model, highlighting their slopes, intuition, and policy shifters.
+\item We derive simplified expressions for the \textbf{Aggregate Demand} and \textbf{Aggregate Supply} equations of the New Keynesian Model, highlighting their slopes, intuition, and policy shifters.
 
 \vspace{0.25cm}
 
@@ -377,7 +428,7 @@ p_{t+1}-p_t
 \begin{itemize}
 \item Negative short-run relationship between output $\hat{Y}_{t}$ and price level $p_{t}$ $\Bigl( \frac{\partial \hat{Y}_t}{\partial p_t}=-\sigma\Bigr)$.
 \item  Higher $p_t$ raises the real interest rate $\Rightarrow$ postponing consumption $\Rightarrow$ $\hat{Y}_t\downarrow$.
-\item Figure 1 illustrates the downward-sloping schedule.
+\item The downward-sloping schedule is plotted below.
 \end{itemize}
 
 \textbf{AD Shifters:}
@@ -454,7 +505,7 @@ p_{t}-p^{\ast }=\frac{\kappa}{1+\beta}(\hat{Y}_{t}-\hat{Y}_{t}^{n})
 \begin{itemize}
 \item Positive short-run relationship between price level $p_{t}$ and output $\hat{Y}_{t}$ $\Bigl(\frac{\partial p_t}{\partial \hat{Y}_t}=\frac{\kappa}{1+\beta}\Bigr)$.
 \item Higher output increases marginal costs, driving prices upward.
-\item Figure 1 depicts the upward-sloping curve. Note that the $AS$ passes through $\hat{Y}_t = \hat{Y}_t^n$ and $p_t = p^{\ast}$.
+\item The curve is upward sloping. Note that the $AS$ passes through $\hat{Y}_t = \hat{Y}_t^n$ and $p_t = p^{\ast}$.
 \end{itemize}
 
 \textbf{AS Shifters:}
@@ -464,8 +515,39 @@ p_{t}-p^{\ast }=\frac{\kappa}{1+\beta}(\hat{Y}_{t}-\hat{Y}_{t}^{n})
 \end{itemize}
 \end{frame}
 
+\begin{frame}{The Two Equations Plotted in the AS--AD Diagram}
+\small
+
+The short-run equilibrium is determined by the intersection of:
+
+\vspace{0.2cm}
+
+\textbf{Aggregate Demand}
+\[
+p_t-p^*
+=
+\frac{\hat G_t+\hat Y_{t+1}^n-\hat G_{t+1}}{\sigma}
+-\hat{\imath}_t-(\hat\xi_{t+1}-\hat\xi_t)
+-\frac{1}{\sigma}\hat Y_t
+\]
+
+\textbf{Aggregate Supply}
+\[
+p_{t}-p^{\ast }=\frac{\kappa}{1+\beta}(\hat{Y}_{t}-\hat{Y}_{t}^{n})
+\]
+
+\vspace{0.2cm}
+
+\begin{itemize}
+    \item $AD$: downward sloping.
+    \item $AS$: upward sloping.
+    \item The intersection identifies equilibrium output and the price level.
+\end{itemize}
+
+\end{frame}
+
+
 \begin{frame}{Baseline Equilibrium}
-    % changed [T] to [c] for vertical centering
     \begin{columns}[c] 
     
         \begin{column}{0.35\textwidth}
@@ -489,14 +571,13 @@ p_{t}-p^{\ast }=\frac{\kappa}{1+\beta}(\hat{Y}_{t}-\hat{Y}_{t}^{n})
 \begin{frame}{Natural and Efficient Output: Short and Long Run}
 \small
 
-% Use a single align environment for perfect vertical alignment
 \textbf{Short run ($t$):}
 \begin{align}
 \hat{Y}^{e}_{t} &= \frac{1+\eta}{\sigma^{-1}+\eta} \hat{A}_t
                  + \frac{\sigma^{-1}}{\sigma^{-1}+\eta} \hat{G}_t, \label{Efficient1} \\
 \hat{Y}^{n}_{t} &= \frac{1+\eta}{\sigma^{-1}+\eta} \hat{A}_t
                  + \frac{\sigma^{-1}}{\sigma^{-1}+\eta} \hat{G}_t
-                 - \frac{1}{\sigma^{-1}+\eta} \hat{\mu}_t, \label{Natural1} \\
+                 - \frac{1}{\sigma^{-1}+\eta} \hat{\mu}_t, \label{Natural1} 
 \end{align}
 \textbf{Long run ($t+1$):}
 \begin{align}
@@ -506,99 +587,285 @@ p_{t}-p^{\ast }=\frac{\kappa}{1+\beta}(\hat{Y}_{t}-\hat{Y}_{t}^{n})
                    + \frac{\sigma^{-1}}{\sigma^{-1}+\eta} \hat{G}_{t+1}
                    - \frac{1}{\sigma^{-1}+\eta} \hat{\mu}_{t+1}. \label{Natural2}
 \end{align}
-
-\vspace{0cm} % Pull the bullets up slightly
-
 \begin{itemize}
     \item $\eta > 0$: inverse Frisch elasticity; $\sigma > 0$: IES.
-    \item Assumption: $\hat{Y}^{n}_{t+1} = \hat{Y}^{e}_{t+1}$ (by setting $\hat{\mu}_{t+1} = 0$ inefficient shocks are transitory).
+    \item Assume now that: $\hat{Y}^{n}_{t+1} = \hat{Y}^{e}_{t+1}$ (by setting $\hat{\mu}_{t+1} = 0$ inefficient shocks are transitory).
 \end{itemize}
 
 \end{frame}
 %==================================================
-%==================================================
-%==================================================
-%==================================================
-\begin{frame}{Frictionless Real Rate of Interest}
+\begin{frame}{Frictionless Real Rate of Interest: Definition}
 \small
 
-\textbf{Concept}
+Define the ex ante real rate as
+\[
+r_t \equiv \hat{\imath}_t - (p^{\ast}-p_t).
+\]
+
+Using this notation, aggregate demand becomes
+\[
+\hat{Y}_t
+=
+\hat{G}_t
++
+\hat{Y}_{t+1}^{e}
+-
+\hat{G}_{t+1}
+-
+\sigma\left[
+r_t+\hat{\xi}_{t+1}-\hat{\xi}_t
+\right].
+\]
+
 \begin{itemize}
-    \item The \emph{frictionless real rate} $r_t^{e}$ is the real interest rate
-          consistent with \textbf{price stability} ($p_t = p^{\ast}$)
-          and with achieving the \textbf{efficient level of output} in the short run.
-    \item It is driven by efficient (non-distortionary) shocks: productivity, public spending, and preference shocks.
+    \item The \emph{frictionless real rate} $r_t^{e}$ is the real rate that supports the efficient allocation in the demand block.
+    \item It is driven only by efficient shocks: productivity, public spending, and preference shocks.
+    \item When the efficient allocation is also compatible with the AS relation, setting $r_t=r_t^{e}$ can deliver both efficient output and price stability.
+\end{itemize}
+
+\end{frame}
+
+%==================================================
+\begin{frame}{Deriving the Frictionless Real Rate}
+\small
+
+Evaluate aggregate demand at the efficient allocation:
+\[
+\hat{Y}_t^{e}
+=
+\hat{G}_t
++
+\hat{Y}_{t+1}^{e}
+-
+\hat{G}_{t+1}
+-
+\sigma\left[
+r_t^{e}+\hat{\xi}_{t+1}-\hat{\xi}_t
+\right].
+\]
+
+Rearranging,
+\[
+\sigma r_t^{e}
+=
+\hat{Y}_{t+1}^{e}-\hat{Y}_t^{e}
+-(\hat{G}_{t+1}-\hat{G}_t)
++\sigma(\hat{\xi}_t-\hat{\xi}_{t+1}).
+\]
+
+Hence,
+\[
+r_t^{e}
+=
+\frac{1}{\sigma}
+\Big(
+\hat{Y}_{t+1}^{e}-\hat{Y}_t^{e}
+-
+(\hat{G}_{t+1}-\hat{G}_t)
+\Big)
++
+(\hat{\xi}_t-\hat{\xi}_{t+1}).
+\]
+
+\end{frame}
+
+%==================================================
+\begin{frame}{Decomposing the Frictionless Real Rate}
+\small
+
+The frictionless real rate can be written as
+\[
+r_t^{e}
+=
+\underbrace{\frac{1}{\sigma}\big(\hat{Y}_{t+1}^{e}-\hat{Y}_t^{e}\big)}_{\text{expected efficient output growth}}
+\;-\;
+\underbrace{\frac{1}{\sigma}\big(\hat{G}_{t+1}-\hat{G}_t\big)}_{\text{change in public demand}}
+\;+\;
+\underbrace{(\hat{\xi}_t-\hat{\xi}_{t+1})}_{\text{preference shock}}.
+\]
+
+\begin{itemize}
+    \item Faster expected growth of efficient output raises $r_t^{e}$.
+    \item Higher expected government demand lowers $r_t^{e}$ by crowding out private demand.
+    \item A fall in the preference disturbance between $t$ and $t+1$ raises the real rate consistent with efficient allocation.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{The Frictionless Real Rate in Primitive Shocks}
+\small
+Expressing the frictionless real rate in primitive shocks, by substituting \eqref{Efficient1} and \eqref{Efficient2}:
+\begin{equation}
+r_t^{e}=\frac{1+\eta}{1+\sigma\eta}(\hat{A}_{t+1}-\hat{A}_t)
+-\frac{\eta}{1+\sigma\eta}(\hat{G}_{t+1}-\hat{G}_t)
+-(\hat{\xi}_{t+1}-\hat{\xi}_t).
+\label{efficientr}
+\end{equation}
+
+\textbf{Interpretation}
+\begin{itemize}
+\item $r_t^{e}$ \textbf{increases in} $\hat{A}_{t+1}$, $\hat{G}_{t}$ and $\hat{\xi}_{t}$.
+\item $r_t^{e}$ \textbf{decreases in} $\hat{A}_{t}$, $\hat{G}_{t+1}$ and $\hat{\xi}_{t+1}$.
+\end{itemize}
+\end{frame}
+
+
+%==================================================
+\begin{frame}{Aggregate Demand and the Efficient Real Rate}
+
+\small
+
+Subtracting the efficient-allocation equation from actual demand yields
+\[
+\hat{Y}_t-\hat{Y}_t^{e}
+=
+-\sigma\left(r_t-r_t^{e}\right).
+\]
+
+Using
+\[
+r_t \equiv \hat{\imath}_t-(p^{\ast}-p_t),
+\]
+we obtain
+\[
+\hat{Y}_t-\hat{Y}_t^{e}
+=
+-\sigma
+\left[
+\hat{\imath}_t-(p^{\ast}-p_t)-r_t^{e}
+\right].
+\]
+
+\begin{itemize}
+    \item If \(r_t=r_t^{e}\), aggregate demand is consistent with
+    \[
+    \hat{Y}_t=\hat{Y}_t^{e}.
+    \]
+
+    \item This is a \textbf{demand-side Wicksellian benchmark}: it does not
+    by itself guarantee price stability or a fully efficient equilibrium.
+\end{itemize}
+
+\end{frame}
+
+%==================================================
+\begin{frame}{From the Efficient Real Rate to Empirical \(r^\ast\)}
+
+\small
+
+\begin{itemize}
+    \item The empirical natural rate \(r^\ast\) is usually interpreted as the
+    real short-term rate consistent with potential output and stable inflation.
+    \item It is unobservable and must be estimated.
+    \item Estimates are model-dependent and revised as new data arrive.
+    \item It corresponds most closely to \(r_t^{e}\) when natural and efficient
+    output coincide.
+\end{itemize}
+
+\vfill
+
+\begin{center}
+\textbf{Empirical \(r^\ast\) and the model's \(r_t^{e}\) are related,
+but they need not represent the same policy benchmark.}
+\end{center}
+
+\end{frame}
+
+%==================================================
+\begin{frame}{Estimates of $r^\ast$: A Moving Benchmark}
+
+\small
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.62\textwidth}
+\vspace{-0.15cm}
+\begin{center}
+\includegraphics[width=\textwidth,height=0.54\textheight,keepaspectratio]{Figures/RStar.pdf}
+
+\vspace{0.05cm}
+
+{\tiny
+Source: \textcite{nyfed2026rstar}. \\
+Method of \textcite{HolstonLaubachWilliams2023}.
+}
+\end{center}
+\end{column}
+
+\begin{column}{0.34\textwidth}
+\textbf{Main lessons}
+
+\begin{itemize}
+    \item \(r^\ast\) is time-varying.
+    \item It declined markedly after the 1990s.
+    \item The post-pandemic increase is modest relative to earlier decades.
 \end{itemize}
 
 \vspace{0.25cm}
 
-\textbf{Frictionless real rate of interest}
-\[
-r^e_t =
-\frac{1}{\sigma}
-\Big(\hat{Y}^e_{t+1}-\hat{Y}^e_t - (\hat{G}_{t+1}-\hat{G}_t)\Big)
-+ (\hat{\xi}_t - \hat{\xi}_{t+1}).
-\]
+\textbf{Policy implication}
 
-\vspace{0.2cm}
+\vspace{0.1cm}
 
-\textbf{AD equation in terms of $r_t^{e}$}
-\[
-\hat{Y}_t - \hat{Y}_t^{e}
-=
--\sigma\left(\hat{\imath}_t - (p^{\ast}-p_t) - r_t^{e}\right).
-\]
+The same real rate can be restrictive when \(r^\ast\) is low, but less restrictive if \(r^\ast\) has risen.
+\end{column}
 
-\begin{itemize}
-    \item If the real rate satisfies  
-          $\hat{\imath}_t - (p^{\ast}-p_t)=r_t^{e}$,  
-          the economy attains efficient output and stable prices.
-    \item This is the essence of the \textbf{Wicksellian policy principle}.
-\end{itemize}
+\end{columns}
 
 \end{frame}
 
 
 %==================================================
-\begin{frame}{Frictionless Real Rate of Interest}
+\begin{frame}{The Fed Dot Plot and the Longer-Run Neutral Rate}
+
 \small
 
-\textbf{Equivalent expression in primitive shocks}
-\begin{equation}
-r_t^{e}
+The dot plot reports individual FOMC participants' views of the appropriate federal funds rate.  
+The longer-run dots can be read as policymaker views of the nominal neutral rate.
+
+\vspace{0.15cm}
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.55\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth,height=0.50\textheight,keepaspectratio]{Figures/DotPlot.pdf}
+
+{\tiny Source: \textcite{fed2026mpr}, Summary of Economic Projections of June 17, 2026.}
+\end{center}
+\end{column}
+
+
+\begin{column}{0.41\textwidth}
+\textbf{Implied real neutral rate}
+
+\vspace{0.15cm}
+\small
+For the June 2026 SEP, the longer-run median is approximately
+\[
+i^{LR}\simeq 3.1\%.
+\]
+
+Using the Fed's \(2\%\) inflation objective:
+\[
+r^\ast_{\mathrm{implied}}
+\simeq
+i^{LR}-\pi^\ast
 =
-\frac{1+\eta}{1+\sigma\eta}\,(\hat{A}_{t+1}-\hat{A}_t)
--
-\frac{\eta}{1+\sigma\eta}\,(\hat{G}_{t+1}-\hat{G}_t)
--
-(\hat{\xi}_{t+1}-\hat{\xi}_t).
-\label{efficientr}
-\end{equation}
+3.1\%-2.0\%
+\simeq 1.1\%.
+\]
 
-\textbf{Implications}
-\begin{itemize}
-    \item \textbf{Productivity improvements} $\Rightarrow r_t^{e}$ rises.  
-          Efficient output grows faster → desired consumption smoothing shifts demand forward.
+\vspace{0.1cm}
 
-    \item \textbf{Government spending increases} (future vs. today)  
-          affect $r_t^{e}$ through wealth and labor-supply channels.
+This is a revealed policymaker benchmark of \(r^\ast\).
+\end{column}
 
-    \item \textbf{Preference shocks} shift $r_t^{e}$ through intertemporal demand for consumption.
-\end{itemize}
+\end{columns}
 
-\vspace{0.2cm}
-
-\textbf{Policy Insight}
-\begin{itemize}
-    \item $r_t^{e}$ is the real rate that the central bank would implement  
-          to keep inflation at target \emph{and} maintain efficient output.
-    \item Related modern concept: \textbf{R-star} commonly used by central banks.
-\end{itemize}
+\vfill
 
 \end{frame}
-
-%==================================================
-
 %==================================================
 \section{Outline of the Results}
 \begin{frame}{Outline of the Results}
@@ -630,13 +897,12 @@ r_t^{e}
 \begin{itemize}
     \item $\hat{Y}_t^{n}\uparrow$, see \eqref{Natural1}.
     \item \textbf{AS shifts downward to AS'}: Higher $\hat{A}_t$ reduces real marginal costs; adjusting firms lower prices.
-    \item Equilibrium $E'$ is reached along the \textbf{AD}: A decrease in short-run prices lowers real interest rate, and raises consumption.
+    \item Equilibrium $E'$ is reached along the \textbf{AD}: A decrease in short-run prices lowers the real interest rate and raises consumption.
 \end{itemize}
 \end{column}
 
 \begin{column}{0.6\textwidth}
 \centering
-% Wrapped in figure to allow proper labeling if caption is added later
 \includegraphics[width=\linewidth]{Figures/Figure4.png}
 \label{FigureASAD2} 
 \end{column}
@@ -682,8 +948,8 @@ Achieving \textbf{equilibrium ($E''$)} with price stability and closing the outp
 
 \textbf{Implications:}
 \begin{itemize}
-    \item \textbf{AS shifts downwards to AS'}: Lower marginal costs (same as temporary shock).
-    \item \textbf{AD shifts upwards to AD'}: $\hat{Y}_{t+1}^{n}$ rises. Households anticipate higher future income and smooth consumption by increasing demand today.
+    \item \textbf{AS shifts downward to AS'}: Lower marginal costs (same as temporary shock).
+    \item \textbf{AD shifts upward to AD'}: $\hat{Y}_{t+1}^{n}$ rises. Households anticipate higher future income and smooth consumption by increasing demand today.
  
 \end{itemize}
 \end{column}
@@ -739,7 +1005,7 @@ Achieving \textbf{equilibrium ($E''$)} with price stability and closing the outp
 \textbf{Implications:}
 \begin{itemize}
     \item \textbf{AS unchanged}: Current productivity is unchanged, so current marginal costs are unaffected.
-    \item \textbf{AD shifts upwards to AD'}: Households anticipate higher future income ($\hat{Y}_{t+1}^n \uparrow$). To smooth consumption, they increase demand today.
+    \item \textbf{AD shifts upward to AD'}: Households anticipate higher future income ($\hat{Y}_{t+1}^n \uparrow$). To smooth consumption, they increase demand today.
  
 \end{itemize}
 \end{column}
@@ -762,11 +1028,11 @@ Achieving \textbf{equilibrium ($E''$)} with price stability and closing the outp
 \textbf{The New Equilibrium ($E'$):}
 \begin{itemize}
     \item Intersection of the original $AS$ and the new $AD'$.
-    \item Output expands beyond the natural level ($\hat{Y}_t > \hat{Y}_t^n$), and the efficient level.
+    \item Output rises above its natural and efficient levels ($\hat{Y}_t > \hat{Y}_t^n = \hat{Y}_t^e$).
     \item \textbf{Inflationary:} High demand drives up real wages and marginal costs, forcing firms to raise prices.
 \end{itemize}
 
-Restoring price stability and closing output gap in \textbf{equilibrium ($E''$):}
+Restoring price stability and closing the output gap in \textbf{equilibrium ($E''$):}
 \begin{itemize}
     \item The central bank must \textbf{raise the nominal interest rate}.
     \item This restricts demand, shifting the $AD$ curve back down to the initial point $E$.
@@ -794,6 +1060,43 @@ Restoring price stability and closing output gap in \textbf{equilibrium ($E''$):
 \end{itemize}
 
 \end{frame}
+
+
+%==================================================
+\begin{frame}{Feasibility of Price Stability through AS}
+\small
+
+Price stability requires
+\[
+p_t=p^{\ast}.
+\]
+
+But from aggregate supply,
+\[
+p_t-p^{\ast}
+=
+\frac{\kappa}{1+\beta}(\hat{Y}_t-\hat{Y}_t^{n}),
+\]
+so that
+\[
+p_t=p^{\ast}
+\qquad \Rightarrow \qquad
+\hat{Y}_t=\hat{Y}_t^{n}.
+\]
+
+Therefore, setting $r_t=r_t^{e}$ attains both efficient output and price stability only if
+\[
+\hat{Y}_t^{e}=\hat{Y}_t^{n}.
+\]
+
+\begin{itemize}
+    \item If $\hat{Y}_t^{e}=\hat{Y}_t^{n}$, monetary policy can achieve both objectives simultaneously.
+    \item Otherwise, policy faces a short-run trade-off between efficient output and price stability.
+\end{itemize}
+
+\end{frame}
+%==================================================
+
 %==================================================
 
 \section{Markup Shock}
@@ -815,9 +1118,9 @@ Restoring price stability and closing output gap in \textbf{equilibrium ($E''$):
 \textbf{Implications:}
 \begin{itemize}
 \item $\hat{Y}^{e}_{t}$ fixed; $\hat{Y}^{n}_{t}\downarrow$, see \eqref{Efficient1} \& \eqref{Natural1}.
-\item \textbf{AS shifts upwards to AS'}: firms raise prices driven by the cost-push shock.
+\item \textbf{AS shifts upward to AS'}: firms raise prices driven by the cost-push shock.
 \item \textbf{AD unchanged}, adjustment along the schedule due to higher real rate reducing consumption.
-\item \textbf{Stagflation}: In equilibrium E' stagnation and inflation. Output falls and prices increase.
+\item \textbf{Stagflation}: In equilibrium $E'$ stagnation and inflation. Output falls and prices increase.
 \end{itemize}
 \end{column}
 
@@ -842,7 +1145,7 @@ A markup shock creates a direct policy conflict: stabilizing prices and maintain
 
 \vspace{0.2cm}
 
-\begin{columns}[t] % <---- top alignment ensures equal starting height
+\begin{columns}[t]
 
 % LEFT COLUMN
 \begin{column}{0.40\textwidth}
@@ -870,10 +1173,71 @@ A markup shock creates a direct policy conflict: stabilizing prices and maintain
 
 \textbf{Wicksellian implication:}
 \begin{itemize}
-\item Frictionless real rate $r_t^e$ is unchanged, so it \textbf{no longer guides optimal policy}.
+\item The frictionless real rate $r_t^e$ is  \textbf{no longer a good guide for policy} since the efficient level of output is not attainable under price stability.
 \end{itemize}
 
 \end{frame}
+
+
+%==================================================
+\begin{frame}{$r^\ast$ Is Useful, but It Is Not a Complete Rule}
+
+\small
+
+Natural output differs from efficient output when markup distortions vary:
+\[
+\hat Y_t^n
+=
+\hat Y_t^e
+-
+\frac{1}{\sigma^{-1}+\eta}\hat\mu_t.
+\]
+
+\vspace{0.15cm}
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.47\textwidth}
+
+\textbf{Efficient shocks}
+
+\begin{itemize}
+    \item Technology and government-spending shocks move
+    \(\hat Y_t^n\) and \(\hat Y_t^e\) together.
+
+    \item Setting \(r_t=r_t^e\) closes the efficient output gap.
+
+    \item Price stability and efficient output are compatible.
+\end{itemize}
+
+\end{column}
+
+\begin{column}{0.47\textwidth}
+
+\textbf{Inefficient shocks}
+
+\begin{itemize}
+    \item Markup shocks imply
+    \(\hat Y_t^n\neq\hat Y_t^e\).
+
+    \item Setting \(r_t=r_t^e\) supports efficient output, but not price stability.
+
+    \item Monetary policy faces a stabilization trade-off.
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vfill
+
+\begin{center}
+\textbf{\(r_t^e\) is a useful benchmark, but not a complete policy rule.}
+\end{center}
+
+\end{frame}
+
+
 %=================================================
 \section{Fiscal (Public Spending) Shock}
 % --- SLIDE 1: Public Spending Shock (Setup + Figure) ---
@@ -895,7 +1259,6 @@ A markup shock creates a direct policy conflict: stabilizing prices and maintain
 
 \begin{column}{0.6\textwidth}
 \centering
-% Wrapped in figure to allow proper labeling if caption is added later
 \includegraphics[width=\linewidth]{Figures/Figure8.png}
 \label{FigureASAD6} 
 \end{column}
@@ -939,7 +1302,7 @@ A markup shock creates a direct policy conflict: stabilizing prices and maintain
 \vspace{0.3cm}
 \textbf{Implications:}
 \begin{itemize}
-    \item Households more patient today → want to save more.
+    \item Households are more patient today → want to save more.
     \item Frictionless equilibrium: $r^e_t \downarrow$, see \eqref{efficientr} to clear excess saving since efficient output unchanged ($\hat{Y}^e_t$).
     \item With sticky prices: $AD$ shifts downward → $\hat{Y}_t \downarrow$, $p_t \downarrow$ (along the unchanged $AS$).
     \item Output falls below efficient level.
@@ -963,7 +1326,7 @@ A markup shock creates a direct policy conflict: stabilizing prices and maintain
 \textbf{Key Insights:}
 \begin{itemize}
     \item Preference shocks affect only $AD$, similar to expected productivity news.
-    \item Movements in the frictionless rate $r^e_t$ guides policy adjustment.
+    \item Movements in the frictionless rate $r^e_t$ guide policy adjustment.
 \end{itemize}
 \textbf{Liquidity trap preview:}
 \begin{itemize}
@@ -981,8 +1344,8 @@ A markup shock creates a direct policy conflict: stabilizing prices and maintain
 \textbf{Assumption:}
 We relax the assumption that long-run price expectations are rigidly anchored at $p^{\ast}$. We distinguish between:
 \begin{itemize}
-    \item $\bm{E_{t}^{d}p_{t+1}}$: Consumers' expectations (affects Demand).
-    \item $\bm{E_{t}^{s}p_{t+1}}$: Firms' expectations (affects Supply).
+    \item $\bm{E_{t}^{d}p_{t+1}}$: Consumers' expectations (affect Demand).
+    \item $\bm{E_{t}^{s}p_{t+1}}$: Firms' expectations (affect Supply).
 \end{itemize}
 \vspace{0.3cm}
 
@@ -1069,19 +1432,20 @@ p_{t}=\frac{1}{1+\beta }p^{\ast }+\frac{\kappa }{1+\beta }(\hat{Y}_{t}-\hat{Y}_{
 \end{itemize}
 \end{frame}
 
+\begin{frame}{References}
+\printbibliography[heading=none]
+\end{frame}
+
 %==================================================
 \appendix
 \section{Appendix}
 %==================================================
 \begin{frame}{Shock-by-Shock Logic}
 
-    % 1. Increase vertical spacing between rows for readability
     \renewcommand{\arraystretch}{1.3} 
-    % 2. Reduce horizontal padding between columns (default is 6pt)
     \setlength{\tabcolsep}{3pt} 
 
     \begin{center}
-    % 3. Resizebox forces the table to fit the text width exactly
     \resizebox{\textwidth}{!}{%
         \begin{tabular}{lcccccc}
             \toprule
@@ -1100,7 +1464,7 @@ p_{t}=\frac{1}{1+\beta }p^{\ast }+\frac{\kappa }{1+\beta }(\hat{Y}_{t}-\hat{Y}_{
             Preferences ($\,\hat{\xi}_t \downarrow\,$) & $\downarrow$ & $\cdot$ & $\downarrow$ & $\downarrow$ & - & $\downarrow$ \\
             \bottomrule
         \end{tabular}%
-    } % End of resizebox
+    } 
     \end{center}
 
     \vspace{0.2cm}
@@ -1111,11 +1475,9 @@ p_{t}=\frac{1}{1+\beta }p^{\ast }+\frac{\kappa }{1+\beta }(\hat{Y}_{t}-\hat{Y}_{
     \centering
     \small
     
-    % --- PART 1: STRUCTURAL PARAMETERS ---
     \centering{\textbf{Parameters}}
     \vspace{0.2em}
     
-    % Using 4 columns (Sym | Desc || Sym | Desc) to save vertical space
     \renewcommand{\arraystretch}{1.2}
     \begin{tabular}{r l @{\hspace{1cm}} r l}
         \toprule
@@ -1124,20 +1486,18 @@ p_{t}=\frac{1}{1+\beta }p^{\ast }+\frac{\kappa }{1+\beta }(\hat{Y}_{t}-\hat{Y}_{
         \bottomrule
     \end{tabular}
 
-    \vspace{1.5em} % Visual separation between the two tables
+    \vspace{1.5em} 
 
-    % --- PART 2: VARIABLES & SHOCKS ---
     \centering{\textbf{Variables \& Shocks}}
     \vspace{0.2em}
     
-    % Standard 2-column table for the list of variables
-    \renewcommand{\arraystretch}{1.3} % More breathing room for the hats/superscripts
+    \renewcommand{\arraystretch}{1.3}
     \begin{tabular}{r l}
         \toprule
         $\hat{Y}_t, \hat{Y}^n_t, \hat{Y}^e_t$ & Log-deviation of Output (Actual, Natural, Efficient) \\
         $\hat{\imath}_t, r^e_t$ & Nominal Policy Rate vs. Wicksellian Real Rate \\
         $p^{\ast}$ & Long-run Price Anchor \\
-        \addlinespace % Adds a subtle gap
+        \addlinespace 
         $\hat{G}_t, \hat{A}_t$ & Public Spending \& Productivity Shocks \\
         $\hat{\mu}_t, \hat{\xi}_t$ & Markup \& Preference Shocks \\
         \bottomrule
