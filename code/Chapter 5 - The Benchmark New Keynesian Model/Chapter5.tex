@@ -45,16 +45,9 @@
 \usepackage{xspace}
 \usepackage{csquotes}
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
 \usepackage{xcolor}
-
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
 
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
@@ -116,13 +109,6 @@
     \centering\insertframetitle
   \end{beamercolorbox}
 }
-
-% -------------------- METADATA --------------------
-\title[Part I — Currency and Money]{\textbf{Part I: Currency and Money}\\[2pt]\large Chapter 1 — The Value of Currency}
-\subtitle{Currency, Money, and Price-Level Determination}
-\author{Francesca}
-\institute{}
-\date{\today}
 
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
@@ -462,69 +448,171 @@ P_{t}=\left[\int_{0}^{1} P_{t}(j)^{1-\theta}\,dj\right]^{\!\frac{1}{1-\theta}}.
 \end{itemize}
 \end{frame}
 
-
 \begin{frame}{Complete Financial Markets}
 \small
-    \textbf{Complete markets can be characterized by a set of state-contingent securities spanning all states of nature:}
+\textbf{Complete markets} are characterized by a set of state-contingent securities spanning all states of nature.
 \begin{itemize}
-    \item A state-contingent security, at time $t$, pays 1 unit of currency in a specific state $s_{t+1}$ at date $t+1$, and 0 otherwise.
-    \item Price of the security at $t$: $\dfrac{v_t(s_{t+1})}{1+i_t}$, conditional on history $s^t$.
-    \item Note: Normalization by $(1+i_t)$ is for analytical convenience; $i_t$ is the nominal risk-free rate.
+    \item A state-contingent security purchased at date $t$ pays 1 unit of currency in a given state $s_{t+1}$ at date $t+1$, and 0 otherwise.
+    \item Its price at $t$, conditional on history $s^t$, is
+    \[
+    \frac{v_t(s_{t+1})}{1+i_t}.
+    \]
+    \item The normalization by $(1+i_t)$ is analytically convenient, where $i_t$ is the nominal risk-free rate.
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 1: From State Prices to Portfolio Valuation ---
-\begin{frame}{Portfolio Valuation under Complete Markets}
+\begin{frame}{Two-State Example: Arrow Securities}
 \small
+Suppose that at date $t+1$ there are only two possible states:
+\[
+s_{t+1}\in\{H,L\}.
+\]
+
+There are two state-contingent securities:
+
 \begin{itemize}
-    \item A generic portfolio with random payoff $\mathcal{W}_{t+1}$ has value:
+    \item Security $H$ pays
     \[
-    B_t = \sum_{s_{t+1} \in S} \frac{v_t(s_{t+1})}{1+i_t}\,\mathcal{W}_t(s_{t+1}).
+    (1,0)
     \]
-    \item Each payoff $\mathcal{W}_{t+1}$ is valued through the price of the respective state-contingent security, $\frac{v_t(s_{t+1})}{1+i_t}$.
-    \item No-arbitrage implies identical prices for portfolios with identical payoffs.
+    across states $(H,L)$, with price
+    \[
+    q_t(H)=\frac{v_t(H)}{1+i_t}.
+    \]
+
+    \item Security $L$ pays
+    \[
+    (0,1)
+    \]
+    across states $(H,L)$, with price
+    \[
+    q_t(L)=\frac{v_t(L)}{1+i_t}.
+    \]
 \end{itemize}
-\textbf{Stochastic Discount Factor (SDF)}
-    \[
-    \tilde{R}_{t}(s_{t+1}) \equiv \frac{v_t(s_{t+1})}{f_t(s_{t+1})(1+i_t)},
-    \]
-    \hspace{0.65cm}where $f_t(s_{t+1}) \equiv f_t(s_{t+1}|s^t)$.
 \end{frame}
 
 \begin{frame}{Portfolio Valuation under Complete Markets}
 \small
+A portfolio with state-dependent payoff $\mathcal{W}_{t+1}$ has value
+\[
+B_t=\sum_{s_{t+1}\in S}\frac{v_t(s_{t+1})}{1+i_t}\,\mathcal{W}_{t+1}(s_{t+1}).
+\]
+
 \begin{itemize}
-    \item Using the stochastic discount factor into the valuation of the portfolio:
+    \item Each state payoff is valued using the corresponding Arrow security price.
+    \item By no-arbitrage, two portfolios with the same payoff in every state must have the same price.
 \end{itemize}
+\end{frame}
+
+\begin{frame}{Two-State Example: Portfolio Pricing}
+\small
+In the two-state case, a portfolio with payoff
+\[
+\big(\mathcal{W}_{t+1}(H),\mathcal{W}_{t+1}(L)\big)
+\]
+has value
+\[
+B_t=q_t(H)\mathcal{W}_{t+1}(H)+q_t(L)\mathcal{W}_{t+1}(L).
+\]
+
+For example, if
+\[
+\mathcal{W}_{t+1}(H)=100,
+\qquad
+\mathcal{W}_{t+1}(L)=40,
+\]
+then
+\[
+B_t=100\,q_t(H)+40\,q_t(L)
+=\frac{100\,v_t(H)+40\,v_t(L)}{1+i_t}.
+\]
+
+Thus, the portfolio price is the cost of replicating its payoff state by state.
+\end{frame}
+
+\begin{frame}{Portfolio Valuation and the SDF}
+\small
+Define the stochastic discount factor
+\[
+\tilde{R}_t(s_{t+1})
+\equiv
+\frac{v_t(s_{t+1})}{f_t(s_{t+1})(1+i_t)},
+\qquad
+f_t(s_{t+1})\equiv f_t(s_{t+1}\mid s^t).
+\]
+
+Then portfolio valuation can be written as
 \begin{eqnarray}
-B_{t} &=&\sum_{s_{t+1}\in S}f_{t}(s_{t+1})\tilde{R}_{t}(s_{t+1})\mathcal{W}%
-_{t}(s_{t+1})\notag \\
-&=&E_{t}\tilde{R}_{t,t+1}\mathcal{W}_{t+1}. \label{Port_Value}
-\end{eqnarray}%
-\textbf{Interpretation}
+B_t
+&=&
+\sum_{s_{t+1}\in S}
+f_t(s_{t+1})\tilde{R}_t(s_{t+1})\mathcal{W}_{t+1}(s_{t+1}) \notag\\
+&=&
+E_t\!\left[\tilde{R}_{t,t+1}\mathcal{W}_{t+1}\right].
+\label{Port_Value}
+\end{eqnarray}
+
 \begin{itemize}
-    \item The price of a portfolio with a random return $\mathcal{W}_{t+1}$ is equal to the expected discounted value of its payoff, where the discount factor is represented by the random variable $\tilde{R}_{t,t+1}\equiv \tilde{R}_{t}(s_{t+1})$. 
-    \item Note: For simplicity,  $\mathcal{W}_{t+1}$ is used in place of $\mathcal{W}_{t,t+1}$.
+    \item The portfolio price equals the expected discounted payoff.
+    \item Here $\tilde{R}_{t,t+1}\equiv \tilde{R}_t(s_{t+1})$.
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 4: Risk-Free Bond and the SDF ---
 \begin{frame}{Risk-Free Bond and the Stochastic Discount Factor}
 \small
-\textbf{Risk-Free Portfolio}
-\begin{itemize}
-    \item Consider a risk-free portfolio paying $\mathcal{W}_t(s_{t+1}) = 1$ for each $s_{t+1}\in\mathcal{S}$, the portfolio replicates the price of a risk-free nominal bond $B_t = \frac{1}{1+i_t}$.
-\item Using \eqref{Port_Value}:
+Consider a risk-free portfolio with payoff
 \[
-\frac{1}{1+i_t} = E_t[\tilde{R}_{t,t+1}],
+\mathcal{W}_{t+1}(s_{t+1})=1
+\qquad
+\forall s_{t+1}\in S.
 \]
-implies for state-contingent prices:
+
+Its price is the price of a one-period nominal bond:
 \[
-\sum_{s_{t+1} \in S} v_t(s_{t+1}) = 1.
+B_t=\frac{1}{1+i_t}.
 \]
-    \item The sum of state-contingent security prices equals one, consistent with no-arbitrage.
-\end{itemize}
+
+Using \eqref{Port_Value},
+\[
+\frac{1}{1+i_t}=E_t\!\left[\tilde{R}_{t,t+1}\right].
+\]
+
+Equivalently, from state prices,
+\[
+\sum_{s_{t+1}\in S} v_t(s_{t+1})=1.
+\]
 \end{frame}
+
+\begin{frame}{Two-State Example: Risk-Free Bond}
+\small
+In the two-state case, the risk-free payoff is
+\[
+(1,1).
+\]
+
+It is replicated by one unit of each Arrow security, so its price is
+\[
+\frac{1}{1+i_t}=q_t(H)+q_t(L).
+\]
+
+Using
+\[
+q_t(H)=\frac{v_t(H)}{1+i_t},
+\qquad
+q_t(L)=\frac{v_t(L)}{1+i_t},
+\]
+we obtain
+\[
+\frac{1}{1+i_t}
+=
+\frac{v_t(H)+v_t(L)}{1+i_t},
+\]
+hence
+\[
+v_t(H)+v_t(L)=1.
+\]
+\end{frame}
+
 % --- SLIDE 5: Household Budget Constraint ---
 \begin{frame}{Household: Flow Budget Constraint}
 \small
