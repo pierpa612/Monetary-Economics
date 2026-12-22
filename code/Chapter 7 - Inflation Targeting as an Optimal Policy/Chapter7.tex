@@ -36,6 +36,7 @@
 
 % -------------------- MATH, TABLES & GRAPHICS --------------------
 \usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{tikz}
 \usepackage{bm,booktabs,siunitx,graphicx}
 \graphicspath{{./}{./figures/}}
 \renewcommand{\theequation}{7.\arabic{equation}}
@@ -46,16 +47,9 @@
 \usepackage{xspace}
 \usepackage{csquotes}
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
 \usepackage{xcolor}
-
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
 
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
@@ -117,13 +111,6 @@
     \centering\insertframetitle
   \end{beamercolorbox}
 }
-
-% -------------------- METADATA --------------------
-\title[Part I — Currency and Money]{\textbf{Part I: Currency and Money}\\[2pt]\large Chapter 1 — The Value of Currency}
-\subtitle{Currency, Money, and Price-Level Determination}
-\author{Francesca}
-\institute{}
-\date{\today}
 
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
@@ -219,6 +206,156 @@
 \end{itemize}
 
 \end{frame}
+
+%==================================================
+\begin{frame}{Inflation Targeting in Practice}
+
+\footnotesize
+\begin{itemize}
+    \item \textbf{Inflation targeting} combines a nominal anchor with constrained
+discretion: inflation is steered toward an announced medium-term target,
+while policy can respond to short-run shocks
+\parencite{IMFInflationTargeting}.
+\end{itemize}
+
+\vspace{0.25cm}
+
+\begin{columns}[T,onlytextwidth]
+
+%--------------------------------------------------
+\begin{column}{0.50\textwidth}
+
+\textbf{Core elements}
+
+\vspace{0.05cm}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.35em}
+
+    \item A public numerical inflation objective.
+
+    \item A medium-term horizon for returning inflation to target.
+
+    \item Sufficient instrument independence and absence of fiscal dominance.
+
+    \item Transparency, forecasts, and accountability.
+\end{itemize}
+
+\vspace{0.15cm}
+
+
+\end{column}
+
+%--------------------------------------------------
+\begin{column}{0.46\textwidth}
+
+\textbf{Selected regimes and initial objectives}
+
+\vspace{0.15cm}
+
+{\scriptsize
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{
+    @{}p{2.05cm}
+    @{\hspace{0.58cm}}c
+    @{\hspace{0.42cm}}p{2.95cm}@{}
+}
+\toprule
+\textbf{Economy} & \textbf{Year} & \textbf{Initial objective} \\
+\midrule
+New Zealand    & 1990 & 0--2\% \\
+Canada         & 1991 & 3\% by end-1992; \(\pm1\) pp \\
+United Kingdom & 1992 & 1--4\% RPIX \\
+Australia      & 1993 & 2--3\% \\
+Sweden         & 1993 & 2\%; \(\pm1\) pp \\
+Brazil         & 1999 & 8\%; \(\pm2\) pp \\
+Japan          & 2013 & 2\% \\
+\bottomrule
+\end{tabular}
+}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.20cm}
+
+{\tiny
+\emph{Sources:} IMF and official central-bank policy histories.
+}
+
+\end{frame}
+
+
+%==================================================
+\begin{frame}{The Fed and the ECB: Inflation Targets under Different Mandates}
+
+\footnotesize
+
+\begin{columns}[T,onlytextwidth]
+
+%--------------------------------------------------
+\begin{column}{0.47\textwidth}
+
+\textbf{Federal Reserve}
+
+\vspace{0.08cm}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.45em}
+
+    \item The Fed operates under a \textbf{dual mandate}:
+    maximum employment and stable prices.
+
+    \item Since 2012, the FOMC has specified a \(2\%\)
+    longer-run PCE inflation goal.
+
+    \item The 2025 strategy reaffirms the \(2\%\) goal
+    and a balanced approach when the two objectives conflict.
+\end{itemize}
+
+\end{column}
+
+%--------------------------------------------------
+\begin{column}{0.47\textwidth}
+
+\textbf{European Central Bank}
+
+\vspace{0.08cm}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.45em}
+
+    \item The ECB's \textbf{primary objective} is price stability.
+
+    \item Its 2025 strategy confirms a symmetric \(2\%\)
+    HICP inflation target over the medium term.
+
+    \item The medium-term orientation allows temporary deviations
+    and a shock-dependent policy response.
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.30cm}
+
+\begin{center}
+\textbf{Both use a \(2\%\) nominal anchor, but under different institutional mandates.}
+\end{center}
+
+\vspace{0.15cm}
+
+{\tiny
+\emph{Sources:} Federal Reserve, \emph{Statement on Longer-Run Goals and
+Monetary Policy Strategy}, 2025; ECB, \emph{Monetary Policy Strategy
+Statement}, 2025.
+}
+
+\end{frame}
+
+
 
 \begin{frame}[label=Loss Function]{Optimal Policy: The Welfare Criterion}
 \small
@@ -607,7 +744,7 @@ p_{t}+y_{t}=\tilde{y}_{t}.
 \textbf{Inflation-Targeting Guidance}
 \begin{itemize}
   \item $IT$ gives the welfare‐optimal combination of prices and output.
-  \item Policy rate should adjust to shift $AD$ along the $AS$ curve until the economy reaches the locus implyied by $IT$.
+  \item Policy rate should adjust to shift $AD$ along the $AS$ curve until the economy reaches the locus implied by $IT$.
 \end{itemize}
 
 \vspace{0.25cm}
@@ -616,7 +753,7 @@ p_{t}+y_{t}=\tilde{y}_{t}.
 \begin{itemize}
   \item Wicksellian rule follows the frictionless real rate $r_t^{e}$.
   \item $r_t^{e}$ varies only with efficient shocks → unchanged under markup shocks.
-  \item Following the guidance of $r_t^{e}$ when there are mark-up shocks delivers a non-optimal allocation.
+  \item Following the guidance of $r_t^{e}$ when there are markup shocks delivers a non-optimal allocation.
 \end{itemize}
 
 \end{frame}
@@ -808,7 +945,7 @@ _{t+j}. \label{Sol33}
 \small
 
 \begin{itemize}
-    \item In going from the first to the second line of the previous slide, we noticed that:
+    \item In going from the first to the second line of the previous slide, we used that:
 \end{itemize}
 \begin{eqnarray*}
 \frac{\upsilon _{t}}{1-\gamma _{2}^{-1}\mathsf{L}^{-1}} &=&(1+\gamma
@@ -850,7 +987,7 @@ x_{t}=\gamma _{1}x_{t-1}-\theta \gamma _{1}\upsilon _{t}.
 
 \textbf{Interpretation}
 \begin{itemize}
-    \item The above equation represents the dynamic solution for output gap, showing that it falls on impact when mark-up increases.
+    \item The above equation represents the dynamic solution for output gap, showing that it falls on impact when markup increases.
 \end{itemize}
 
 \end{frame}
@@ -1023,7 +1160,7 @@ x_{d}=-\frac{\theta }{1+\theta \kappa }, \qquad \pi _{d}=\frac{1}{1+\theta \kapp
         \item \textbf{Discretion (\ref{IT2}):} Trade-off between inflation and the \textbf{level} of the output gap.
         \item \textbf{Commitment (\ref{InflationTargeting}):} Trade-off involves the \textbf{growth rate} of the output gap ($x_t - x_{t-1}$).
     \end{itemize}
-    \item Under commitment, the policymaker cares about output growth (internalizing past levels). This reflects the necessity of fulfilling past promises, resulting in a inertial plan.
+    \item Under commitment, the policymaker cares about output growth (internalizing past levels). This reflects the necessity of fulfilling past promises, resulting in an inertial plan.
 \end{itemize}
 \end{frame}
 
@@ -1046,7 +1183,7 @@ r_{t}^{e}
 \end{equation}
 
 \begin{itemize}
-    \item The rule incorporates a one-to-one response to the frictionless real rate, taken as perfectly predictable to isolate inefficient (markup) shocks. 
+    \item The rule incorporates a one-to-one response to the frictionless real rate, taken as perfectly predictable to isolate inefficient (markup) shocks.
     \item \textbf{Note}: original Taylor rule does not consider a response to the frictionless real rate.
   
 \end{itemize}
@@ -1054,6 +1191,159 @@ r_{t}^{e}
 \end{frame}
 
 
+%==================================================
+\begin{frame}{The Taylor Rule as an Empirical Reaction Function}
+
+\footnotesize
+
+\textbf{A standard empirical specification}
+
+\vspace{-0.10cm}
+
+\[
+i_t
+=
+\rho i_{t-1}
++
+(1-\rho)
+\left[
+\bar i
++
+\phi_\pi\,\mathbb{E}_t(\pi_{t+k}-\pi^\ast)
++
+\phi_x x_t
+\right]
++
+\varepsilon_t .
+\]
+
+\vspace{0.30cm}
+
+\begin{columns}[T,onlytextwidth]
+
+%--------------------------------------------------
+\begin{column}{0.47\textwidth}
+
+\textbf{Systematic component}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.20em}
+
+    \item
+    \(\mathbb{E}_t(\pi_{t+k}-\pi^\ast)\):
+    expected inflation gap.
+
+    \item
+    \(x_t\): output gap.
+
+    \item
+    \(\bar i\simeq r^\ast+\pi^\ast\):
+    neutral nominal-rate benchmark.
+\end{itemize}
+
+\end{column}
+
+%--------------------------------------------------
+\begin{column}{0.47\textwidth}
+
+\textbf{Empirical features}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.20em}
+
+    \item
+    \(\rho\): interest-rate smoothing.
+
+    \item
+    \(\varepsilon_t\): unexplained policy movements.
+
+    \item
+    Taylor principle: the long-run inflation response satisfies
+    \[
+    \phi_\pi>1.
+    \]
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.05cm}
+
+{\scriptsize
+The equation summarizes systematic policy behavior rather than a mechanical
+commitment.
+}
+
+\end{frame}
+
+
+%==================================================
+\begin{frame}{Taylor's Original Rule and the U.S. Policy Rate}
+
+\footnotesize
+
+\begin{columns}[T,onlytextwidth]
+
+%--------------------------------------------------
+\begin{column}{0.34\textwidth}
+
+\textbf{Taylor's \parencite*{taylor1993} calibration}
+
+\vspace{-0.05cm}
+
+\[
+i_t^T
+=
+2+\pi_t
++
+0.5(\pi_t-2)
++
+0.5x_t .
+\]
+
+\vspace{-0.25cm}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.20em}
+
+    \item
+    \(r^\ast=2\%\), \(\pi^\ast=2\%\).
+
+    \item
+    Inflation response: \(1.5\).
+
+    \item
+    Output-gap response: \(0.5\).
+
+    \item
+    Calibrated benchmark, not an estimated equation.
+\end{itemize}
+
+\end{column}
+
+%--------------------------------------------------
+\begin{column}{0.62\textwidth}
+
+\begin{center}
+
+\includegraphics[width=\linewidth]{Figures/TaylorRule.pdf}
+
+\vspace{0.05cm}
+
+{\tiny
+Actual federal funds rate and Taylor-rule benchmark.\\
+Source: Federal Reserve Bank of St.\ Louis (FRED);
+own calculations.
+}
+
+\end{center}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
 
 \begin{frame}{Policy Reaction Parameters}
 \small
@@ -1181,28 +1471,110 @@ x_{t}
     \item It ensures a \textbf{unique and stable equilibrium} by preventing self-fulfilling fluctuations driven by expectations.
 \end{itemize}
 
-\vspace{0.1cm}
 
 \textbf{Special Case}
 \begin{itemize}
-    \item If the policy rule does not respond to the output gap ($\phi_x = 0$), the condition simplifies to:
+    \item If the policy rule does not respond to the output gap ($\phi_x = 0$), the condition simplifies to the classic \textbf{Taylor principle}:
     \[
     \phi_\pi > 1.
     \]
-    \item This is the classic \textbf{Taylor principle}.
 \end{itemize}
-
-\vspace{0.1cm}
-
+\vspace{-0.3cm}
 \textbf{Economic Intuition}
 \begin{itemize}
     \item A one-percent increase in inflation must trigger a \emph{more than one-percent} increase in the nominal interest rate.
-    \item This raises the \textbf{real interest rate}, dampening aggregate demand and stabilizing inflation.
+    \item This raises the \textbf{real interest rate}, dampening demand and stabilizing inflation.
     \item If $\phi_\pi \le 1$, higher expected inflation lowers the real rate, leading to \textbf{self-fulfilling inflation dynamics} and equilibrium indeterminacy.
 \end{itemize}
 
 \end{frame}
 
+%==================================================
+\begin{frame}{The Taylor Principle before and after Volcker}
+
+\footnotesize
+
+\begin{columns}[T,onlytextwidth]
+
+%--------------------------------------------------
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+
+\item \textbf{\textcite{ClaridaGaliGertler2000}} estimate the forward-looking rule with interest-rate smoothing:
+\begin{align*}
+i_t &= \rho i_{t-1} + (1-\rho)i_t^\ast + \varepsilon_t, \\[6pt]
+i_t^\ast &= \bar{i} + \phi_\pi\,\mathbb{E}_t(\pi_{t+k} - \pi^\ast) + \phi_x\,\mathbb{E}_t x_{t+q}.
+\end{align*}
+
+
+
+
+    \setlength{\itemsep}{0.45em}
+    \item \textbf{Pre-Volcker (1960Q1--1979Q2):}
+   \(\hat{\phi}_\pi = 0.83 < 1\), violating the Taylor principle and consistent with indeterminacy.
+
+    \item \textbf{Volcker--Greenspan (1979Q3--1996Q4):}
+    \(\hat{\phi}_\pi = 2.15 > 1\), satisfying Taylor principle and consistent with determinacy.
+\end{itemize}
+
+\end{column}
+
+%--------------------------------------------------
+\begin{column}{0.42\textwidth}
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.35cm,y=1.08cm]
+
+% Vertical axis
+\draw[->,thin] (0,0) -- (0,2.78);
+\node[rotate=90] at (-0.62,1.40) {\scriptsize Estimated inflation response (\(\hat{\phi}_\pi\))};
+
+% Axis ticks
+\foreach \b in {0,0.5,1,1.5,2,2.5}
+{
+    \draw (-0.05,\b) -- (0.05,\b);
+    \node[left=2pt] at (0,\b) {\scriptsize \b};
+}
+
+% Taylor-principle threshold
+\draw[dashed,gray,thick] (0,1) -- (3.20,1);
+\node[anchor=east,fill=white,inner sep=1pt] at (3.15,1.10) {\scriptsize \(\phi_\pi=1\)};
+
+% Pre-Volcker estimate: 0.83, standard error 0.07
+\draw[thick,myblue] (0.85,0.76) -- (0.85,0.90);
+\draw[thick,myblue] (0.75,0.76) -- (0.95,0.76);
+\draw[thick,myblue] (0.75,0.90) -- (0.95,0.90);
+\fill[myblue] (0.85,0.83) circle (2.6pt);
+\node[above=3pt] at (0.85,0.83) {\scriptsize\bfseries 0.83};
+\node[align=center] at (0.85,-0.25) {\scriptsize\textbf{Pre-Volcker}\\[-2pt]\tiny 1960--1979};
+
+% Volcker--Greenspan estimate: 2.15, standard error 0.40
+\draw[thick,myblue] (2.45,1.75) -- (2.45,2.55);
+\draw[thick,myblue] (2.35,1.75) -- (2.55,1.75);
+\draw[thick,myblue] (2.35,2.55) -- (2.55,2.55);
+\fill[myblue] (2.45,2.15) circle (2.6pt);
+\node[left=4pt] at (2.45,2.15) {\scriptsize\bfseries 2.15};
+\node[align=center] at (2.45,-0.25) {\scriptsize\textbf{Volcker--Greenspan}\\[-2pt]\tiny 1979--1996};
+
+\end{tikzpicture}
+
+\vspace{0.05cm}
+
+{\tiny Point estimates \(\pm\) one standard error.}
+
+\end{center}
+
+\vspace{-0.10cm}
+\centering
+\scriptsize
+\textit{Determinacy requires the long-run response to satisfy \(\phi_\pi > 1\).}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
 
 \begin{frame}{Characterizing the Unique Solution}
 \small
@@ -1309,6 +1681,7 @@ Varying policy parameters $\phi _{\pi }$ and $\phi _{x}$ reveals the trade-off a
 
 \end{frame}
 
+
 \begin{frame}{Dynamic Responses after a Markup Shock}
 \small
 
@@ -1320,7 +1693,7 @@ Varying policy parameters $\phi _{\pi }$ and $\phi _{x}$ reveals the trade-off a
 \centering
 \includegraphics[width=0.9\linewidth]{Figures/Figure10.eps}
 \caption{\tiny Note: The Figure uses the following parametrization: $\beta =0.995,$ $%
-\kappa =0.02,$ $\sigma =0.5,$ $\theta =10,$ $\eta =0.47$, $\phi _{y}=0.5$, $%
+\kappa =0.02,$ $\sigma =0.5,$ $\theta =10,$ $\eta =0.47$, $\phi _{x}=0.5$, $%
 \phi _{\pi }=1.5.$ The one-period markup shock ($\upsilon $) is set at
 0.25\%. The model is calibrated quarterly. Inflation target $\pi $ is set at
 a 2\% annual rate. Output gap in \%, inflation and interest rate in annualized \%.}
@@ -1381,7 +1754,7 @@ Three main reasons justify a positive inflation target:
 
 \begin{enumerate}
     \item \textbf{ZLB Buffer:} A higher inflation target implies a higher steady-state nominal interest rate.
-    This provides a safety margin for the central bank to offset negative shocks to the \emph{frictionless real rate} $\hat{r}_t^{e}$ before the zero lower bound ($i_t \ge 0$) becomes binding.
+    This provides a safety margin for the central bank to offset negative shocks to the \emph{frictionless real rate} $r_t^{e}$ before the zero lower bound ($i_t \ge 0$) becomes binding.
     
     \vspace{0.2cm}
     
@@ -1497,7 +1870,7 @@ L_{t}(j)=\frac{Y_{t}(j)}{A_{t}}=\left( \frac{p_{t}(j)}{P_{t}}\right)
 \end{frame}
 
 \begin{frame}\small
-Note the following second-order Taylor approximation%
+Note that the following second-order Taylor approximation%
 \begin{eqnarray}
 \frac{C_{t}^{1-\frac{1}{\tilde{\sigma}}}}{1-\frac{1}{\tilde{\sigma}}} &=&%
 \frac{C^{1-\frac{1}{\tilde{\sigma}}}}{1-\frac{1}{\tilde{\sigma}}}+C^{-\frac{1%
