@@ -8,7 +8,7 @@
 \setbeamertemplate{navigation symbols}{}   % remove navigation buttons
 \setbeamertemplate{caption}[numbered]      % numbered captions
 \setbeamertemplate{itemize items}[triangle]
-\setbeamersize{text margin left=1.2cm,text margin right=1.2cm} % adjust to taste
+\setbeamersize{text margin left=1.2cm,text margin right=1.2cm} 
 
 % -------------------- GLOBAL FONT SETTINGS --------------------
 
@@ -38,6 +38,7 @@
 \usepackage{amsmath,amssymb,amsfonts,mathtools}
 \usepackage{bm,booktabs,siunitx,graphicx}
 \graphicspath{{./}{./figures/}}
+\usepackage{pgfplots}
 
 % -------------------- UTILITIES --------------------
 \usepackage{appendixnumberbeamer}
@@ -45,13 +46,6 @@
 \usepackage{xspace}
 \usepackage{csquotes}
 \usepackage{xcolor}
-
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
 
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
@@ -115,15 +109,8 @@
 }
 
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
-
-
-% -------------------- METADATA --------------------
-\title[Part I — Currency and Money]{\textbf{Part I: Currency and Money}\\[2pt]\large Chapter 2 — Cash as a Medium of Exchange}
-\author{Severin Rothen}
-\institute{}
-\date{\today}
 
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
@@ -140,8 +127,6 @@
 \begin{frame}[plain] % 'plain' removes header/footer for the title slide
 
 \begin{columns}[T,totalwidth=\textwidth]
-
-% ----- Left column: Main title, professor, chapter -----
 \begin{column}{0.45\textwidth}
 \vspace{2cm}
 
@@ -160,8 +145,6 @@
 {\usebeamercolor[fg]{frametitle}\large Chapter 2: Cash as a Medium of Exchange}
 
 \end{column}
-
-% ----- Right column: Image -----
 \begin{column}{0.55\textwidth}
 \vspace{1cm}
 \centering
@@ -169,9 +152,7 @@
 \end{column}
 
 \end{columns}
-
-% ----- Footer text (bottom-right corner) -----
-\vspace*{2cm} % adjust if needed
+\vspace*{2cm} 
 \hfill{\large\textit{Prepared by Severin Rothen}}
 
 \end{frame}
@@ -218,8 +199,6 @@
 % =====================================================
 \section{Introduction}
 % =====================================================
-% Hume -> Smith -> Monetarism
-% Monetary system with no backing as a discontinuity
 \begin{frame}{Currency as a Medium of Exchange}
 \small
 \begin{itemize}
@@ -246,26 +225,71 @@
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Historical Perspective on Money}
+
+\begin{frame}{Commodity Money and the Price Revolution}
+
 \small
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.55\textwidth}
+
 \begin{itemize}
 
-    \item For most of history, money circulated in the form of \textbf{coins with precious metal content}, although primitive forms of money (e.g., wampum, tobacco) were used even into the colonial American period.
+    \item Under a commodity-money regime, precious metals form part of the
+    monetary base. New discoveries can therefore expand the money stock and
+    place upward pressure on the price level.
 
-    \vspace{0.8em}
+    \medskip
 
-    \item A major medieval innovation was the ability to \textbf{economize on gold in transactions}, giving rise to instruments such as \textbf{bills of exchange}.
+    \item \textbf{The Spanish Price Revolution.}
+    Large inflows of American silver during the sixteenth century coincided
+    with a sustained increase in Spanish prices. \textcite{fisher1989price}
+    finds evidence that Spanish price movements tended to lead those elsewhere
+    in Europe.
 
-    \vspace{0.8em}
-
-    \item Later, in Venice and Amsterdam, public banks issued \textbf{account money}—a form of non-physical money backed by metal reserves on their balance sheets and used as a means of payment.
-
-    \vspace{0.8em}
-
-    \item The \textbf{real bills doctrine}, developed by \textbf{Adam \textcite{smith1776wealth}}, argued that currency could be backed by \textbf{private short-term commercial claims} rather than only by gold—though the system as a whole still relied on metallic backing.
-    
 \end{itemize}
+
+\end{column}
+\begin{column}{0.41\textwidth}
+
+\vspace{-0.4em}
+
+\begin{center}
+\vspace{0.4cm}
+\includegraphics[width=\textwidth]{Figures/Screenshot_Fisher.png}
+
+\vspace{0.1em}
+
+{\tiny
+Price indices for England, France, and Spain, 1525--1618\\
+$(1560=100)$. Source: \textcite{fisher1989price}.
+}
+
+\end{center}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.15cm}
+
+\hrule
+
+\vspace{0.12cm}
+
+{\tiny
+\textbf{Historical lesson.}
+Later gold discoveries produced comparable monetary effects. The California
+$(1848)$ and Australian $(1851)$ gold rushes contributed to moderate inflation
+by expanding the stock of monetary gold, while the South African discoveries
+of the 1890s helped end the prolonged deflation of the late nineteenth-century
+gold standard \parencite{whaples2008californiagoldrush}.
+}
+
 \end{frame}
+
+
+
 \begin{frame}{Intrinsically Worthless Currency I}
 \small
 \begin{itemize}
@@ -330,8 +354,6 @@
 
 \begin{itemize}
 
-    \item Modern foundation of monetarism.
-
     \vspace{0.6em}
 
     \item Monetarism holds that the \textbf{quantity of money strongly influences economic activity and the price level}.
@@ -347,8 +369,87 @@
 \end{itemize}
 \end{frame}
 
+{
+\definecolor{mybeige}{RGB}{245,243,238}
+\setbeamercolor{background canvas}{bg=mybeige}
 
+\begin{frame}{The Quantity Theory of Money}
 
+\small
+
+\[
+\underbrace{M}_{\text{money stock}} \underbrace{V}_{\text{velocity}} 
+= 
+\underbrace{P}_{\text{price level}} \underbrace{Y}_{\text{real output}}
+\qquad \Longrightarrow \qquad
+\mu_M+\mu_V=\pi+\mu_Y ,
+\]
+\vspace{0.2cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.53\textwidth}
+
+\begin{itemize}
+
+    \item The equation states that nominal spending,
+    \(MV\), equals nominal output, \(PY\).
+
+    \medskip
+
+    \item At very low frequencies, trend output growth ($\mu_Y$) and velocity ($\mu_V$) are
+    relatively stable. Persistent money growth should therefore translate
+    approximately one-for-one into inflation, i.e., $\pi \simeq \mu_M$
+    \parencite{benati2021quantity}.
+
+\end{itemize}
+
+\end{column}
+\begin{column}{0.45\textwidth}
+
+\begin{center}
+\vspace{-0.5cm}
+
+\textbf{Selected long-run estimates}
+
+{\scriptsize
+\begin{tabular}{lc}
+\toprule
+Country & \(\widehat{\beta}\) [67\% CI] \\
+\midrule
+Brazil
+    & 0.990 [0.964, 1.017] \\
+
+France
+    & 1.047 [0.655, 1.443] \\
+
+Italy
+    & 1.091 [0.929, 1.263] \\
+
+Mexico
+    & 1.104 [1.011, 1.193] \\
+
+United Kingdom
+    & 0.783 [0.678, 0.882] \\
+
+United States
+    & 1.034 [0.812, 1.275] \\
+\bottomrule
+\end{tabular}
+}
+
+\vspace{0.2cm}
+
+{\tiny
+Estimated coefficient of inflation on money growth at very low
+frequencies. Source: \textcite{benati2021quantity}.
+}
+
+\end{center}
+\end{column}
+
+\end{columns}
+
+\end{frame}
+}
 % =====================================================
 \section{Model}
 % =====================================================
@@ -393,8 +494,6 @@
 \vspace{0.8em}
 
 \begin{columns}[T,totalwidth=\textwidth]
-
-% -------- LEFT COLUMN --------
 \begin{column}{0.48\textwidth}
 \textbf{Properties of $U(C_t)$}
 \begin{itemize}
@@ -405,7 +504,6 @@
 \end{itemize}
 \end{column}
 
-% -------- RIGHT COLUMN --------
 \begin{column}{0.48\textwidth}
 \textbf{Properties of $V(M_t/P_t)$}
 \begin{itemize}
@@ -557,6 +655,54 @@ where discount factor $R_{t,t+j}$ has the same definition as in Chapter 1. \\ \v
 
 \end{frame}
 
+{
+\definecolor{mybeige}{RGB}{245,243,238}
+\setbeamercolor{background canvas}{bg=mybeige}
+
+\begin{frame}{Money Demand at Low Interest Rates}
+\small
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.54\textwidth}
+    
+    \textbf{Opportunity Cost of Money}
+    \begin{itemize}
+        \item The nominal rate ($i$) is the cost of holding cash. 
+        \item As $i$ rises, the money-to-GDP ratio falls:
+        \vspace{-0.2cm}
+        \[
+            i \uparrow \quad \Longrightarrow \quad \frac{M}{PY} \downarrow
+        \]
+        \vspace{-0.4cm}
+        \item Using long-run evidence for 38 countries, \textcite{benati2021} find a stable money-demand relationship
+    in most cases.
+    \end{itemize}
+\end{column}
+\begin{column}{0.44\textwidth}
+    \vspace{-0.2cm} 
+    \begin{center}
+        \includegraphics[width=\textwidth]{Figures/Screenshot_Benati.png}
+        
+        \vspace{0.1cm}
+        
+        {\tiny
+        Long-run M1-to-GDP vs. short-term rates.\\
+        Source: \textcite{benati2021}.
+        }
+    \end{center}
+\end{column}
+
+\end{columns}
+\vspace{-0.4cm}
+    \begin{itemize}
+        \item At $i \approx 0$, the opportunity cost is negligible.
+        \item Agents hold arbitrary amounts of liquid balances, consistent with \textbf{liquidity satiation}.
+    \end{itemize}
+
+\end{frame}
+}
+
+
 \begin{frame}{Consumer Optimality: IBC or Transversality Condition}
 
 \begin{itemize}
@@ -607,7 +753,6 @@ for each $t \ge t_0$
 \end{itemize}
 \end{frame}
 
-% --- First Slide ---
 \begin{frame}{Equilibrium Conditions}
 \small
 \begin{itemize}
@@ -646,7 +791,6 @@ for each $t \ge t_0$
 \end{frame}
 
 
-% --- Second Slide ---
 \begin{frame}{Equilibrium Conditions}
 \small
 \begin{itemize}
@@ -731,6 +875,9 @@ There are \textbf{four} degrees of freedom to specify government policy:
 
 \end{frame}
 
+
+
+
 \begin{frame}{Central Bank Net Worth}
 \small
 \begin{itemize}
@@ -779,6 +926,58 @@ There are \textbf{four} degrees of freedom to specify government policy:
 \end{itemize}
 
 \end{frame}
+
+{
+\definecolor{mybeige}{RGB}{245,243,238}
+\setbeamercolor{background canvas}{bg=mybeige}
+
+\begin{frame}{Central-Bank Profits Across Inflation Regimes}
+
+\small
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.54\textwidth}
+
+\vspace{-0.15cm}
+
+\begin{itemize}
+
+    \item By the Fisher equation~\eqref{2.20}, sustained inflation raises $i_t$, and hence, from $\Psi_t^C = i_{t-1}(N_{t-1}^C + M_{t-1})$, raises seigniorage for a given liability base.
+
+    \medskip
+
+    \item The FED and ECB recorded losses, while the BOJ reported a modest profit. Profits were larger in the high-inflation cases of South Sudan and Argentina.
+
+    \medskip
+
+    \item Note: High inflation erodes real money balances and the seigniorage tax base. Beyond a certain point, more money creation can reduce real revenue and generate instability (Chapter 13).
+
+\end{itemize}
+
+\end{column}
+\begin{column}{0.43\textwidth}
+
+\vspace{-0.30cm}
+
+\begin{center}
+
+\includegraphics[width=\textwidth]{Figures/CentralBankProfits.pdf}
+
+\vspace{0.05cm}
+
+{\tiny
+Central-bank net income or loss as a share of nominal GDP.
+}
+
+\end{center}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
+}
+
 
 \begin{frame}{Alternative Definition of Seigniorage}
 \small
@@ -1009,11 +1208,12 @@ There are \textbf{four} degrees of freedom to specify government policy:
     \vspace{0.3em}
 
     \item One way to rule out the non-monetary equilibrium is to assume:
-    \begin{align}
-        \lim_{P_t \to \infty}
-        \frac{1}{P_t}V_m\!\left( \frac{M_t}{P_t}\right) > 0.
-        \label{2.24}
-    \end{align}
+
+\begin{align}
+    \lim_{P_t \to \infty} \frac{1}{P_t}V_m\!\left( \frac{M_t}{P_t}\right) > 0.
+    \label{eq:essentiality}
+\end{align}
+
 
     \item This assumption requires that cash remains \textbf{essential even at very high interest rates}.
 \end{itemize}
@@ -1051,6 +1251,11 @@ There are \textbf{four} degrees of freedom to specify government policy:
 \end{itemize}
 \end{frame}
 
+
+
+
+
+
 % =====================================================
 \section{Price Determination II: Monetary Aggregates}
 % =====================================================
@@ -1085,33 +1290,104 @@ m_{t+1}=\frac{m_t}{\beta}\left(1-\frac{V_m(m_t)}{U_c(Y)}\right), \label{2.25}
 \end{frame}
 % =====================================================
 \section{Optimal Policy}
-% =====================================================
-\begin{frame}{Friedman Rule}
+
+\begin{frame}{Optimal Monetary Policy: The Friedman Rule}
 \small
+
 \begin{itemize}
+    \item What is the \textbf{optimal monetary policy} when households derive utility from real balances but face an opportunity cost from forgone bond yield?
 
-    \item What is the \textbf{optimal monetary policy} in a model where households derive utility from real money balances?
-    \vspace{0.15em}
+    \vspace{0.4em}
 
-    \item Holding real money balances implies a \textbf{real cost} for households due to foregone earnings in the bond market.  
-    \vspace{0.15em}
+    \item 
+    Because creating fiat money has zero marginal cost, a benevolent social planner maximizes welfare by \textbf{satiating liquidity demand} ($V_m = 0$).
 
-    \item Since producing cash is costless, a \textbf{benevolent policymaker}, maximizing household welfare, would want to equalize the marginal benefit of money $V_m(\cdot)$ with its zero marginal cost. This can be achieved by \textbf{satiating the economy} with real money balances, i.e.
+    \vspace{0.4em}
+
+    \item
+    From the household FOC~\eqref{2.8}, achieving $V_m = 0$ requires setting the private opportunity cost of holding cash to zero: \textbf{$i_t = 0$}.
+
+    \vspace{0.4em}
+
+    \item 
+    By the Fisher equation~\eqref{2.20}, implementing $i_t = 0$ requires targeting a gross inflation rate equal to the discount factor $\beta$:
     \[
-        \frac{M_t}{P_t} \ge \bar{m},
-    \]
-    which also reduces the consumer’s cost of holding money to zero, with $i_t=0$.
-    \vspace{0.15em}
-
-    \item This is the famous \textbf{Friedman rule}: to implement $i_t=0$, the policymaker should target a \textbf{negative money growth rate} and achieve a \textbf{rate of deflation} equal to the rate of time preference,
-    \vspace{-0.2cm}
-    \[
-        \frac{P_{t+1}}{P_t} = \beta.
+        \frac{P_{t+1}}{P_t} = \beta < 1.
     \]
 \end{itemize}
+
 \end{frame}
 
+{
+\definecolor{mybeige}{RGB}{245,243,238}
+\setbeamercolor{background canvas}{bg=mybeige}
 
+\begin{frame}[t]{The Welfare Cost of Positive Nominal Rates}
+\small
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.54\textwidth}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.25em}
+    \item \textcite{BenatiNicolini2019} estimate the \textbf{welfare loss} of positive nominal interest rates relative to the satiation rate.
+    
+    \item \textbf{Intuition:} Positive rates act as an implicit tax on money balances. Households hold sub-optimally low liquidity, generating a \textbf{deadweight loss} between lost surplus and collected seigniorage.
+\end{itemize}
+
+\vspace{0.15cm}
+\textbf{Deadweight Loss Formulation ($WC$)}
+\vspace{-0.25cm}
+\[
+WC(i_t, i_0) 
+= 
+\underbrace{\int_{i_0}^{i_t} m(x)\,\dd x}_{\mathclap{\text{\tiny $\Delta$ Consumer surplus}}} 
+\;-\; 
+\underbrace{(i_t - i_0)\,m(i_t)}_{\mathclap{\text{\tiny Seigniorage revenue}}}
+\]
+
+\end{column}
+\begin{column}{0.42\textwidth}
+
+\begin{center}
+\vspace{-0.15cm}
+\textbf{Welfare Loss Estimates}
+
+\vspace{0.1cm}
+{\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{lc}
+\toprule
+\textbf{Country / Zone} & \textbf{Cost (\% of GDP)} \\
+\midrule
+United States  & 2.45 \\
+Euro Area      & 1.93 \\
+Switzerland    & 1.71 \\
+United Kingdom & 1.22 \\
+Canada         & 1.07 \\
+Sweden         & 0.74 \\
+\bottomrule
+\end{tabular}
+}
+
+\vspace{0.12cm}
+{\tiny
+Welfare cost of setting $i = 4\%$ relative to satiation ($i_0 = -1\%$).\\
+Source: \textcite{BenatiNicolini2019}, Table~6 (Selden--Latané specification).
+}
+\end{center}
+
+\end{column}
+
+\end{columns}
+
+\vfill
+{\tiny
+\textit{Note:} $m(x) \equiv M_t / (P_t Y)$ denotes real balances relative to GDP, and $i_0 \approx -1\%$ is the empirical satiation rate.
+}
+
+\end{frame}
+}
 
 % =====================================================
 \section{The Gold Standard}
@@ -1167,7 +1443,7 @@ where $P_g$ is the gold price and $g^s$ is the stock of gold in the economy.
         = \frac{Z_g(g_t)}{U_c(C_t)} 
         + \frac{1}{1+r_t}\,
         \frac{P_{g,t+1}}{P_{t+1}}.
-        \tag{2.28}\label{2.28}
+        \label{eq:gold_foc}
     \end{align}
 
     \vspace{1em}
@@ -1195,18 +1471,12 @@ where $P_g$ is the gold price and $g^s$ is the stock of gold in the economy.
     \vspace{0.3em}
 
     \item With goods market equilibrium ($C_t = Y$) and gold market equilibrium ($g_t^S = g_t + g_t^C$),  
-    the FOCs \eqref{2.7} and \eqref{2.28} become:
-    \begin{align}
-        \frac{1}{P_t} 
-        &= \frac{1}{P_t}\,
-           \frac{L_m\!\left(\tfrac{g_t^C}{P_t}\right)}{U_c(Y)}
-           + \frac{\beta}{P_{t+1}},
-        \\[1em]
-        \frac{1}{P_t} 
-        &= \frac{Z_g(g_t^S - g_t^C)}{U_c(Y)} 
-           + \frac{\beta}{P_{t+1}}.
-        \tag{2.29}\label{2.29}
-    \end{align}
+    the FOCs \eqref{2.7} and \eqref{eq:gold_foc} become:
+\begin{align}
+    \frac{1}{P_t} &= \frac{1}{P_t}\,\frac{L_m\!\left(\tfrac{g_t^C}{P_t}\right)}{U_c(Y)} + \frac{\beta}{P_{t+1}}, \notag \\[0.8em]
+    \frac{1}{P_t} &= \frac{Z_g(g_t^S - g_t^C)}{U_c(Y)} + \frac{\beta}{P_{t+1}}. \label{eq:gold_system}
+\end{align}
+
 
 \end{itemize}
 \end{frame}
@@ -1223,7 +1493,7 @@ where $P_g$ is the gold price and $g^s$ is the stock of gold in the economy.
         }{
             Z_g(g_t^S - g_t^C)
         }.
-        \tag{2.30}\label{2.30}
+        \label{eq:gold_price_level}
     \end{align}
 
     \vspace{1em}
@@ -1232,7 +1502,7 @@ where $P_g$ is the gold price and $g^s$ is the stock of gold in the economy.
 
     \vspace{0.7em}
 
-    \item By iterating \eqref{2.29} forward, one obtains $P_t$ and $g_t^C$ at each date, jointly with \eqref{2.30}.
+    \item By iterating \eqref{eq:gold_system} forward, one obtains $P_t$ and $g_t^C$ at each date, jointly with \eqref{eq:gold_price_level}.
 
     \vspace{0.7em}
 
@@ -1257,16 +1527,100 @@ where $P_g$ is the gold price and $g^s$ is the stock of gold in the economy.
     \item However, this stability came with a cost:  
     the price level was highly sensitive to both monetary and real shocks,
     making inflation more volatile than under inflation targeting.
-
-    \vspace{0.9em}
-
-    \item Historically, gold discoveries (e.g., California 1848)  
-    caused persistent price level increases, consistent with the model.
     
 \end{itemize}
 \end{frame}
 
+{
+\definecolor{mybeige}{RGB}{245,243,238}
+\setbeamercolor{background canvas}{bg=mybeige}
 
+\begin{frame}[t]{Gold Standard and Price Stability}
+\small
+\vspace{-0.10cm}
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+    \setlength{\itemsep}{0.35em}
+    \item \textcite{bordo2007gold} evaluate price stability under the gold standard versus fiat regimes using historical data and a DSGE model.
+
+    \item The figure plots forecast uncertainty (95\% simulation bands) for average inflation across horizons from 1 to 33 years.
+    
+    \item At short horizons, inflation is substantially more volatile under the gold standard than under an inflation target.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\vspace{-0.25cm}
+\begin{center}
+
+\includegraphics[width=\textwidth]{Figures/Screenshot_Bordo.png}
+
+\vspace{0.05cm}
+{\tiny
+95\% simulation bands for deviations of average inflation from steady state.\\
+Source: \textcite{bordo2007gold}.
+}
+\end{center}
+\end{column}
+
+\end{columns}
+\end{frame}
+}
+
+{
+\definecolor{mybeige}{RGB}{245,243,238}
+\setbeamercolor{background canvas}{bg=mybeige}
+
+\begin{frame}[t]{Gold Standard versus Inflation Targeting}
+\small
+\vspace{-0.10cm}
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.48\textwidth}
+\begin{center}
+\textbf{\color{myblue}Short Run}
+\end{center}
+\vspace{-0.15cm}
+\begin{itemize}
+    \setlength{\itemsep}{0.25em}
+    \item The central bank cannot offset shocks because money creation is bound to gold reserves.
+
+    \item Inflation absorbs fluctuations in gold supply, gold demand, and real output.
+
+    \item Consequently, the gold standard produces high short-run inflation volatility.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{center}
+\textbf{\color{myblue}Long Run}
+\end{center}
+\vspace{-0.15cm}
+\begin{itemize}
+    \setlength{\itemsep}{0.25em}
+    \item The fixed gold price anchors the price level, pulling it back toward steady state over decades.
+
+    \item Model simulations show pure inflation targeting matches gold stability for horizons up to 20 years.
+
+    \item Targeting a price-level path largely eliminates long-run inflation drift.
+\end{itemize}
+\end{column}
+
+\end{columns}
+
+\vspace{0.12cm}
+\hrule
+\vspace{0.08cm}
+
+\begin{center}
+\scriptsize
+\textbf{A credible fiat regime provides the price stability benefits of the gold standard without its short-run volatility.}
+\end{center}
+
+\vspace{-0.10cm}
+\hfill{\tiny Source: \textcite{bordo2007gold}.}
+\end{frame}
+}
 
 % =====================================================
 \section{Cryptocurrency Competition}
@@ -1439,7 +1793,7 @@ V_m\!\left(\frac{M_t}{P_t}+\frac{M_t^{\ast}}{P_t^{\ast}}\right)
         \frac{T_t}{P_t} 
         &= (1 - \beta)\tau 
         - i\,\frac{M_{t-1}}{P_t}, \quad \text{with} \ \tau > 0.
-        \tag{2.38}\label{2.38}
+        \label{eq:crypto_tax_policy}
     \end{align}
 
     \vspace{0.3em}
@@ -1621,7 +1975,7 @@ $ otherwise government money supply will be negative within some finite period o
 
     \item Hence, \textbf{currency competition} can discipline monetary policy:
     \begin{itemize}
-        \item it helps keep inflation low,
+        \item it helps keep inflation low, 
         \item it reduces seigniorage revenues (monopoly rents),
         \item it pushes the economy closer to the \textbf{efficient allocation} (Friedman rule) when multiple issuers compete in the liquidity market.
     \end{itemize}
@@ -1629,59 +1983,253 @@ $ otherwise government money supply will be negative within some finite period o
 \end{itemize}
 \end{frame}
 
+{
+\definecolor{mybeige}{RGB}{245,243,238}
+\setbeamercolor{background canvas}{bg=mybeige}
 
+\begin{frame}{Empirical Example: Dollarization in Lebanon}
 
-
-\begin{frame}{Stablecoins}
 \small
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.46\textwidth}
+
+\vspace{-0.15cm}
+
 \begin{itemize}
 
-    \item Stablecoins such as \textbf{USD Tether} and \textbf{USD Circle} are promises of 
-    \textbf{synthetic dollars} — they aim to replicate the value of the U.S. dollar.
-    \vspace{0.7em}
+    \item During the Lebanese civil war (1975--1990), high inflation and
+    exchange-rate depreciation sharply reduced confidence in the Lebanese
+    pound.
 
-    \item They achieve this by investing in \textbf{liquid assets}, typically 
-    short-term U.S. Treasury bills (maturity below 90 days) or other high-quality liquid assets.  
-    (The U.S. \textit{Genius Act} enforces these requirements.)
-    \vspace{0.7em}
+    \medskip
 
-    \item As a result, their exchange rate relative to the dollar stays \textbf{very close to 1},  
-    which is the intended stable parity.
-    \vspace{0.7em}
+    \item The share of foreign-currency deposits rose from about \(20\%\)
+    before the war to more than \(90\%\) in 1987, while holdings of
+    Lebanese-pound cash declined relative to deposits.
 
-    \item Replicating the dollar through investment in interest-bearing securities generates  
-    \textbf{profits for stablecoin issuers}.
-    \vspace{0.7em}
-
-    \item Rebating these profits to users could, in principle,  
-    \textbf{crowd out government currency as a medium of exchange}.
 \end{itemize}
-\end{frame}
 
-\begin{frame}
-\centering
-\includegraphics[width=0.8\linewidth]{Figures/Stablecoins.png}\\
-\end{frame}
+\end{column}
+\begin{column}{0.50\textwidth}
 
-\begin{frame}{Stablecoin Reserve Comparison (2024 Snapshot)}
+\vspace{-0.30cm}
+
+\begin{center}
+
+\includegraphics[width=0.7\textwidth]{Figures/Screenshot_Eken.png}
+
+\vspace{0.05cm}
+
+{\tiny
+Foreign-currency deposits and domestic-currency cash in Lebanon.
+Source: \textcite{eken1995dollarization}.
+}
+
+\end{center}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.25cm}
+{\scriptsize
+Households increasingly used the U.S. dollar both as a store of value and
+as a substitute means of payment.
+}
+\vspace{0.15cm}
+\hrule
+
+\vspace{0.08cm}
+
+\begin{center}
+\scriptsize
+\textbf{When domestic money loses purchasing power and credibility,
+households substitute toward a more stable competing currency.}
+\end{center}
+
+\end{frame}
+}
+
+{
+\definecolor{mybeige}{RGB}{245,243,238}
+\setbeamercolor{background canvas}{bg=mybeige}
+
+\begin{frame}[t]{Stablecoins: Synthetic Dollars on Digital Rails}
+
+\scriptsize
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.42\textwidth}
+
+\begin{itemize}
+
+    \item \textbf{USDT} and \textbf{USDC} are private liabilities designed
+    to replicate the value of the U.S. dollar.
+
+    \smallskip
+
+    \item Their stability depends on liquid reserve assets, redemption at par,
+    and confidence in the issuer.
+
+\end{itemize}
+
+\vspace{0.08cm}
+
+\begin{center}
+\textbf{Target parity:}
+\qquad
+\(1\text{ stablecoin}\simeq \$1\)
+\end{center}
+
+\vspace{0.08cm}
+
+{\scriptsize
+Interest earned on reserve assets generates revenue for stablecoin issuers.
+Sharing part of this return with users could strengthen competition with
+non-interest-bearing public money.
+}
+
+\end{column}
+\begin{column}{0.54\textwidth}
+
+\vspace{-0.20cm}
+
+\begin{center}
+
+\includegraphics[
+    width=\textwidth,
+    height=0.45\textheight,
+    keepaspectratio
+]{Figures/Stablecoins.png}
+
+\vspace{0.02cm}
+
+{\tiny
+Dollar stablecoins are designed to remain close to their one-dollar parity.
+}
+
+\end{center}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.05cm}
+
+
+\end{frame}
+}
+
+{
+\definecolor{mybeige}{RGB}{245,243,238}
+\setbeamercolor{background canvas}{bg=mybeige}
+
+\begin{frame}[t]{What Keeps a Stablecoin at Par?}
+
 \footnotesize
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{@{}p{3.6cm}p{3.6cm}p{3.6cm}@{}}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.62\textwidth}
+
+\begin{center}
+\textbf{USDC and USDT: a simplified comparison}
+\end{center}
+
+\vspace{0.05cm}
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabular}{@{}p{1.35cm}p{3.35cm}p{3.05cm}@{}}
 \toprule
-\textbf{Metric} & \textbf{USDC (Circle)} & \textbf{USDT (Tether)} \\
+ & \textbf{USDC} & \textbf{USDT} \\
 \midrule
-Market Cap      & \$34.7B                & \$118--163B \\
-Liquidity Ratio & $\sim$93\% liquid      & $\sim$81.5\% liquid \\
-Main Holdings   & Treasuries, repo       & Treasuries, crypto, gold \\
-Audit Frequency & Monthly attestations \& audits & Monthly attestations only \\
-Stress Events   & Mar 2023 (SVB exposure) & Oct 2018, 2021, Terra 2022 \\
+
+\textbf{Reserve core}
+&
+Cash, Treasury repo, short-term Treasuries
+&
+Predominantly short-duration liquid assets
+\\
+
+\textbf{Disclosure}
+&
+Weekly data and monthly assurance
+&
+Daily circulation and quarterly reserve reports
+\\
+
+\textbf{Main risk}
+&
+Custodian and redemption risk
+&
+Reserve composition and redemption risk
+\\
+
 \bottomrule
 \end{tabular}
-\vspace{0.5em}
+}
 
-\textit{Source: Circle, Tether transparency reports, IMF Crypto Monitor (2025).}
+\vspace{0.10cm}
+
+{\tiny
+Reserve structures and disclosure practices may change over time.
+}
+
+\end{column}
+\begin{column}{0.34\textwidth}
+
+\begin{center}
+\textbf{\color{myblue}Regulatory response}
+\end{center}
+
+{\scriptsize
+The U.S. framework emphasizes:
+}
+
+\begin{itemize}
+    \scriptsize
+
+    \item one-for-one backing;
+
+    \item liquid reserve assets;
+
+    \item regular disclosure;
+
+    \item clear redemption rights;
+
+    \item restrictions on direct interest payments.
+
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.10cm}
+
+\hrule
+
+\vspace{0.08cm}
+
+\begin{center}
+\scriptsize
+\textbf{Stable parity is a balance-sheet promise, not an automatic property
+of blockchain technology.}
+\end{center}
+
+\vspace{0.02cm}
+
+{\tiny
+Sources: Circle and Tether transparency reports; U.S. stablecoin legislation.
+}
+
 \end{frame}
-
+}
 
 \begin{frame}{Launching a Stablecoin}
 \small
@@ -1702,7 +2250,7 @@ Stress Events   & Mar 2023 (SVB exposure) & Oct 2018, 2021, Terra 2022 \\
     \begin{align}
         \mathcal{E}_{t+1} 
         &= (1 + i_t - \phi_t^f)\,\mathcal{E}_t.
-        \tag{2.50}\label{2.50}
+        \label{eq:stablecoin_pricing}
     \end{align}
 
     \vspace{0.8em}
@@ -1789,7 +2337,7 @@ Stress Events   & Mar 2023 (SVB exposure) & Oct 2018, 2021, Terra 2022 \\
 \section{Bibliography}
 % =====================================================
 
-\begin{frame}{References}
+\begin{frame}[allowframebreaks]{References}
 \printbibliography
 \end{frame}
 
