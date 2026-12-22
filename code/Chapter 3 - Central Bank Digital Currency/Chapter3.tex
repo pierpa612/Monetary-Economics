@@ -8,7 +8,7 @@
 \setbeamertemplate{navigation symbols}{}   % remove navigation buttons
 \setbeamertemplate{caption}[numbered]      % numbered captions
 \setbeamertemplate{itemize items}[triangle]
-\setbeamersize{text margin left=1.2cm,text margin right=1.2cm} % adjust to taste
+\setbeamersize{text margin left=1.2cm,text margin right=1.2cm} 
 
 % -------------------- GLOBAL FONT SETTINGS --------------------
 
@@ -20,7 +20,6 @@
 \setbeamerfont{equation}{size=\small}
 
 % 3. Redefine \normalsize itself 
-% This ensures equations and lists (which look for \normalsize) use  instead.
 \let\oldnormalsize\normalsize
 \renewcommand{\normalsize}{\oldnormalsize\small}
 
@@ -47,16 +46,9 @@
 \usepackage{xspace}
 \usepackage{csquotes}
 % -------------------- Bibliography --------------------
-\usepackage[style=authoryear-comp]{biblatex} % 'comp' stands for condensed/compressed
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex} 
 \addbibresource{sources.bib}
 \usepackage{xcolor}
-
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
 
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
@@ -119,13 +111,6 @@
   \end{beamercolorbox}
 }
 
-% -------------------- METADATA --------------------
-\title[Part I — Currency and Money]{\textbf{Part I: Currency and Money}\\[2pt]\large Chapter 1 — The Value of Currency}
-\subtitle{Currency, Money, and Price-Level Determination}
-\author{Francesca}
-\institute{}
-\date{\today}
-
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
 {
@@ -174,7 +159,7 @@
 \end{columns}
 
 % ----- Footer text (bottom-right corner) -----
-\vspace*{2cm} % adjust if needed
+\vspace*{2cm}
 \hfill{\large\textit{Prepared by Marcos Consuegra}}
 
 \end{frame}
@@ -183,7 +168,7 @@
 \small
 
 \begin{itemize}
-  \item How \textbf{CBDCs} make central bank liabilities \textbf{provide liquidity services}.
+  \item How \textbf{CBDCs} let central bank liabilities \textbf{provide liquidity services}.
   \item Why this creates a \textbf{spread} between the \textbf{policy rate} and the \textbf{market rate.}
 \end{itemize}
 
@@ -236,7 +221,6 @@
 \end{frame}
 
 
-% --- SLIDE 2 ---
 \begin{frame}{The Return of Currency Competition}
 \small
 
@@ -254,7 +238,42 @@
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 3 ---
+
+\begin{frame}{CBDCs Around the World}
+\small
+ 
+\begin{itemize}
+  \item \textbf{117 economies} are exploring a CBDC; \textbf{77} are in the advanced phase --- development, pilot, or launch.
+  \item \textbf{Two use cases:} \emph{retail} (household access --- the focus of this chapter) and \emph{wholesale} (interbank settlement).
+\end{itemize}
+ 
+\vspace{0.2em}
+\begin{center}
+    \includegraphics[width=0.70\linewidth]{Figures/CBDC Map.png}
+\end{center}
+ 
+\vspace{-0.2em}
+\begin{center}
+{\scriptsize Source: \href{https://www.atlanticcouncil.org/cbdctracker/}{\textcolor{gold}{Atlantic Council CBDC Tracker}} (Last updated: May 2026).}
+\end{center}
+ 
+\end{frame}
+ 
+
+\begin{frame}{US, Euro Area, China}
+\small
+ 
+\begin{itemize}
+  \item \textbf{United States --- CBDC retreat.} The Trump administration's January 2025 executive order halted work on a retail digital dollar and promoted private \textbf{dollar stablecoins} instead. The Fed's only remaining digital-currency work is \emph{wholesale} cross-border research (Project Agor\'a).
+  \item \textbf{Euro area --- a public (retail) digital euro.} The ECB has completed the preparation phase; pending legislation, a pilot could begin in 2027 and issuance around 2029, with \textbf{holding limits and no interest}.
+  \item \textbf{China --- the largest pilot.} The e-CNY has run since 2019. In January 2026 China reclassified e-CNY balances as \textbf{bank deposits}, with commercial banks (not the central bank) paying interest.
+\end{itemize}
+ 
+\vspace{0.3em}
+\emph{Next:} how can we model an economy with CBDC?
+ 
+\end{frame}
+
 \begin{frame}{CBDC Form 1: Digital Tokens}
 \small
 
@@ -268,7 +287,6 @@
 \end{frame}
 
 
-% --- SLIDE 4 ---
 \begin{frame}{CBDC Form 2: Retail Access to Central Bank Reserves}
 \small
 
@@ -423,7 +441,7 @@ R_{t,t+j} = \prod_{i=1}^{j} \frac{1}{1 + r_{t+i-1}},
 \end{equation}
 
 \begin{itemize} 
-    \item Note, that the real interest rate $r$ is defined as $1+r_t \equiv (1+i_t)\frac{P_t}{P_{t+1}}$. 
+    \item Note that the real interest rate $r$ is defined as $1+r_t \equiv (1+i_t)\frac{P_t}{P_{t+1}}$. 
 
 \end{itemize}
 \end{frame}
@@ -622,7 +640,7 @@ Y - \frac{T_t}{P_t}
     \item CB balance sheet:
     \begin{itemize}
         \item \textbf{Assets:} holdings of short-term private or treasury bonds $B_t^C$, with interest rate $i_t$;
-        \item \textbf{Liabilities:} central bank reserves $X_t^C$ with interest rate $i_t^x$;
+        \item \textbf{Liabilities:} central bank reserves $X_t^C$ with interest rate $i_t^X$;
         \item \textbf{Transfers:} $T_t^C$ to the treasury (if positive).
     \end{itemize}
     \vspace{1em}
@@ -860,7 +878,7 @@ P_{t_0}
 
 
 %----------------------------------------------
-\begin{frame}{Equilibrium Price Dynamic}
+\begin{frame}{Equilibrium Price Dynamics}
 \begin{itemize}
     \item Equilibrium price sequence is determined by combining the Fisher equation (\ref{Fisher-CBDC}) with the equilibrium in the liquidity market \eqref{liquidity market}:
 \end{itemize}
@@ -923,6 +941,7 @@ B_t^C - X_t
 
 \end{frame}
 
+
 \section{Optimal Liquidity Policy}
 
 %----------------------------------------------
@@ -971,7 +990,7 @@ B_t^C - X_t
 \vspace{0.5em}
 
 \item \textbf{Interpretation:}  
-To maintain liquidity satiation, $X_t / P_t \ge \bar q$, the CB must hold a sufficient stock of \emph{default-free assets} in excess of its liabilities $\Longrightarrow$ is it not just about liquidity supply. 
+To maintain liquidity satiation, $X_t / P_t \ge \bar q$, the CB must hold a sufficient stock of \emph{default-free assets} in excess of its liabilities $\Longrightarrow$ it is not just about liquidity supply. 
 \end{itemize}
 \end{frame}
 
@@ -1005,10 +1024,40 @@ With a sufficiently large stock of safe assets, the CB can simultaneously:
 \end{itemize}
 \end{frame}
 
+
+\begin{frame}{Connecting to Policy: Warsh's ``Two Tools''}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+% ----- Left: portrait -----
+\begin{column}{0.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Figures/Warsh.png}\\[0.4em]
+{\scriptsize \textbf{Kevin Warsh}\\ Chair, Federal Reserve}
+\end{column}
+% ----- Right: content -----
+\begin{column}{0.66\textwidth}
+\vspace{0.6em}
+Warsh has articulated a view of monetary policy consistent with the framework
+developed here.
+\vspace{0.6em}
+\begin{itemize}
+  \item \textbf{Inflation is a choice} --- determined by policy.
+  \item \textbf{Two instruments} --- the policy rate \emph{and} the balance
+        sheet, used together.
+\end{itemize}
+\vspace{0.3em}
+\emph{Warsh goes further --- and favors a \textbf{smaller} balance sheet, kept separate from financing the Treasury.}
+\vspace{0.6em}
+
+\emph{Next:} What happens if the CB finances the Treasury?
+\end{column}
+\end{columns}
+\end{frame}
+
 \section{Alternative: Treasury-Backed Liquidity}
 \begin{frame}{Extension: Treasury Debt Supplying Liquidity Services}
 \begin{itemize}
-\item Assume that the CB \emph{backs} Treasury debt (as discussed in Chapter~1), so that Treasury solvency constraint does not apply. Moreover assume that Treasury securities held by households provide the \emph{same} liquidity  
+\item Assume that the CB \emph{backs} Treasury debt (as discussed in Chapter~1), so that Treasury solvency constraint does not apply. Moreover, assume that Treasury securities held by households provide the \emph{same} liquidity  
 services as reserves.
     
 \item Real liquidity becomes
@@ -1026,7 +1075,6 @@ since Treasury liabilities inherit the safety of central bank liabilities.
 \eqref{eq: IBCTT-CBDC}, which consolidates monetary and fiscal components.
 \end{itemize}
 \end{frame}
-% --- SLIDE 2 ---
 
 \begin{frame}{Policy specification}
 
@@ -1044,8 +1092,6 @@ B_{t-1}+X_{t-1}}{P_{t}} \label{Tax-CBDC}.
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 3 ---
-
 \begin{frame}{Price Level Determination}
 \small
 \begin{itemize}
@@ -1061,8 +1107,6 @@ P_{t_{0}}=\frac{(1+i_{t_{0}-1})(B_{t_{0}-1}+X_{t_{0}-1})}{\tau }.
 \end{itemize}
 \end{frame}
 
-% --- SLIDE 4 ---
-
 \begin{frame}[label=fiscal_capacity]{Fiscal Capacity and Real Liquidity Supply}
 \small
 \begin{itemize}
@@ -1076,8 +1120,6 @@ P_{t_{0}}=\frac{(1+i_{t_{0}-1})(B_{t_{0}-1}+X_{t_{0}-1})}{\tau }.
 \begin{center} \hyperlink{fiscal_cap}{\beamerbutton{See Proof in Appendix}} \end{center}
 
 \end{frame}
-
-% --- SLIDE 5 ---
 
 \begin{frame}{Inflation Determination}
 \small
@@ -1093,8 +1135,6 @@ P_{t_{0}}=\frac{(1+i_{t_{0}-1})(B_{t_{0}-1}+X_{t_{0}-1})}{\tau }.
 \item \textbf{Interpretation:} The inflation rate is determined by both the monetary policy peg $i^X$ and the fiscal capacity $\tau$, which sets the level of real liquidity.
 \end{itemize}
 \end{frame}
-
-% --- SLIDE 6 ---
 
 \begin{frame}{Implications: Joint Monetary--Fiscal Control}
 \small
@@ -1198,7 +1238,7 @@ Defining the Lagrangian with multipliers $\lambda_t$ for the budget constraint \
 \left( Y - \frac{T_{t+j}}{P_{t+j}}  \right) \Big) \Bigg].
 \end{aligned}
 \end{equation}
-In an interion optimum, we can set $\tilde{\zeta}_s = 0  \ \forall \  s$.
+In an interior optimum, we can set $\tilde{\zeta}_s = 0  \ \forall \  s$.
 \end{frame}
 \begin{frame}{First Order Conditions and Euler Equation}
 
@@ -1269,7 +1309,7 @@ Combining the government budget constraints, \eqref{cb_budget} and \eqref{treasu
 Dividing by $P_t$:
 \begin{equation}
     \frac{B_t+X_t}{P_t} =\frac{(1+i_{t-1})(B_{t-1}+X_{t-1})}{P_t} -\frac{T_t}{P_t}\end{equation}
-Inserting the real tax policy \eqref{Tax-CBDC} gives :
+Inserting the real tax policy \eqref{Tax-CBDC} gives:
 \begin{equation}
     \frac{B_t+X_t}{P_t} =\beta\tau
 \end{equation}
