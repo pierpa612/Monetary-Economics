@@ -43,6 +43,7 @@
 %for numbered equations
 \setcounter{equation}{0}
 \renewcommand{\theequation}{8.\arabic{equation}}
+\renewcommand{\thefigure}{8.\arabic{figure}}
 
 % -------------------- UTILITIES --------------------
 \usepackage{appendixnumberbeamer}
@@ -50,13 +51,6 @@
 \usepackage{xspace}
 \usepackage{csquotes}
 \usepackage{xcolor}
-
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
 
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
@@ -68,6 +62,19 @@
 \setbeamercolor{frametitle}{fg=gold}  % slide titles
 \setbeamercolor{structure}{fg=gold}   % bullets, sections, links
 \setbeamercolor{section in head/foot}{fg=gold,bg=black!10} % gold text on light background
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\colorlet{chaptergold}{gold}
+\definecolor{softblue}{RGB}{232,239,247}
+\definecolor{softgold}{RGB}{248,241,220}
+\definecolor{softgray}{RGB}{245,245,245}
+\definecolor{lineblue}{RGB}{47,90,135}
+
+\newcommand{\takeaway}[1]{%
+  \vfill\begin{center}\bfseries #1\end{center}%
+}
 
 % -------------------- FOOTLINE --------------------
 \setbeamertemplate{footline}{
@@ -117,12 +124,6 @@
   \end{beamercolorbox}
 }
 
-% -------------------- METADATA --------------------
-\title[Part II — Stabilization policies]{\textbf{Part II: Stabilization policies}\\[2pt]\large Chapter 8 — NK model with a banking sector}
-\author{Pierpaolo Benigno}
-\institute{}
-\date{\today}
-
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
 {
@@ -132,7 +133,7 @@
 }
 
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=apa]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
 
 \begin{document}
@@ -200,86 +201,120 @@
 \section{Introduction}
 
 %-----------------------------------------------------------
-\begin{frame}{Limitations of the Standard NK Model}
+\begin{frame}{Limitations of the Benchmark NK Model}
   \begin{itemize}
-    \item Benchmark New-Keynesian (NK) model:
+    \item \textbf{Benchmark New Keynesian (NK) model:}
     \begin{itemize}
-      \item Single nominal interest rate $i_t$ for:
-      \begin{itemize}
-        \item Policy rate,
-        \item Money-market rate,
-        \item Credit-market rate relevant for households' Euler equation.
-      \end{itemize}
-      \item No explicit banking sector.
+      \item Features a \textbf{single nominal interest rate} $i_t$.
+      \item Simultaneously serves as policy rate, interbank rate, and household Euler rate.
+      \item Frictionless financial system: no banking sector.
     \end{itemize}
-    \medskip
-    \item Great Financial Crisis 2007--2008:
+
+    \vspace{0.35cm}
+    \item \textbf{Great Financial Crisis (2007--2008) lessons:}
     \begin{itemize}
       \item Large spreads between different credit standards, money-market rates, and the policy rate.
-      \item Banks crucial for liquidity creation (deposits, reserves) and credit provision to households and firms.
+      \item Banks are crucial: they create liquid deposits and intermediate credit.
     \end{itemize}
   \end{itemize}
 \end{frame}
 
 %-----------------------------------------------------------
-\begin{frame}{Extended NK Model}
-  \begin{itemize}
-    \item We embed a banking sector into the NK framework.
-    \medskip
-    \item Two key financial frictions:
-    \begin{itemize}
+\begin{frame}{NK Model with a Banking Sector}
+\begin{itemize}
+  \item \textbf{The Core Idea:} Embed a banking sector into the NK framework that transforms safe public assets into private, liquid money.
+\end{itemize}
 
-      \item \textbf{Households}: deposits $D_t$ provide liquidity services, they enter utility via $V(\frac{D_t}{P_t})$.
-      \item \textbf{Banks}: government liabilities (reserves and treasury bills) provide collateral services for issuing deposits.
-    \end{itemize}
-    \medskip
-    \item As a result, deposit rate $i_t^D$ carries a liquidity premium versus credit-market rate $i_t$. \item Reserves (and government debt) carry a liquidity premium versus deposit rate $i_t^D$.
-    \end{itemize}
+\vspace{0.15cm}
+\centering
+\begin{tikzpicture}[
+  node distance=1.4cm,
+  box/.style={draw=chaptergold, line width=0.8pt, rounded corners=2pt,
+              minimum height=1.4cm, align=center, inner sep=4pt},
+  arrow/.style={-{Stealth[length=2.0mm]}, line width=1.0pt, color=chaptergold}
+]
+
+\node[box, fill=softgold, text width=3.3cm] (public) {
+  {\scriptsize\color{chaptergold}\textbf{Chapter 3}}\\[2pt]
+  \textbf{Public Liquidity}\\[2pt]
+  \(B_t^g \equiv X_t + B_t^F\)\\[1pt]
+  {\tiny Reserves ($X_t$) + Bonds ($B_t^F$)}
+};
+
+\node[box, fill=softgray, text width=3.1cm, right=of public] (bank) {
+  {\scriptsize\color{chaptergold}\textbf{Chapter 8}}\\[2pt]
+  \textbf{Commercial Banks}\\[2pt]
+  \(B_t^g \ge \rho D_t\)\\[1pt]
+  {\tiny Collateral requirement ($\rho$)}
+};
+
+\node[box, fill=softblue, text width=3.3cm, right=of bank] (dep) {
+  {\scriptsize\color{chaptergold}\textbf{Chapter 4}}\\[2pt]
+  \textbf{Private Money}\\[2pt]
+  \(D_t, \quad V(D_t/P_t)\)\\[1pt]
+  {\tiny Liquid deposits held by households}
+};
+
+\draw[arrow] (public) -- node[above, font=\scriptsize] {collateral} (bank);
+\draw[arrow] (bank)   -- node[above, font=\scriptsize] {issuance}   (dep);
+
+\end{tikzpicture}
+
+\vspace{0.25cm}
+\begin{itemize}
+  \item \textbf{Chapters 3 \& 4:} Public safe assets (Ch.~3) serve as the collateral banks need to issue liquid deposits to households (Ch.~4).
+\end{itemize}
+
+\vspace{0.2cm}
+\centering\footnotesize\textbf{Public safe assets support the creation of private means of payment.}
 \end{frame}
 
 %-----------------------------------------------------------
 \begin{frame}{Key Results}
   \begin{itemize}
-    \item Hierarchy of risk-free rates (in steady state and in equilibrium):
-    $$i_t^X \;\le\; i_t^D \;\le\; i_t$$
-    \item Transmission of monetary policy:
+    \item \textbf{Hierarchy of risk-free rates (in equilibrium):}
+    \[
+      \underbrace{i_t^X}_{\text{policy rate}} \;\le\;
+      \underbrace{i_t^D}_{\text{deposit rate}} \;\le\;
+      \underbrace{i_t\vphantom{i_t^X}}_{\text{credit-market rate}}
+    \]
+
+    \vspace{0.2cm}
+    \item \textbf{Two spreads:}
     \begin{itemize}
-      \item Policy rate $i_t^X$ first affects banks' balance sheets, then affects deposit rate $i_t^D$ and credit-market rate $i_t$.
-      \item Households' consumption/saving decisions depend on $i_t$, not directly on $i_t^X$.
+      \item \textbf{Deposit spread ($i_t - i_t^D \ge 0$):} deposits provide
+      transaction services $V(D_t/P_t)$.
+      \item \textbf{Collateral spread ($i_t^D - i_t^X \ge 0$):} public assets
+      are scarce collateral for issuing deposits.
     \end{itemize}
-    \medskip
-    \item Government liquidity:
+
+    \vspace{0.2cm}
+    \item \textbf{Monetary transmission:}
     \begin{itemize}
-      \item Total government liabilities $B_t^g$ (reserves + treasury bills) affect equilibrium liquidity premia, which changes the wedge between $i_t$ and $i_t^X$.
-      \item Hence government liquidity directly influences aggregate demand and inflation.
+      \item The central bank sets $i_t^X$, which passes through banks' balance
+      sheets to $i_t^D$ and then $i_t$.
+      \item Households' consumption/saving decisions depend on $i_t$, not
+      directly on $i_t^X$.
     \end{itemize}
   \end{itemize}
 \end{frame}
-
 %-----------------------------------------------------------
 \begin{frame}{Policy Implications}
   \begin{itemize}
-    \item Central bank has two instruments:
+    \item \textbf{Central bank has two policy instruments:}
     \begin{itemize}
-      \item Policy rate on reserves $i_t^X$,
-      \item Quantity of government liquidity $B_t^g$ (reserves + treasury bills).
+      \item \textbf{Interest-rate channel:} Policy rate on reserves $i_t^X$,
+      \item \textbf{Liquidity channel:} Quantity of government liquidity $B_t^g$ (reserves + treasury bills). Adjusting $B_t^g$ affects liquidity premia, credit spreads, and aggregate demand.
     \end{itemize}
-    \medskip
-    \item Government liquidity affects:
-    \begin{itemize}
-      \item Liquidity premia on deposits and reserves,
-      \item Credit-market rate $i_t$,
-      \item Aggregate demand and inflation.
-    \end{itemize}
-    \medskip
-    \item Important when central bank balance sheet expands/contracts:
+
+    \vspace{0.3cm}
+    \item \textbf{Balance-sheet policy:}
     \begin{itemize}
       \item Quantitative easing / balance sheet policies,
-      \item Exit from large balance sheets.
+      \item Quantitative tightening.
     \end{itemize}
   \end{itemize}
 \end{frame}
-
 
 %===========================================================
 \section{Model}
@@ -321,7 +356,7 @@ $$ B_t^g \;\ge\; \rho D_t \;\ge\; 0,
       \item With $\rho = 0$ there is no collateral requirement.
     \end{itemize}
     \medskip
-    \item Due to the possibility of converting reserves into cash there is a zero lower bound on reserves:
+    \item Due to the possibility of converting reserves into cash, there is a zero lower bound on the interest rate on reserves:
 $$i_t^X \ge 0.$$
   \end{itemize}
 \end{frame}
@@ -377,7 +412,7 @@ $$i_t^X \ge 0.$$
 \vspace{0.1cm}
 \item Intermediaries choose $B_t, B_t^g, D_t, N_t$, with $B_t^g, D_t, N_t \ge 0$ to maximize \eqref{8.4} under budget constraint \eqref{8.1}, limited liability \eqref{8.3} and collateral constraint $B_t^g \ge \rho D_t$.
 \vspace{0.3cm}
-\item We will use here also the household's Euler condition that prices the market interest rate $i_t$ (discussed in details later):
+\item We will use here also the household's Euler condition that prices the market interest rate $i_t$ (discussed in detail later):
 $$E_t\{\tilde{R}_{t,t+1} (1+i_t)\} = 1.$$
   \end{itemize}
 \end{frame}
@@ -511,10 +546,10 @@ $$\rho\left(\frac{1+i_t^X}{1+i_t} - 1\right)
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Benchmark New-Keynesian Model as a special case}
+\begin{frame}{Benchmark New Keynesian Model as a special case}
 
     \begin{itemize}
-        \item The standard New-Keynesian model with a \textbf{single} nominal interest rate
+        \item The standard New Keynesian model with a \textbf{single} nominal interest rate
         (policy rate = deposit rate = credit-market rate) is nested in this framework when
         either of the following holds:
         \begin{enumerate}
@@ -534,7 +569,6 @@ $$\rho\left(\frac{1+i_t^X}{1+i_t} - 1\right)
         \]
     \end{itemize}
 \end{frame}
-
 
 \begin{frame}{Equity Demand}
   \begin{itemize}
@@ -580,7 +614,7 @@ $$\rho\left(\frac{1+i_t^X}{1+i_t} - 1\right)
       \item $\xi_t$: preference shock.
       \item $\eta \ge 0$: inverse of the Frisch elasticity of labor.
     \end{itemize}
-    \item The only difference to benchmark NK model is that households get utility from deposits, through liquidity term $V(\cdot)$.
+    \item The only difference from the benchmark NK model is that households get utility from deposits, through liquidity term $V(\cdot)$.
   \end{itemize}
 \end{frame}
 
@@ -644,21 +678,15 @@ $$\rho\left(\frac{1+i_t^X}{1+i_t} - 1\right)
 \end{frame}
 
 %-----------------------------------------------------------
-\begin{frame}{Liquidity Satiation and Equity}
+\begin{frame}{Closing the Household Problem}
   \begin{itemize}
-    \item With $0 \le \varrho_t < 1$:
-    \begin{itemize}
-      \item Deposits pay a lower interest rate than illiquid bonds:
-      $$i_t^D \le i_t.$$
-      \item The wedge $i_t - i_t^D$ is determined by liquidity services.
-    \end{itemize}
-    \item If the economy is satiated with liquidity, i.e., $\varrho_t = 0$ then the two rates coincide ($i_t^D = i_t)$
     \item FOC for equity:
     $$N_t = E_t\{\tilde{R}_{t,t+1} \Psi_{t+1}^I\}.$$
-    \item Finally, the intertemporal budget constraint of the consumer holds with equality at all times.
+    \item Finally, the intertemporal budget constraint of the consumer holds
+    with equality at all times.
+    \item We now turn to firms and to the government.
   \end{itemize}
 \end{frame}
-
 
 %-----------------------------------------------------------
 \begin{frame}{Firms: Technology and Pricing}
@@ -788,7 +816,7 @@ $$  J_t
 
 \begin{frame}{Constraints}
     \begin{itemize}
-        \item Government flow budget constraint \eqref{8.11}: 
+        \item Government flow budget constraint \eqref{8.10}: 
         \begin{align}
             B_t^g
       = (1+i_{t-1}^X) B_{t-1}^g
@@ -840,23 +868,130 @@ $$  J_t
 \end{frame}
 
 %-----------------------------------------------------------
-\begin{frame}{Relation to the Benchmark NK Model}
+\begin{frame}{Two Instruments, Two Channels}
+\small
+The two degrees of freedom act through different channels relative to Chapter 5:
+
+\begin{center}
+\vspace{-0.15cm}
+\begin{tikzpicture}[
+  node distance=0.28cm and 0.85cm,
+  inst/.style={draw=chaptergold, line width=0.8pt, rounded corners=2pt,
+               fill=softgold, minimum width=3.60cm, minimum height=0.66cm,
+               align=center, inner sep=3pt},
+  channel/.style={draw=black!35, rounded corners=2pt, fill=softgray,
+                  minimum width=3.90cm, minimum height=0.74cm,
+                  align=center, inner sep=3pt},
+  rate/.style={draw=lineblue, line width=0.8pt, rounded corners=2pt,
+               fill=softblue, minimum width=3.60cm, minimum height=0.66cm,
+               align=center, inner sep=3pt},
+  final/.style={draw=lineblue, line width=0.8pt, rounded corners=2pt,
+                fill=softblue, minimum width=4.60cm, minimum height=0.66cm,
+                align=center, inner sep=3pt},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.95pt, color=chaptergold}
+]
+
+\node[inst] (rate) {\textbf{Price}: \(i_t^X\) \\  \eqref{8.11}};
+\node[inst, right=2.10cm of rate] (qty)
+  {\textbf{Quantity}: \(B_t^g\) \\  \eqref{8.19}};
+
+\node[channel, below=of rate] (ratech)
+  {reserve remuneration\\[-1pt]{\scriptsize return on banks' collateral, then \(i_t^D\)}};
+\node[channel, below=of qty] (liqch)
+  {collateral and reserve supply\\[-1pt]{\scriptsize liquidity premia, spreads}};
+
+\node[rate, below=0.34cm of $(ratech.south)!0.5!(liqch.south)$] (irate)
+  {credit-market rate \(i_t\)};
+
+\node[final, below=0.28cm of irate] (ad)
+  {\textbf{output and inflation}};
+
+\draw[arr] (rate)   -- (ratech);
+\draw[arr] (qty)    -- (liqch);
+\draw[arr] (ratech) -- (irate);
+\draw[arr] (liqch)  -- (irate);
+\draw[arr] (irate)  -- (ad);
+
+\end{tikzpicture}
+\vspace{-0.15cm}
+\end{center}
+
 \begin{itemize}
-  \item Key departure from the benchmark NK model (Chapter~5):
-  \begin{itemize}
-    \item \textbf{Government debt} directly influences aggregate demand,
-    \item Transmission occurs through equations \eqref{8.12} and \eqref{8.19}.
-  \end{itemize}
-\vspace{0.4cm}
-\item The standard NK model is \textbf{nested} as a special case:
-  \begin{itemize}
-    \item When liquidity is fully satiated:
-    \[
-      V_d(\cdot) = 0.
-    \]
-  \end{itemize}
+  \item \(i_t^X\) determines the \textbf{price} of public liquidity and
+  \(B_t^g\) its \textbf{quantity}. Both act on the credit-market rate through
+  the liquidity premium \eqref{8.12}; aggregate demand responds to \(i_t\)
+  through the Euler equation \eqref{8.13}.
 \end{itemize}
 \end{frame}
+
+%-----------------------------------------------------------
+%-----------------------------------------------------------
+\begin{frame}{Government Liquidity and the Policy Spread}
+\small
+Equating bank pricing \eqref{8.11} with household demand \eqref{8.12} and
+solving for the credit-market rate, with $\varrho_t<\rho$:
+\begin{align*}
+  \rho(1+i_t^X) + (1-\rho)(1+i_t)
+    &= (1-\varrho_t)(1+i_t) \\[2pt]
+  \rho(1+i_t^X)
+    &= (\rho-\varrho_t)(1+i_t) \\[2pt]
+  1+i_t
+    &= \frac{\rho}{\rho-\varrho_t}\,(1+i_t^X) \\[2pt]
+  i_t-i_t^X
+    &= \frac{\varrho_t}{\rho-\varrho_t}\,(1+i_t^X)
+\end{align*}
+Under a binding collateral constraint $D_t=B_t^g/\rho$:
+\[
+  i_t-i_t^X
+  = \frac{V_d\!\left(B_t^g/(\rho P_t)\right)/U_c(Y_t)}
+         {\rho-V_d\!\left(B_t^g/(\rho P_t)\right)/U_c(Y_t)}\,(1+i_t^X).
+\]
+\end{frame}
+%-----------------------------------------------------------
+\begin{frame}{Small versus Large Central Bank Balance Sheets}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.55\textwidth}
+\small
+\begin{itemize}
+  \item Since $V_{dd}<0$, the spread is strictly decreasing in real government
+  liquidity $B_t^g/P_t$.
+  \item It reaches zero at $B_t^g/P_t=\rho\bar d$, where $V_d(\cdot)=0$ and the
+  collateral constraint turns slack.
+  \item Left of the threshold we are in Case~2; right of it in Case~1, the
+  benchmark NK case, where further reserves have no marginal effect.
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\centering
+\vspace{0.35cm}
+\begin{tikzpicture}[x=0.72cm,y=0.68cm,font=\scriptsize]
+  \fill[chaptergold!8] (0,0) rectangle (3.3,3.2);
+  \draw[->,thick] (0,0) -- (6.0,0) node[below left=2pt and -6pt] {$B^{g}_{t}/P_{t}$};
+  \draw[->,thick] (0,0) -- (0,3.6)
+        node[above right=1pt and -12pt] {$i_{t}-i^{X}_{t}$ (given $Y_t$, $i^X_t$)};
+  \draw[very thick,chaptergold,domain=0:3.3,samples=140,smooth]
+        plot (\x,{3.0*(1-\x/3.3)/(1+2*\x/3.3)});
+  \draw[very thick,chaptergold] (3.3,0) -- (5.8,0);
+  \draw[dashed,semithick] (3.3,0) -- (3.3,3.2);
+  \fill[chaptergold] (3.3,0) circle 
+  (1.6pt);
+  \node[below=2pt] at (3.3,0) {$\rho\bar{d}$};
+  \node[align=center] at (1.7,2.85)
+       {\textbf{Case 2}\\ collateral binds};
+  \node[anchor=west,align=left] at (3.5,1.9)
+       {\textbf{Case 1}\\ excess reserves\\ $i^{X}_{t}=i^{D}_{t}=i_{t}$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+
+\vspace{0.25cm}
+\centering\footnotesize\textbf{The balance sheet is ``large'' when liquidity is
+abundant relative to demand.}
+\end{frame}
+
+
+
+%-----------------------------------------------------------
 
 
 %===================================================%===========================================================
@@ -881,7 +1016,7 @@ $$  J_t
 \end{frame}
 
 %-----------------------------------------------------------
-\begin{frame}{New-Keynesian Phillips curve}
+\begin{frame}{New Keynesian Phillips curve}
 \begin{itemize}
   \item Log-linear AS equation (NKPC):
   \begin{align}
@@ -895,7 +1030,7 @@ $$  J_t
     = \frac{1+\eta}{\sigma^{-1}+\eta}\hat A_t
       -\frac{1}{\sigma^{-1}+\eta}\hat\mu_t,
     \qquad
-    \sigma \equiv -\frac{U_{cc}Y}{U_c}>0.
+    \sigma \equiv -\frac{U_c}{U_{cc}Y}>0.
   \]
   \item Benchmark NK AS equation holds.
 \end{itemize}
@@ -1059,7 +1194,7 @@ $$  J_t
 \end{columns}
 \end{frame}
 
-\begin{frame}{Impulse Response to a Policy Shock}
+\begin{frame}{Impulse Response to a Policy-Rate Shock}
 \small
     \begin{itemize}
         \item The figure shows the impulse responses for three different calibrations of $\nu \in \{0,\,0.0015,\,0.003\}$ which implies interest rate spreads of $ (i - i^D) \in \{0,\,60,\,120\}$ in basis points at annual rates. 
@@ -1107,7 +1242,7 @@ $$  J_t
 with $0 \le \rho_b \le 1$. 
 \vspace{1em}
 
-\item In equilibrium $\hat{B}_t^{g}=\rho\hat{d}_t$.
+\item In equilibrium $\hat{B}_t^{g}=\hat{d}_t$.
 
 \vspace{1em}
 \item The Figure shows the responses of output gap, inflation, interest rate on reserves, real liquidity to a one-time shock $\varepsilon_{2,t}$.
@@ -1135,7 +1270,7 @@ with $0 \le \rho_b \le 1$.
 \vspace{1em}
   \item Expanding government liquidity boosts demand:
   \begin{itemize}
-    \item Higher government liquidity raises deposits, lowers the liquidity premia and the credit-market interest rate, and pushes consumption and output up,
+    \item Higher government liquidity raises deposits, lowers the liquidity premia and the credit-market interest rate, and pushes consumption and output up.
     \item Increased economic activity feeds into inflation via the AS equation \eqref{8.20}.
   \end{itemize}
 \end{itemize}
@@ -1143,6 +1278,7 @@ with $0 \le \rho_b \le 1$.
 \end{frame}
 
 %===========================================================
+
 \section{Optimal policy}
 
 %-----------------------------------------------------------
@@ -1202,7 +1338,7 @@ with $0 \le \rho_b \le 1$.
   \sum_{t=t_0}^{\infty} \beta^{t-t_0}
   \left[
     \frac{1}{2}(\hat Y_t - \hat Y_t^e)^2
-    + \frac{1}{2}\Lambda_d(\hat d_t - d^*)^2
+     + \frac{1}{2}\Lambda_d(\hat d_t - d^*)^2
     + \frac{1}{2}\frac{\theta}{\kappa}(\pi_t - \pi)^2
   \right]
   \right\}. \label{8.27}
@@ -1212,7 +1348,6 @@ with $0 \le \rho_b \le 1$.
   \item The policymaker trades off stabilization of the output gap $(\hat Y_t - \hat Y_t^e)$, inflation deviations $(\pi_t - \pi)$ and real liquidity deviations $(\hat d_t - d^*)$.
 
   \item The liquidity target $d^* = \nu d_i$ captures steady-state liquidity distortions and is of the same order as the liquidity parameter $\nu$.
- \item In the first best case, liquidity is fully satiated and $\hat d_t = d^*$.
  \vspace{0.1cm}
 \begin{center}
 \hyperlink{Appendix H.1}{\beamerbutton{Derivation of Quadratic Loss Function with Liquidity (Appendix)}}
@@ -1221,89 +1356,86 @@ with $0 \le \rho_b \le 1$.
 
 \end{frame}
 
-\begin{frame}{Optimal Stabilization Policy}
-
-\begin{itemize}
-  \item The policymaker minimizes the quadratic loss function subject to the
-  \textbf{AS equation}:
-  \begin{align}
-    \pi_t - \pi
-    = \kappa(\hat Y_t - \hat Y_t^e)
-      + \upsilon_t
-      + \beta E_t(\pi_{t+1} - \pi), \label{8.28}
-  \end{align}
-  where
-  \[
-    \upsilon_t = \frac{\kappa}{\sigma^{-1}+\eta}\,\hat\mu_t,
-    \qquad
-    \hat Y_t^e = \frac{1+\eta}{\sigma^{-1}+\eta}\,\hat A_t .
-  \]
-
-  \item The minimization problem is also subject to the \textbf{AD equation}.
-  When $\nu$ is of a small order:
-  \begin{itemize}
-    \item Equilibrium in the liquidity market remains of the same form as in
-    \eqref{8.23}, with $d_y = 0$ and $d_i = -\frac{U_c}{V_{dd} d}$.
-    \item The functional form of the AD equation \eqref{8.21} is unchanged while $\nu = 0$ in \eqref{8.22}.
-  \end{itemize}
-\end{itemize}
-
-\end{frame}
-
-\begin{frame}{Optimal Liquidity and Stabilization Policy}
+%-----------------------------------------------------------
+\begin{frame}{The Policy Problem}
 \small
 \begin{itemize}
-  \item In the limit $\nu \to 0$, the aggregate demand equation \eqref{8.25} becomes:
-  \begin{align}
-    \hat Y_t
-    = E_t \hat Y_{t+1}
-      - \sigma\!\left(
-        \hat{\imath}_t^X - E_t(\pi_{t+1}-\pi)
-        + E_t\Delta\hat\xi_{t+1}
-      \right)
-      + \rho^{-1} d_i^{-1}\sigma\,\hat d_t. \label{8.29}
-  \end{align}
-  \vspace{0.4em}
-
-  \item \textbf{Optimal liquidity policy:}
-  liquidity is fully satiated, so that
-  \[
-    d_t = d^* \quad \text{at all times}.
-  \]
-  \vspace{0.4em}
-
-  \item With liquidity optimally set, the remaining policy problem coincides
-  with the standard NK stabilization problem.
+    \item The policymaker minimizes the loss function \eqref{8.27} subject to two
+constraints. The \textbf{AS equation}
+\begin{align}
+  \pi_t - \pi
+  = \kappa(\hat Y_t - \hat Y_t^e) + \upsilon_t + \beta E_t(\pi_{t+1}-\pi),
+  \label{8.28}
+\end{align}
+with $\upsilon_t = \frac{\kappa}{\sigma^{-1}+\eta}\hat\mu_t$ and
+$\hat Y_t^e = \frac{1+\eta}{\sigma^{-1}+\eta}\hat A_t$, and the
+\textbf{AD equation}, which for $\nu\to 0$ becomes
+\begin{align}
+  \hat Y_t
+  = E_t \hat Y_{t+1}
+    - \sigma\!\left(\hat{\imath}_t^X - E_t(\pi_{t+1}-\pi)
+    + E_t\Delta\hat\xi_{t+1}\right)
+    + \rho^{-1} d_i^{-1}\sigma\,\hat d_t. \label{8.29}
+\end{align}
+  \item Liquidity demand keeps the form of \eqref{8.23} with $d_y=0$ and
+  $d_i=-U_c/(V_{dd}d)$, and $\nu=0$ in \eqref{8.22}.
+  \item \textbf{Three terms in the loss, two instruments:} $i_t^X$ and $B_t^g$.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Optimal Policy and Liquidity}
+%-----------------------------------------------------------
+\begin{frame}{Optimal Policy: Two Tasks, Two Instruments}
 \small
 \begin{itemize}
-  \item Combining the targeting rule with the AS equation \eqref{8.28} yields
-  the \textbf{same optimal response to shocks} as in Chapter~7.
-  \vspace{0.4em}
+    \item Absent markup shocks, the three loss terms reduce to two tasks, one for each instrument:
+\end{itemize}
 
-  \item The key reason is that liquidity is an \textbf{additional policy instrument}:
-  under optimal policy it is always set to its efficient level,
-  \[
-    d_t = d^*,
-  \]
-  closing liquidity premia.
-  \vspace{0.4em}
+\begin{center}
+\vspace{-0.1cm}
+\begin{tikzpicture}[
+  node distance=0.42cm and 0.70cm,
+  inst/.style={draw=chaptergold, line width=0.8pt, rounded corners=2pt,
+               fill=softgold, minimum width=4.30cm, minimum height=0.66cm,
+               align=center, inner sep=3pt},
+  task/.style={draw=black!35, rounded corners=2pt, fill=softgray,
+               minimum width=4.60cm, minimum height=0.90cm,
+               align=center, inner sep=3pt},
+  final/.style={draw=lineblue, line width=0.8pt, rounded corners=2pt,
+                fill=softblue, minimum width=6.40cm, minimum height=0.66cm,
+                align=center, inner sep=3pt},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.95pt, color=chaptergold}
+]
 
-  \item As a result:
-  \begin{itemize}
-    \item The steady-state spread between money-market rates and the policy rate is eliminated.
-    \item All risk-free rates move together, as implied by the AD equation \eqref{8.29}.
-  \end{itemize}
-  \vspace{0.4em}
+\node[inst] (liq) {\textbf{Liquidity policy}: \(B_t^g\)};
+\node[inst, right=1.40cm of liq] (rate) {\textbf{Interest-rate policy}: \(i_t^X\)};
 
-  \item In the absence of markup shocks, the \textbf{first best} is attainable:
-  output, inflation, and liquidity deviations can be simultaneously stabilized
-  in the loss function \eqref{8.27}.
+\node[task, below=of liq] (liqt)
+ {satiate: \(\hat d_t=d^{*}\), \(V_d(\cdot)=0\)\\[-1pt]
+   {\scriptsize closes the wedges: \(i_t^X=i_t^D=i_t\)}};
+\node[task, below=of rate] (ratet)
+  {stabilize output and inflation\\[-1pt]
+   {\scriptsize subject to the AS equation \eqref{8.28}}};
+
+\node[final, below=0.42cm of $(liqt.south)!0.5!(ratet.south)$] (fb)
+  {equivalent to the Chapter~7 problem: first best absent markup shocks};
+
+\draw[arr] (liq)  -- (liqt);
+\draw[arr] (rate) -- (ratet);
+\draw[arr] (liqt) -- (fb);
+\draw[arr] (ratet) -- (fb);
+
+\end{tikzpicture}
+\vspace{-0.1cm}
+\end{center}
+
+\begin{itemize}
+ \item \(\hat d_t=d^{*}\) zeroes the liquidity term without constraining
+  \(i_t^X\) in \eqref{8.29}; absent markup shocks (\(\upsilon_t=0\)) the output
+  and inflation terms do not conflict either, so \(i_t^X\) delivers both.
 \end{itemize}
 \end{frame}
+
+%-----------------------------------------------------------
 
 \begin{frame}{Broader Implications}
 \small
@@ -1395,10 +1527,10 @@ with $0 \le \rho_b \le 1$.
   \item Assume $D/P<\bar d$ and collateral binds: $B^g=\rho D$.
   \item Define $\nu\equiv V_d/U_c$ in steady state. Then:
   \[
-    1+i^D=(1-\nu)(1+i). \tag{\ref{8.19.5}}
+    1+i^D=(1-\nu)(1+i). \tag{\ref{8.9.5}}
   \]
   \[
-    1+i^D=\rho(1+i^X)+(1-\rho)(1+i). \tag{\ref{8.19.75}}
+    1+i^D=\rho(1+i^X)+(1-\rho)(1+i). \tag{\ref{8.6}}
   \]
   \item Combining:
   \[
@@ -1420,7 +1552,7 @@ with $0 \le \rho_b \le 1$.
   \[
     \hat\imath_t^D
     = \rho\frac{1+i^X}{1+i^D}\hat\imath_t^X
-      + (1-\rho)\frac{1+i}{1+i^D}\hat\imath_t. \tag{\ref{H.2}}
+      + (1-\rho)\frac{1+i}{1+i^D}\hat\imath_t. 
   \]
   \item Using steady-state ratios (via $\nu$) implies:
   \[
@@ -1443,9 +1575,9 @@ with $0 \le \rho_b \le 1$.
     (1-\nu)(\hat\imath_t^D-\hat\imath_t)
     =
     -\frac{V_{dd}d}{V_d}\nu\,\hat d_t
-    -\frac{U_{cc}Y}{U_c}\nu\,\hat Y_t.
+    +\frac{U_{cc}Y}{U_c}\nu\,\hat Y_t.
   \]
-  \item Using $\sigma_d\equiv -\frac{V_d}{V_{dd}d}$ and $\sigma\equiv -\frac{U_{cc}Y}{U_c}$:
+  \item Using $\sigma_d\equiv -\frac{V_d}{V_{dd}d}$ and $\sigma\equiv -\frac{U_c}{U_{cc}Y}$:
   \[
     \hat d_t
     = d_y\hat Y_t
@@ -1585,7 +1717,7 @@ where $d^* \equiv \nu d_i$.
 \begin{frame}{Appendix: Loss Function Derivation}
 
 \begin{itemize}
-  \item Result from chapter ~7 (utility approximation):
+  \item Result from Chapter~7 (utility approximation):
   \begin{align*}
     U_{t_0}
     = -(\sigma^{-1}+\eta)L^{1+\eta}
@@ -1596,12 +1728,12 @@ where $d^* \equiv \nu d_i$.
     \right]
     + \text{t.i.p.}
   \end{align*}
-    \item Combining this expression with the previously derived liquidity term and defining $\Delta \equiv \frac{d}{Y d_i}$ yields the quadratic loss function \eqref{8.27}:
+    \item Combining this expression with the previously derived liquidity term and defining $\Lambda_d \equiv \frac{d}{Y d_i}$ yields the quadratic loss function \eqref{8.27}:
   \begin{align*}
     E_{t_0}\sum_{t=t_0}^{\infty}\beta^{t-t_0}
     \left[
       \frac{1}{2}(\hat Y_t - \hat Y_t^e)^2
-      + \frac{1}{2}\Delta(\hat d_t - d^*)^2
+      + \frac{1}{2}\Lambda_d(\hat d_t - d^*)^2
       + \frac{\theta}{2\kappa}(\pi_t - \pi)^2
     \right],
   \end{align*}
