@@ -8,7 +8,9 @@
 \setbeamertemplate{navigation symbols}{}   % remove navigation buttons
 \setbeamertemplate{caption}[numbered]      % numbered captions
 \setbeamertemplate{itemize items}[triangle]
-\setbeamersize{text margin left=1.2cm,text margin right=1.2cm} % adjust to taste
+\setbeamersize{text margin left=1.2cm,text margin right=1.2cm} 
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
 
 % -------------------- GLOBAL FONT SETTINGS --------------------
 
@@ -19,8 +21,7 @@
 \setbeamerfont{math text}{size=\small}
 \setbeamerfont{equation}{size=\small}
 
-% 3. Redefine \normalsize itself 
-% This ensures equations and lists (which look for \normalsize) use  instead.
+% 3. Redefine \normalsize itself
 \let\oldnormalsize\normalsize
 \renewcommand{\normalsize}{\oldnormalsize\small}
 
@@ -36,10 +37,8 @@
 
 % -------------------- MATH, TABLES & GRAPHICS --------------------
 \usepackage{amsmath,amssymb,amsfonts,mathtools}
-\usepackage{bm,booktabs,siunitx,graphicx}
+\usepackage{bm,booktabs,siunitx,graphicx,colortbl} 
 \graphicspath{{./}{./figures/}}
-%\numberwithin{equation}{section} % for numbered equations
-% start counting at 4.0 so the first tag we use becomes 4.1
 \setcounter{equation}{0}
 \renewcommand{\theequation}{4.\arabic{equation}}
 
@@ -49,13 +48,6 @@
 \usepackage{xspace}
 \usepackage{csquotes}
 \usepackage{xcolor}
-
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
 
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
@@ -116,12 +108,6 @@
   \end{beamercolorbox}
 }
 
-% -------------------- METADATA --------------------
-\title[Part I — Currency and Money]{\textbf{Part I: Currency and Money}\\[2pt]\large Chapter 4 — Private Money}
-\author{Severin Rothen}
-\institute{}
-\date{\today}
-
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
 {
@@ -131,7 +117,7 @@
 }
 
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
 
 \begin{document}
@@ -171,12 +157,10 @@
 \end{columns}
 
 % ----- Footer text (bottom-right corner) -----
-\vspace*{2cm} % adjust if needed
+\vspace*{2cm}
 \hfill{\large\textit{Prepared by Severin Rothen}}
 
 \end{frame}
-
-% 
 \begin{frame}{What We Will Learn}
 \small
 \begin{itemize}
@@ -194,7 +178,7 @@
   \vspace{0.6em}
 
   \item Under which conditions different institutional regimes  
-  (free banking, narrow banking, real-bills–type arrangements)  
+  (free banking, narrow banking, real-bills-type arrangements)  
   yield \textbf{equivalent efficient allocations}.
 
   \vspace{0.6em}
@@ -228,34 +212,203 @@
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Introduction}
+
+%--------------------------------------------------
+\begin{frame}{Monetary Aggregates and Liquidity}
+
 \small
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.47\textwidth}
+
+\textbf{What monetary aggregates measure}
+
 \begin{itemize}
+    \item Monetary aggregates group assets by their degree of \textbf{liquidity}.
 
-  \item By paying \emph{interest on reserves}, the central bank can separate the achievement of the inflation target from the efficient supply of  liquidity.
+    \item Narrow aggregates contain assets closest to means of payment.
 
-  \vspace{0.6em}
+    \item Broader aggregates include less liquid, mostly privately issued claims.
 
-  \item \textbf{Backing principle}: price-level determination requires a real anchor, either through
-  \begin{itemize}
-    \item high-quality assets on the central bank’s balance sheet, or
-    \item fiscal backing (taxation) supported by treasury--central bank cooperation.
-  \end{itemize}
-
-  \vspace{0.6em}
-
-  \item The same logic applies to \textbf{liquidity supply}: abundant liquidity requires sufficient backing.
-
-  \vspace{0.6em}
-
-  \item Insufficient backing (few high-quality assets or weak fiscal capacity) can generate inefficiencies and instability.
-
-  \vspace{0.6em}
-
-  \item The government, if a monopoly supplier of liquidity, may maintain rents, giving the private sector an incentive to create money claims, \emph{safe assets}, to arbitrage these rents.
-
+    \item Central banks use different conventions:
+    ECB M1--M3, Fed base/M1/M2, BoE M4.
 \end{itemize}
+
+\end{column}
+
+\begin{column}{0.48\textwidth}
+
+\textbf{Liquidity ladder}
+
+\vspace{0.15cm}
+
+{\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.23\linewidth}p{0.69\linewidth}@{}}
+\toprule
+\textbf{Aggregate} & \textbf{Main assets} \\
+\midrule
+Base / M0 & Currency and central-bank reserves \\
+M1        & Currency and overnight deposits \\
+M2        & M1 plus savings and short-term deposits \\
+M3        & M2 plus repo, MMFs, short MFI debt \\
+M4        & Broad sterling money and short claims \\
+\bottomrule
+\end{tabular}
+}
+
+\vspace{0.35cm}
+
+\textbf{Key point}
+
+\vspace{0.1cm}
+
+As the definition broadens, ``money'' increasingly consists of private and less liquid liabilities.
+
+\end{column}
+
+\end{columns}
+
+\vfill
+
+{\tiny
+Official definitions: ECB monetary aggregates; Federal Reserve money stock measures; Bank of England M4.
+}
+
 \end{frame}
+
+%--------------------------------------------------
+\begin{frame}{Safe Assets: Safety and Liquidity}
+
+\small
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.47\textwidth}
+
+\textbf{Safety}
+
+\begin{itemize}
+    \item Low perceived credit and default risk.
+
+    \item Value expected to remain close to par.
+
+    \item Little need to investigate the asset's backing.
+
+    \item In Gorton et al.'s terminology: \textbf{information-insensitive}.
+\end{itemize}
+
+\end{column}
+
+\begin{column}{0.47\textwidth}
+
+\textbf{Liquidity}
+
+\begin{itemize}
+    \item Easily used in payments, settlement, or collateralized transactions.
+
+    \item Can be sold or pledged quickly with little price discount.
+
+    \item Especially valuable in periods of stress, when private information becomes costly.
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vfill
+
+\begin{center}
+\textbf{A safe asset is not only safe: it is a claim that provides safety and liquidity services.}
+\end{center}
+
+{\tiny Source: \textcite{Gorton2012SafeAssets}.}
+
+\end{frame}
+
+
+\begin{frame}{The Safe-Asset Share}
+
+\small
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.55\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{Figures/SafeAssetShare_extended.pdf}
+
+\vspace{0.1cm}
+
+{\tiny Safe assets as a share of total assets.}
+\end{center}
+\end{column}
+
+\begin{column}{0.4\textwidth}
+
+\textbf{Main fact}
+
+\begin{itemize}
+    \item Government and financial safe debt remain a large and relatively stable share of total assets.
+
+    \item In Gorton et al.'s postwar sample, the safe-asset share is mostly around \(30\)--\(35\%\).
+
+    \item The composition changes more than the overall demand for safe and liquid claims.
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vfill
+
+\begin{center}
+\footnotesize\textbf{Financial development changes who produces safe liquidity more than the need for it.}
+\end{center}
+
+{\tiny Source: Fed Financial Accounts (Z.1), Sep.\ 2026; method of \textcite{Gorton2012SafeAssets} and \textcite{almadani2020stability}.}
+
+\end{frame}
+
+
+\begin{frame}{From Bank Deposits to Shadow-Bank Money}
+
+\small
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.55\textwidth}
+\begin{center}
+\includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{Figures/SafeAssetComposition_extended.pdf}
+
+\vspace{0.1cm}
+
+{\tiny Components of safe financial debt.}
+\end{center}
+\end{column}
+
+\begin{column}{0.4\textwidth}
+
+\textbf{Supplier shift}
+
+\begin{itemize}
+    \item Earlier in the postwar period, bank deposits were the dominant form of private safe debt.
+
+    \item Over time, safe debt production moved toward repo, MMFs, short-term wholesale debt, and securitized claims.
+
+    \item The demand for safe liquidity remains, but the producer changes.
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vfill
+
+{\tiny Source: Fed Financial Accounts (Z.1), Sep.\ 2026; method of \textcite{Gorton2012SafeAssets} and \textcite{almadani2020stability}.}
+
+\end{frame}
+
 
 %--------------------------------------------------
 \begin{frame}{Outline of the Results}
@@ -287,7 +440,7 @@
 \section{Model}
 \begin{frame}{Model Uncertainty}
 \begin{itemize}
-  \item Let $s_t$ a state at date $t$ with $s_t\in\mathcal{S}$; $s^t$ is a history such that $s^t=(s_t,s_{t-1},\dots,s_{t_0})$.
+  \item Let $s_t$ be a state at date $t$ with $s_t\in\mathcal{S}$; $s^t$ is a history such that $s^t=(s_t,s_{t-1},\dots,s_{t_0})$.
   \vspace{0.5em}
   \item The conditional density of $s^t$ has the Markov property: $f(s^t|s_{t_0})=f(s_t|s_{t-1})f(s_{t-1}|s_{t-2})\cdots f(s_{t_0})$.
   \vspace{0.5em}
@@ -346,6 +499,32 @@ They include:
 \end{itemize}
 
 \end{itemize}
+\end{frame}
+
+\begin{frame}{What are $B_t$ and $S_t$? Empirical Mapping}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\textbf{Liquid Securities by Type:}\\[2pt]
+\vspace{0.5em}
+\begin{itemize}\setlength{\itemsep}{0.6em}
+  \item \textcolor{myblue}{\textbf{Private Liquid Debt ($S_t \approx \$16.1\text{T}$)}}
+  \begin{itemize}\setlength{\itemsep}{0.2em}
+    \item Uninsured Deposits, Repo, CP, Prime MMFs.
+  \end{itemize}
+    \item \textcolor{orange!85!black}{\textbf{Public Liquid Debt ($B_t \approx \$6.4\text{T}$)}}
+  \begin{itemize}\setlength{\itemsep}{0.2em}
+    \item Govt MMFs (T-bill \& Fed repo wrappers).
+  \end{itemize}
+  {\scriptsize\textcolor{gray}{Note: Short-term money-like claims; excludes long-term Treasuries.}}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Figures/RunnableLiabilities.pdf}\\[0.3em]
+{\tiny\color{gray}Source: \textcite{fed2026fsr}, Table 4.1.}
+\end{column}
+\end{columns}
 \end{frame}
 
 
@@ -419,6 +598,60 @@ $\displaystyle \varrho_t \equiv V_q\!\left(\tfrac{B_t + S_t}{P_t}\right)$.
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Excursus: The Empirical Liquidity Premium}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.55\textwidth}
+\textbf{\textcite{KrishnamurthyVissing2012}}
+\begin{itemize}
+  \item \textbf{Question:} How does the supply of safe and liquid assets affect the liquidity premium?
+\item \textbf{Intuition:} Compare two \emph{equally safe} claims that differ only in liquidity. The liquid one (a Treasury) trades at a lower yield; that gap is the liquidity premium $\varrho_t\equiv V_q(q)$:
+        \[
+          \varrho_t \;\approx\;
+          \underbrace{i^{\text{illiq}}}_{\text{safe, illiquid}}
+          \;-\;
+          \underbrace{i^{\text{liq}}}_{\text{safe \& liquid}}
+          \;>\;0 .
+        \]
+  \item The liquidity premium is observable indirectly as a yield investors are willing to give up to hold safe and liquid assets.
+
+\end{itemize}
+\end{column}
+\begin{column}{0.43\textwidth}
+\centering
+\vspace{1.2cm}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\scriptsize, x=0.95cm, y=0.82cm]
+  \fill[myblue!6] (5.2,0) rectangle (6.5,4.15);
+  \draw[->,black!55,line width=0.5pt] (-0.05,0) -- (6.6,0);
+  \draw[->,black!55,line width=0.5pt] (0,-0.05) -- (0,4.35);
+  \node[anchor=north,text=black,font=\tiny] at (3.2,-0.20) {Safe-asset supply $q=\tfrac{B+S}{P}$};
+  \node[rotate=90,anchor=south,text=black,font=\tiny] at (-0.45,2.1) {Convenience yield $\varrho$};
+  \draw[myblue,line width=1.4pt] plot[smooth]
+     coordinates {(0.35,3.85)(0.62,3.35)(1.00,2.80)(1.50,2.25)(2.10,1.70)(2.85,1.18)(3.70,0.70)(4.45,0.33)(4.90,0.12)(5.10,0.03)(5.20,0.00)};
+  \draw[myblue,line width=1.4pt] (5.20,0.00) -- (6.45,0.00);
+  \node[myblue,anchor=west] at (2.55,2.05) {$V_q(q)$};
+  \node[align=center,text=black,font=\tiny,anchor=west] at (1.05,3.45) {scarcity raises $\varrho$};
+  \draw[dashed,black!45] (5.2,0) -- (5.2,1.05);
+  \node[anchor=north,text=black] at (5.2,-0.03) {$\bar q$};
+  \node[align=center,text=black,font=\tiny,anchor=south] at (5.85,0.35) {satiation\\$\varrho=0$};
+\end{tikzpicture}}\\[0.2em]
+\end{column}
+\end{columns}
+\end{frame}
+\begin{frame}{Excursus: The Empirical Liquidity Premium II}
+\small
+\textbf{Estimation}
+\begin{itemize}\setlength{\itemsep}{0.4em}
+\item \textcite{KrishnamurthyVissing2012} measure $\varrho_t$ as the yield spread between safe but less-liquid
+        substitutes (high-grade corporate bonds) and Treasuries, and regress
+        it on \emph{log} Treasury debt/GDP (1926--2008).
+  \item Estimated premium $\approx$\textbf{73 bps} on average, and smaller when Treasury
+        supply is high.
+\end{itemize}
+
+\end{frame}
+
 \begin{frame}{Consumers: First-Order Conditions}
 \small
 \textbf{Notes:}
@@ -469,12 +702,12 @@ B_t = (1+i_{t-1}^X) B_{t-1} - T_t.
 
 \begin{frame}{Limited Liability}
     \begin{itemize}
-        \item Profits cannot be negative due to \textbf{limited liabilities}, therefore: 
+        \item Profits cannot be negative due to \textbf{limited liability}, therefore: 
 \begin{align}
-(1 + i^K_{min}) Q_t^K K_t^I \ge (1 + i_t^S) S_t,
+(1 + i^K_{\min}) Q_t^K K_t^I \ge (1 + i_t^S) S_t,
 \label{ineq}\end{align}
-in which $i^K_{min}$ is the worst realization of $i^K_{t}$.
-\item Substituting \eqref{4.8} into into \eqref{ineq} for $Q_t^KK_t^I$ impleis an equity lower bound 
+in which $i^K_{\min}$ is the worst realization of $i^K_{t}$.
+\item Substituting \eqref{4.8} into \eqref{ineq} for $Q_t^KK_t^I$ implies an equity lower bound 
 \begin{align}
     N_t \ge \bar N_t = \left(\frac{1+i_t^S}{1+i^K_{\min}}-1\right)S_t. \label{4.10}
 \end{align}
@@ -489,13 +722,13 @@ in which $i^K_{min}$ is the worst realization of $i^K_{t}$.
 \item Intermediaries maximize expected rents $\mathcal{R}$: 
 \begin{align*}
 \mathcal{R}_t 
-&= E_t \left\{ \tilde{R}_{t,t+1} \left( \Psi_{t+1}^I - \Psi_{t+1}^D \right) \right\}
-= S_t - E_t \left\{ \tilde{R}_{t,t+1} (1 + i_t^S) \right\} S_t,
+&= \E_t \left\{ \tilde{R}_{t,t+1} \left( \Psi_{t+1}^I - \Psi_{t+1}^D \right) \right\}
+= S_t - \E_t \left\{ \tilde{R}_{t,t+1} (1 + i_t^S) \right\} S_t,
 \end{align*}
 having used \eqref{4.3}, \eqref{4.4}, \eqref{4.8} and \eqref{4.9} to obtain the second equality. 
 \vspace{1em}
     \item Maximization implies that intermediaries supply a positive amount of securities when rents are positive, i.e., \begin{align*}
-\frac{1}{1 + i_t^S} \ge E_t \left\{ \tilde{R}_{t,t+1} \right\}.
+\frac{1}{1 + i_t^S} \ge \E_t \left\{ \tilde{R}_{t,t+1} \right\}.
 \end{align*}
 \end{itemize}
 \end{frame}
@@ -530,7 +763,7 @@ This implies the pricing condition:
     \item Bonds issued by the government $B_t$ and safe assets issued by intermediaries $S_t$ are held by households.
 \end{itemize}
 
-\textbf{Key result}: 
+\textbf{Liquidity Premium}: 
 \begin{itemize}
 \item Combining demand \eqref{4.6} with supply \eqref{4.11} implies $\varrho_t=0$ in equilibrium.
   \item If $\varrho_t>0$, entry is profitable; competition expands $S_t$ until the premium is eliminated.
@@ -549,8 +782,7 @@ This implies the pricing condition:
 \begin{align}
     \frac{1}{1+i_t}=\E_t\{\tilde{R}_{t,t+1}\}. \label{4.13}
 \end{align}
-  \item Real value of debt should be equal to the expected present-discounted value of taxes plus liquidity rents obtained by government-
-issued “safe assets”.
+  \item Real value of debt should be equal to the expected present-discounted value of taxes plus liquidity rents obtained by government-issued “safe assets”.
 \end{itemize}
 \end{frame}
 \begin{frame}{Government Policy}
@@ -693,22 +925,38 @@ S \ge P(\bar{q} - \beta \tau).
 \end{itemize}
 \end{frame}
 
-%--------------------------------------------------
 \section{Dominant Currency}
-
+%--------------------------------------------------
 \begin{frame}{Dominant Currency}
 \small
 \begin{itemize}
     \item Chapter 2 analyzed currency competition in terms of \emph{medium-of-exchange} use.
     \vspace{0.7em}
-
     \item Currencies can also compete as a \emph{store of value} and as a \emph{unit of account}.
     \vspace{0.7em}
-
-    \item The next model studies competition between currencies in their role as \emph{safe assets}.
+    \item What is the world's dominant unit of account for safe assets?
 \end{itemize}
 \end{frame}
 
+\begin{frame}[t]{The Dollar as the Dominant Safe-Asset Currency}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.4\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.6em}
+  \item \textbf{The dollar} denominates \textbf{57\%} of global foreign exchange reserves, nearly three times the euro's share, while the renminbi sits near 2\%.
+  \item Foreign demand for dollar safe assets creates a convenience yield, reinforcing its lead.
+\end{itemize}
+\end{column}
+\begin{column}{0.58\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Figures/FXReserves.pdf}\\[0.2em]
+{\scriptsize\textcolor{gray}{Source: \textcite{imf2026cofer}}}
+\end{column}
+\end{columns}
+\vfill
+\textbf{The question for this section:} which monetary characteristics make a currency the dominant home for the world's safe assets?
+\vspace{0.3em}
+\end{frame}
 
 \begin{frame}{Setup}
 \textbf{Two agents:}
@@ -737,7 +985,7 @@ Household utility for consumption and real safe-asset balances:
 \end{align} with
 \begin{itemize}
     \item consumption good $C$, 
-    \item price of of consumption good in government currency $P$,
+    \item price of consumption good in government currency $P$,
     \item price of consumption good in private currency $P^*$,
     \item safe asset in government currency $S$ and
     \item safe asset in private currency $S^*$.
@@ -844,9 +1092,9 @@ A_{t+1} \in [A_{\min}, A_{\max}].
 
 \begin{frame}{Intermediaries’ Optimization}
 \begin{itemize} 
-\item Intermediaries maximize expected discounted real profits: $$E_t[\beta \Psi_{t+1}^I]
-      = \left[1 - E_t\left(\frac{\beta(1+i_t^{S})}{P_{t+1}}\right)D_t
-      - E_t\left(\frac{\beta(1+i_t^{S^*})}{P_{t+1}^{*}}\right)D_t^{*}\right],$$ choosing non-negative $D_t, D_t^*$,  subject to constraints \eqref{4.18} and \eqref{4.20} and taking market prices as given. \\
+\item Intermediaries maximize expected discounted real profits: \[\E_t[\beta \Psi_{t+1}^I]
+      = \left[1 - \E_t\left(\frac{\beta(1+i_t^{S})}{P_{t+1}}\right)D_t
+      - \E_t\left(\frac{\beta(1+i_t^{S^*})}{P_{t+1}^{*}}\right)D_t^{*}\right],\] choosing non-negative $D_t, D_t^*$,  subject to constraints \eqref{4.18} and \eqref{4.20} and taking market prices as given. \\
 \vspace{1em}
 \item Competition makes the safety constraints \eqref{4.20} binding and the interest rates on the safe securities equal to the maximum rate consistent with safety, defined on the next slide.
 \end{itemize}
@@ -882,7 +1130,7 @@ A_{t+1} \in [A_{\min}, A_{\max}].
 
 \item Competition pushes the government-currency interest rate to its maximum safe value,
 \[
-1+i_t^S = 1+\tilde{\imath}_t^S,
+1+i_t^S = 1+\tilde{i}_t^S,
 \]
 which, combined with \eqref{4.16} and the constant $P_t$, implies a liquidity premium  
 \[
@@ -1002,7 +1250,7 @@ we obtain:
 
     \vspace{0.6em}
 
-    \item \textbf{Efficient allocations }can be implemented under both public and private liquidity provision (narrow banking vs.\ free banking).
+    \item \textbf{Efficient allocations} can be implemented under both public and private liquidity provision (narrow banking vs.\ free banking).
 
     \vspace{0.6em}
 
@@ -1010,7 +1258,7 @@ we obtain:
 
     \vspace{0.6em}
 
-    \item \textbf{Price stability }minimizes the liquidity premium, expands safe-asset supply, and improves welfare.
+    \item \textbf{Price stability} minimizes the liquidity premium, expands safe-asset supply, and improves welfare.
 
 \end{itemize}
 \end{frame}
@@ -1018,7 +1266,7 @@ we obtain:
 %--------------------------------------------------
 \section{Bibliography}
 
-\begin{frame}{References}
+\begin{frame}[allowframebreaks]{References}
 \printbibliography
 \end{frame}
 
