@@ -50,13 +50,6 @@
 \usepackage{csquotes}
 \usepackage{xcolor}
 
-% -------------------- HYPERREF --------------------
-\hypersetup{
-  colorlinks=false,
-  pdfauthor={Francesca},
-  pdftitle={Chapter 1 — The Value of Currency}
-}
-
 % -------------------- COLORS & EMPHASIS --------------------
 \definecolor{myblue}{RGB}{0,70,140}
 \definecolor{myred}{RGB}{180,30,30}
@@ -116,12 +109,6 @@
   \end{beamercolorbox}
 }
 
-% -------------------- METADATA --------------------
-\title[Part III — Crisis Models]{\textbf{Part II: Stabilization policies}\\[2pt]\large Chapter 10 - Deleveraging and Credit Crunch}
-\author{Pierpaolo Benigno}
-\institute{}
-\date{\today}
-
 % -------------------- SECTION ROADMAP --------------------
 \AtBeginSection[]
 {
@@ -131,7 +118,7 @@
 }
 
 % -------------------- Bibliography --------------------
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[style=authoryear-comp, backend=bibtex]{biblatex}
 \addbibresource{sources.bib}
 
 \begin{document}
@@ -229,16 +216,182 @@
     \item Overextended borrowers must repay (cut consumption).
   \end{enumerate}
   \vspace{0.3em}
-  \item The demand for Full-employment then requires savers/creditors to spend more as debtors cut spending $\Rightarrow$ the \textbf{natural real rate falls}.
+  \item Maintaining full employment requires savers/creditors to spend more as debtors cut spending $\Rightarrow$ the \textbf{natural real rate falls}.
   \vspace{0.3em}
-  \item If deleveraging is rapid, the natural real rate can become \textbf{negative}. With a limited ability to cut nominal rates, the \textbf{ZLB binds} and the output falls below potential.
+  \item If deleveraging is rapid, the natural real rate can become \textbf{negative}. With a limited ability to cut nominal rates, the \textbf{ZLB binds} and output falls below potential.
 \end{itemize}
+\end{frame}
+
+%==================================================
+\begin{frame}[t]{Household Deleveraging since the Financial Crisis}
+
+\small
+
+\begin{columns}[T,onlytextwidth]
+
+%--------------------------------------------------
+\begin{column}{0.42\textwidth}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.3em}
+
+    \item U.S. household debt reached about
+    \textbf{100\% of GDP} around 2007.
+
+    \item The \textbf{aggregate debt-service ratio}
+    fell from \textbf{15.8\%} in 2007Q4
+    to \textbf{11.8\%} in 2012Q4.
+
+    \item Debt relative to GDP declined for years.
+    Debt service also responds to
+    \textbf{interest rates and income}.
+\end{itemize}
+
+\end{column}
+
+%--------------------------------------------------
+\begin{column}{0.55\textwidth}
+
+\centering
+
+\includegraphics[width=\linewidth]{Figures/Household_Deleveraging_US.pdf}
+
+
+\par\smallskip
+
+{\tiny
+Sources: IMF household debt/GDP;
+Federal Reserve Board debt-service ratio, via FRED.
+Debt/GDP is shown as a four-quarter average.
+\par
+}
+
+\end{column}
+
+\end{columns}
+
+\medskip
+
+{\scriptsize
+\textbf{Measurement:}
+Debt service is total required payments divided by aggregate
+disposable income, not an average across households.
+The 2020--21 decline also reflects income support and payment relief.
+\par
+}
+
+\end{frame}
+
+
+%==================================================
+\begin{frame}[t]{Deleveraging: Evidence from Households and Counties}
+
+\small
+
+\textbf{The borrowing boom:} \textcite{MianSufi2011}
+
+\begin{itemize}
+    \setlength{\itemsep}{0.25em}
+
+    \item Homeowners borrowed about \textbf{\$0.25}
+    per \$1 increase in home equity.
+
+    \item Home-equity borrowing added approximately
+    \textbf{\$1.25 trillion} to household debt
+    in 2002--2008.
+
+    \item Their estimates attribute at least \textbf{39\%}
+    of new defaults in 2006--2008 to this borrowing channel.
+\end{itemize}
+
+\medskip
+
+\textbf{Local downturns:} \textcite{MianSufi2010}
+
+\begin{itemize}
+    \item Counties with larger leverage increases in 2002--2006
+    subsequently experienced sharper declines in durable
+    consumption and residential investment, and greater
+    increases in unemployment and defaults.
+\end{itemize}
+
+\end{frame}
+
+
+%==================================================
+\begin{frame}[t]{How Much Did Deleveraging Matter?}
+
+\small
+
+\textcite{JonesMidriganPhilippon2022}:
+household-credit shocks explain about \textbf{40\%}
+of relative employment movements across states.
+
+\medskip
+
+\textbf{Aggregate employment changes (\%)}
+
+\smallskip
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.13}
+
+\begin{tabular*}{\linewidth}{
+    @{\extracolsep{\fill}}lccc@{}
+}
+\toprule
+\textbf{Period}
+& \textbf{Data}
+& \multicolumn{2}{c}{\textbf{Credit-shock contribution}} \\
+\cmidrule(l){3-4}
+& & No ZLB & ZLB, no forward guidance \\
+\midrule
+2007Q1--2010Q1
+& $-7.1\%$
+& $-0.5\%$
+& $-1.7\%$ \\
+
+2007Q1--2012Q4
+& $-6.2\%$
+& $-1.3\%$
+& $-4.8\%$ \\
+\bottomrule
+\end{tabular*}
+}
+
+\smallskip
+
+{\scriptsize
+The two columns represent alternative monetary-policy
+counterfactuals, not a confidence interval.
+\par
+}
+
+\medskip
+
+\textbf{Takeaway:}
+Gradual deleveraging had a modest role in the initial
+contraction but a larger role in
+\textbf{delaying the recovery}.
+
+\medskip
+
+{\tiny
+Source: \textcite{JonesMidriganPhilippon2022},
+aggregate counterfactuals.
+Employment is population-scaled nonfarm payrolls,
+detrended as in the paper; entries are percentage changes,
+not percentage-point changes in a rate.
+\par
+}
+
 \end{frame}
 
 %-----------------------------------------------------------
 \begin{frame}{Banking Turbulence and Credit Spreads}
 \small
 \begin{itemize}
+  \item Beyond household debt, a banking crisis can independently drive the natural real rate negative.
   \item Interbank stress raises banks' funding costs, often reflecting:
   \begin{itemize}
     \item Capital losses.
@@ -259,26 +412,93 @@
 \end{itemize}
 \end{frame}
 
-%-----------------------------------------------------------
-\begin{frame}{Policy Implications of Credit Spreads}
+%==================================================
+\begin{frame}[t]{A Credit Crunch during the Financial Crisis}
+
 \small
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.42\textwidth}
 \begin{itemize}
-  \item If the natural rate is shifted by credit spreads, policy must account for \textbf{credit-market conditions} (not only inflation and output gaps).
-  \vspace{0.3em}
-  \item Credit spreads are \textbf{endogenous}:
-  \begin{itemize}
-    \item Depend on macro conditions and balance-sheet strength (bank equity, borrower repayment capacity).
-    \item Can amplify shocks via tighter lending conditions.
-  \end{itemize}
-  \vspace{0.3em}
-  \item Monetary policy affects spreads through:
-  \begin{enumerate}
-    \item Conventional policy-rate cuts.
-    \item At the ZLB, \textbf{unconventional credit easing} that improves balance sheets and compresses spreads.
-  \end{enumerate}
-  \vspace{0.3em}
-  \item By limiting spread increases, policy prevents the natural rate from falling as much, reducing the likelihood and severity of a liquidity trap.
+    \setlength{\itemsep}{0.35em}
+
+    \item \textbf{Net tightening reached 83.6\%} in October 2008
+    for C\&I loans to large and middle-market firms.
+
+    \item \textbf{Standards tightened first.} Loan stocks peaked
+    in late 2008 and then contracted.
+
+    \item Drawdowns of \textbf{existing credit lines} initially
+    supported lending despite tighter standards.
 \end{itemize}
+\end{column}
+
+\begin{column}{0.55\textwidth}
+\centering
+
+\includegraphics[width=\linewidth]{Figures/Credit_Crunch_Standards_Loans.pdf}
+
+\par\smallskip
+
+{\tiny
+Sources: Federal Reserve SLOOS and H.8, via FRED.
+Standards: large and middle-market firms;
+loan stock: all commercial-bank C\&I loans.
+\par
+}
+\end{column}
+
+\end{columns}
+
+\medskip
+
+{\scriptsize
+\textbf{Interpretation:} Net tightening is the share tightening
+minus the share easing. Loan stocks reflect supply and demand;
+the chart does not isolate a causal credit-supply shock.
+\par
+}
+
+\end{frame}
+
+
+%==================================================
+\begin{frame}[t]{Policy Implications of Credit Spreads}
+
+\small
+
+In the chapter's AD equation, a wider \textbf{default-adjusted spread}
+lowers the safe real-rate benchmark \(r_t^e\) consistent with efficient output.
+
+\medskip
+
+\begin{itemize}
+    \setlength{\itemsep}{0.55em}
+
+    \item \textbf{Endogenous spreads:}
+    Bank capital, borrower repayment capacity, and macroeconomic
+    conditions affect lending spreads.
+
+    \item \textbf{Conventional policy:}
+    Rate cuts lower safe rates; borrowing rates need not fall
+    one-for-one if spreads widen.
+
+    \item \textbf{Credit easing:}
+    Liquidity support and targeted asset purchases can improve market
+    functioning and compress spreads, especially when rate cuts
+    are constrained.
+\end{itemize}
+
+\medskip
+
+\textbf{Implication:} Containing spreads can mitigate the fall in
+\(r_t^e\) and reduce the severity of a liquidity trap.
+
+\medskip
+
+
+
 \end{frame}
 
 \section{Outline of the Results}
@@ -348,7 +568,7 @@
        \vspace{1em} 
        \item Savers are unconstrained and therefore their Euler equation~\eqref{eq3} holds with equality. In steady state: $1 + r = \frac{1}{\beta^s}=\frac{1}{\beta}$. Moreover, since $C^b + C^s = Y$:
         \begin{align*}
-            C^b = \frac{1}{2}Y + \frac{r}{1+r}B^{high}.
+            C^s = \frac{1}{2}Y + \frac{r}{1+r}B^{high}.
         \end{align*}
     \end{itemize}
 \end{frame}
@@ -371,9 +591,6 @@ C_{t+1}^s=\frac{1}{2}Y+(1-\beta)B^{low}.
         \end{align*}
     \end{itemize}
 \end{frame}
-
-% Intuition: borrowers must reduce debt from $B^{high}$ to $B^{low}$, cutting spending.
-% Savers must \highlight{consume more} to offset borrowers' deleveraging.
 
 %-----------------------------------------------------------
 \begin{frame}{The Short-Run Real Rate}
@@ -727,7 +944,7 @@ C_{t+1}^b
     \hat{Y}_t
     = \hat{Y}_{t+1}^{n}
     - \varphi_r\,\hat{r}_t
-    - \frac{1-\chi}{\chi}\big(\hat{\tau}_t^{b}-\hat{T}_{t+1}^{b}\big)
+    - \frac{1-\chi}{\chi}\big(\hat{T}_t^{b}-\hat{T}_{t+1}^{b}\big)
     + \frac{1-\chi}{\chi}\Big[\hat{b}_t + b\big(p_t-p^{*}\big)\Big].
   \]
 \end{itemize}
@@ -962,7 +1179,7 @@ C_{t+1}^b
   \item With a binding lending limit, savers cannot freely increase their asset holdings.
   Hence the savers' Euler condition (\ref{eq3}) holds with a \textbf{strict reverse inequality}:
   \[
-    U_c(C_t^s)\;>\;\beta^s(1+r_t^b)\,U_c(C_{t+1}^s).
+    U_c(C_t^s)\;<\;\beta^s(1+r_t^b)\,U_c(C_{t+1}^s).
   \]
   
 
@@ -1349,8 +1566,6 @@ C_{t+1}^b
   \textcite{BenignoEtAl2020} and \textcite{CurdiaWoodford2010,CurdiaWoodford2011}.
 \end{itemize}
 \end{frame}
-
-
 % =====================================================
 \section{Policy Implications}
 % =====================================================
@@ -1410,19 +1625,98 @@ C_{t+1}^b
 \end{itemize}
 \end{frame}
 
-%-----------------------------------------------------------
-\begin{frame}{Unconventional Monetary Policy}
+%==================================================
+\begin{frame}[t]{Unconventional Monetary Policy}
+
 \small
+
+In the chapter's AD equation, compressing the \textbf{default-adjusted
+credit spread} mitigates the fall in \(r_t^e\) and can ease a liquidity trap.
+
+\medskip
+
+\textbf{The composition of intervention matters}
+
 \begin{itemize}
-  \item The framework supports \textbf{credit-easing} policies (Chapter~9):
-  they can compress credit spreads and mitigate the decline in the efficient real rate during crises.
-  \vspace{0.25em}
-  \item Acting as lender of last resort, the central bank can counteract spread widening,
-  dampening the impact of financial distress on inflation and output.
-  \vspace{0.25em}
-  \item Credit easing can help achieve output and inflation objectives and reduce both the \textbf{severity} and the \textbf{duration} of a liquidity trap.
+    \setlength{\itemsep}{0.55em}
+
+    \item \textbf{Treasury purchases:}
+    Signaling and portfolio-balance channels can lower both safe
+    and private yields, without necessarily narrowing credit spreads.
+
+    \item \textbf{Credit easing:}
+    Targeted purchases and lending backstops can restore market
+    functioning and reduce private financing premia.
+
+    \item \textbf{Credibility:}
+    Announcements of support can affect spreads before purchases begin.
 \end{itemize}
+
+\medskip
+
+\textbf{Key distinction:}
+Lower borrowing yields and narrower credit spreads are not the same outcome.
+
+\medskip
+
+
+
 \end{frame}
+
+
+%==================================================
+\begin{frame}[t]{Credit Easing and Corporate Spreads: Evidence from 2020}
+
+\small
+
+\textbf{\textcite{gilchrist2024}} study the Fed's
+Secondary Market Corporate Credit Facility (SMCCF).
+
+\medskip
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.14\linewidth}p{0.50\linewidth}@{}}
+\toprule
+\textbf{Intervention} & \textbf{Spread change} & \textbf{Comparison / horizon} \\
+\midrule
+23 March announcement
+& \(\simeq -70\) bp
+& Baseline common shift; 10-business-day window. \\
+\addlinespace[0.3em]
+9 April expansion
+& \(\simeq -50\) bp
+& Baseline common shift; 10-business-day window. \\
+\addlinespace[0.3em]
+Actual bond purchases
+& \(\simeq -3\) bp
+& Purchased versus ineligible bonds; 7--8 hours after purchase. \\
+\bottomrule
+\end{tabular}
+\par}
+
+\medskip
+
+\textbf{Mechanism:}
+The authors' decomposition attributes most announcement-related
+narrowing to \textbf{lower risk premia}, rather than measured default risk.
+
+\medskip
+
+{\scriptsize
+\textbf{Caution:} Different windows and comparisons: the estimates are
+not additive. Announcement dates also included other Fed measures.
+\par}
+
+\smallskip
+
+{\tiny
+Source: \textcite{gilchrist2024}, Tables 1, 3, and 4.
+\par}
+
+\end{frame}
+
 
 % =====================================================
 \section{Summary}
@@ -1446,7 +1740,8 @@ C_{t+1}^b
 \section{Bibliography}
 % =====================================================
 
-\begin{frame}{References}
+\begin{frame}[allowframebreaks]{References}
+\footnotesize
 \printbibliography
 \end{frame}
 
